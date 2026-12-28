@@ -1,0 +1,2 @@
+/* Prüfwerte der Station „Knacken zählen“ */
+window.KNACKEN = {"s":"1y61fcvp8og","h":[["1e92x3ada4w","1v0gekywqwp","28uiq4cr1b0","1ky8yol9b2k","q1s7r3iawn"],["24aemq2sfti","jgel1shcfa","1qmz1v3dwxd","19mqrqlv3b8","9s2zqd33w4"],["287c8nnbixk","1kv4vqifsxw","wyeubgmlr8","xz8v5rlwfe","2eb8yvh6yhi"],["l23yzf3xxh","2gnfv4u0h07","1pjl7aqi6vo","22k8mspmy3v","1lkvilmdhbe"],["15z9tvipk2f","7gkr04ptoj","m5i241kjj4","1j2a78qdeeh","atmgr07610"]]};

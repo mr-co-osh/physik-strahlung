@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Übung · Strahlung</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .u-head { display: flex; flex-direction: column; gap: 10px; }
+  .u-head h2 { font-size: 28px; }
+  .u-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 14px; color: var(--muted); }
+  .u-intro { font-size: 18px; max-width: 70ch; }
+  .setup-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .setup-row > .lbl { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .u-body { display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .card.ok { border-color: var(--green-d); box-shadow: inset 4px 0 0 var(--green-d); }
+  .card.bad { border-color: var(--bad); box-shadow: inset 4px 0 0 var(--bad); }
+  .card h3 { font-size: 19px; }
+  .q { font-size: 19px; color: var(--ink); line-height: 1.4; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+  .opt, .cat { font: 700 16px var(--f-text); text-align: left; min-height: 48px; padding: 10px 14px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .opt:hover:not(:disabled), .cat:hover:not(:disabled) { border-color: var(--blue); }
+  .cat { font-size: 14px; min-height: 40px; padding: 6px 10px; border-radius: 999px; }
+  .cat[aria-pressed="true"] { border-color: var(--blue); background: var(--sky); }
+  .right { border-color: var(--green-d) !important; background: var(--mint) !important; }
+  .wrong { border-color: var(--bad) !important; background: var(--bad-soft) !important; }
+  .cats { display: flex; flex-wrap: wrap; gap: 6px; }
+  /* Zuordnen: Karten aus dem Stapel in Felder ziehen – oder Karte antippen, dann Feld antippen */
+  .zhint { font-size: 14px; color: var(--muted); }
+  .zpool { display: flex; flex-wrap: wrap; gap: 8px; min-height: 64px; padding: 12px; border: 2px dashed var(--line); border-radius: 12px; background: var(--bg); align-items: flex-start; }
+  .zpool.hot { border-color: var(--blue); }
+  .zpool .zempty { color: var(--muted); font-size: 15px; padding: 8px; }
+  .zcard { display: flex; gap: 8px; align-items: center; background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 8px 12px 8px 8px; font-size: 16px; line-height: 1.3; cursor: default; user-select: none; -webkit-user-select: none; max-width: 100%; color: var(--text); }
+  .zcard:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .zcard.sel { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31, 111, 178, .28); }
+  .zcard.ok { border-color: var(--green); background: var(--mint); }
+  .zcard.bad { border-color: var(--bad); background: var(--bad-soft); }
+  .zcard .rk { display: block; font-size: 13px; color: var(--bad); font-weight: 700; }
+  .zcard { flex-wrap: wrap; }
+  .zcard .fbk { flex: 1 0 100%; font-size: 13.5px; line-height: 1.35; border-top: 1px solid var(--line); padding-top: 5px; }
+  .zcard .rk.auch { color: var(--green); font-weight: 400; }
+  .zcard .rk.auch b { font-weight: 700; }
+  .zcard .ex { display: block; font-size: 13.5px; font-weight: 400; color: var(--text); margin-top: 2px; }
+  .zcard .zic { flex: none; width: 36px; height: 36px; color: var(--ink); }
+  .zbox .zcard .zic { width: 28px; height: 28px; }
+  .zbox .zcard { padding: 6px 8px 6px 6px; gap: 6px; font-size: 15px; }
+  .zcard .zt { min-width: 0; flex: 1; }
+  .zcard .grip { touch-action: none; color: var(--muted); font-size: 20px; padding: 6px 2px; margin: -6px 0; cursor: default; }
+  /* Quiz als Stapel: eine Frage nach der anderen */
+  .qs-q { max-width: 640px; margin: 0 auto 14px; padding: 18px 20px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); font-size: 21px; line-height: 1.35; font-weight: 600; color: var(--ink); text-align: center; }
+  .qs-step { max-width: 640px; margin: 0 auto 8px; font-size: 15px; font-weight: 700; color: var(--muted); text-align: center; }
+  .qs-opts { max-width: 640px; margin: 0 auto; display: grid; gap: 10px; }
+  .qs-opts.zwei { grid-template-columns: 1fr 1fr; }
+  .qs-opts .opt { min-height: 56px; font-size: 17px; text-align: center; }
+  .qs-opts.drei .opt { text-align: left; font-weight: 600; }
+  .qs-fb { max-width: 640px; margin: 12px auto 0; }
+  .qs-end { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+  .qs-row { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 15px; line-height: 1.35; }
+  .qs-row.falsch { border-color: var(--bad); background: var(--bad-soft); }
+  .qs-row .ic { font-weight: 800; font-size: 18px; }
+  .qs-row .ic.ok { color: var(--green-d); } .qs-row .ic.no { color: var(--bad); }
+  .qs-row small { grid-column: 2; color: var(--muted); }
+  /* Zuordnen als Stapel: eine Karte nach der anderen */
+  .st-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; font-size: 15px; color: var(--muted); }
+  .st-bar { flex: 1; max-width: 260px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .st-bar i { display: block; height: 100%; background: var(--blue); transition: width .3s; }
+  .st-card { display: flex; align-items: center; gap: 16px; max-width: 520px; margin: 0 auto 14px; padding: 16px 20px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); font-size: 21px; line-height: 1.3; font-weight: 600; color: var(--ink); min-height: 96px; }
+  .st-card .zic { width: 64px; height: 64px; flex: none; color: var(--ink); }
+  .st-card.ok { border-color: var(--green); background: var(--mint); }
+  .st-card.bad { border-color: var(--bad); animation: wackel .35s; }
+  @keyframes wackel { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  @media (prefers-reduced-motion: reduce) { .st-card.bad { animation: none; } }
+  .st-fb { max-width: 520px; margin: 0 auto 12px; min-height: 24px; font-size: 16px; line-height: 1.4; text-align: center; }
+  .st-fb .rk { color: var(--bad); font-weight: 700; } .st-fb .gut { color: var(--green); font-weight: 700; }
+  .st-fields { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; }
+  .st-f { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 10px; gap: 6px; border: 2px solid #1f1f1f; border-radius: 12px; background: var(--fc, var(--surface)); color: #1f1f1f; font: inherit; font-size: 15px; font-weight: 700; text-align: left; cursor: pointer; }
+  .st-f:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .st-f:disabled { cursor: default; }
+  .st-f.no { opacity: .45; } .st-f.yes { box-shadow: 0 0 0 4px var(--green); }
+  .st-f > span:not(.ab) { flex: 1; min-width: 0; hyphens: auto; }
+  .st-f .ab { background: #fff; color: #1f1f1f; border: 1.5px solid #1f1f1f; border-radius: 6px; font-size: 13px; font-weight: 800; padding: 1px 6px; }
+  .st-weiter { display: flex; justify-content: center; margin: 4px 0 12px; }
+  .st-sum { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+  .st-sum .zbox-in { gap: 4px; }
+  .st-chip { display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.25; padding: 4px 6px; border-radius: 8px; background: var(--bg); }
+  .st-chip .zic { width: 24px; height: 24px; flex: none; color: var(--ink); }
+  .st-chip.falsch { background: var(--bad-soft); outline: 1.5px solid var(--bad); }
+  .zboxes { display: grid; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); gap: 10px; }
+  /* Energieformen im Farbcode der Reihe (Webseiten-Standard 9a) */
+  .zbox[data-f] { border-color: var(--fc); }
+  .zbox[data-f] .zbox-h { background: var(--fc); color: #1f1f1f; border-bottom: 0; border-radius: 9px 9px 0 0; align-items: center; justify-content: flex-start; font-size: 15px; line-height: 1.2; padding: 8px 10px; gap: 6px; }
+  .zbox[data-f] .zbox-h small { color: #1f1f1f; margin-left: auto; }
+  .zbox .ab { background: #fff; color: #1f1f1f; border: 1.5px solid #1f1f1f; border-radius: 6px; font-size: 13px; font-weight: 800; padding: 1px 6px; }
+  .zbox { border: 2px solid var(--line); border-radius: 12px; background: var(--surface); min-height: 110px; display: flex; flex-direction: column; }
+  .zbox-h { font-weight: 700; padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--ink); display: flex; justify-content: space-between; gap: 8px; }
+  .zbox-h small { font-weight: 400; color: var(--muted); }
+  .zbox-in { display: flex; flex-direction: column; gap: 6px; padding: 8px; flex: 1; }
+  .zboxes.picking .zbox { border-style: dashed; border-color: var(--blue); cursor: pointer; }
+  .zbox.hot { border-color: var(--blue); border-style: solid; box-shadow: 0 0 0 3px rgba(31, 111, 178, .25); }
+  .zghost { position: fixed; z-index: 1000; pointer-events: none; margin: 0; transform: rotate(1.5deg); box-shadow: 0 10px 24px rgba(16, 50, 77, .3); border-color: var(--blue); }
+  .expl { font-size: 16px; background: var(--mint); color: var(--text); border-radius: 10px; padding: 10px 12px; }
+  .expl.bad { background: var(--bad-soft); }
+  .item-t { font-size: 18px; font-weight: 700; color: var(--ink); }
+  /* Sortieren: Karten von links nach rechts mit Pfeilen dazwischen, Umbruch wie Text */
+  .sort { list-style: none; margin: 0; padding: 0 22px 0 0; display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 12px 26px; }
+  .sort li { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; gap: 6px 8px; position: relative; cursor: default; user-select: none; -webkit-user-select: none; align-content: start; background: var(--bg); border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 16px; line-height: 1.35; min-width: 0; }
+  .sort li > .tx { grid-column: 1 / -1; overflow-wrap: anywhere; hyphens: auto; display: flex; gap: 8px; align-items: flex-start; }
+  .sort .sic { width: 40px; height: 40px; flex: none; color: var(--ink); }
+  .card .kette { flex-wrap: wrap; justify-content: flex-start; row-gap: 12px; overflow-x: visible; }
+  .card .fb { min-width: 0; }
+  .kg-t { margin: 14px 0 6px; font-size: 14px; font-weight: 700; color: var(--muted); }
+  .sort li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -23px; width: 20px; height: 18px; margin-top: -9px; background: var(--blue); clip-path: polygon(0 30%, 55% 30%, 55% 0, 100% 50%, 55% 100%, 55% 70%, 0 70%); }
+  .sort li.drag::after { display: none; }
+  .sort .nr { font-weight: 700; color: var(--blue); text-align: center; font-variant-numeric: tabular-nums; }
+  /* Ziehen und Ablegen: Griff links (auf Touch-Geräten nur am Griff, damit die Seite weiter scrollt) */
+  .sort .grip { touch-action: none; cursor: default; color: var(--muted); font-size: 22px; line-height: 1; text-align: left; padding: 8px 0; margin: -8px 0; }
+  .sort li.sel { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31, 111, 178, .3); }
+  .sort.picking li:not(.sel) { border-style: dashed; border-color: var(--blue); }
+  .sort li:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  html.ziehen, html.ziehen * { cursor: move !important; }
+  .sort li.drag { z-index: 5; cursor: move; border-color: var(--blue); background: var(--surface); box-shadow: 0 8px 22px rgba(16, 50, 77, .25); transition: none; }
+  .sort li.drag .grip { cursor: move; }
+  .sort-hint { font-size: 14px; color: var(--muted); margin: -4px 0 4px; }
+  .gaptext { font-size: 19px; line-height: 2.2; max-width: 75ch; }
+  .gaptext select { font: 700 17px var(--f-text); padding: 4px 8px; min-height: 40px; border-radius: 8px; border: 2px solid var(--blue); background: var(--surface); color: var(--ink); max-width: 100%; }
+  .wort { display: flex; flex-wrap: wrap; gap: 6px; background: var(--sky); border-radius: 10px; padding: 10px 12px; }
+  .wort b { width: 100%; font-size: 14px; color: var(--ink); }
+  .wort span { background: var(--surface); border-radius: 6px; padding: 3px 8px; font-size: 15px; }
+  .step { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; }
+  .step label { font-size: 17px; color: var(--ink); }
+  .step small { display: block; color: var(--muted); font-size: 14px; }
+  .step .in { display: flex; gap: 8px; align-items: center; }
+  .step input { width: 130px; font: 700 18px var(--f-text); padding: 8px 10px; min-height: 46px; border: 2px solid var(--blue); border-radius: 10px; background: var(--surface); color: var(--ink); }
+  .step .unit { font-weight: 700; min-width: 40px; }
+  @media (max-width: 560px) { .step { grid-template-columns: 1fr; } }
+  .res { font-size: 18px; background: var(--sky); border-radius: 10px; padding: 12px 14px; }
+  .res b { color: var(--ink); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .score { font-weight: 700; font-size: 18px; }
+  .score.ok { color: var(--green-d); } .score.bad { color: var(--bad); }
+  .label-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .elabel { width: 200px; background: #fff; color: #1a1a1a; border: 2px solid #1a1a1a; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .elabel .sc { display: flex; flex-direction: column; gap: 2px; }
+  .elabel .sc i { font-style: normal; font-weight: 700; color: #fff; padding: 1px 6px; border-radius: 0 10px 10px 0; font-size: 12px; }
+  .elabel .sc i.on { outline: 2px solid #1a1a1a; outline-offset: 1px; }
+  .elabel .kwh { font-size: 22px; font-weight: 700; text-align: center; border-top: 1px solid #1a1a1a; padding-top: 6px; }
+  .elabel small { text-align: center; }
+  .dia { overflow-x: auto; background: #fff; border-radius: 10px; padding: 8px; }
+  .dia svg { display: block; }
+  .more { display: flex; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+<header class="band band-mini"><div class="wrap"><a class="back" href="index.html">← Strahlung</a><h1 id="kopf">Übung</h1></div></header>
+<main class="wrap">
+  <section class="u-head">
+    <div class="u-meta" id="meta"></div>
+    <h2 id="titel"></h2>
+    <p class="u-intro" id="intro"></p>
+    <div class="setup-row"><span class="lbl">Niveau</span>
+      <div class="seg" id="niveau" role="group" aria-label="Niveau">
+        <button type="button" data-v="ein">Einstieg</button>
+        <button type="button" data-v="basis">Basis</button>
+        <button type="button" data-v="stern">Basis + ★</button>
+      </div>
+    </div>
+  </section>
+  <section class="u-body" id="body" aria-live="polite"></section>
+  <section aria-labelledby="h-more"><div class="sec-head"><h2 id="h-more">Weitere Übungen in diesem Bereich</h2></div><div class="more" id="more"></div></section>
+</main>
+<!-- STANDARDS.md Abschnitt 4: Seitenfuß -->
+<style>
+.stdfuss{display:block;clear:both;margin:32px 0 0;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid rgba(128,128,128,.35);font:12.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;text-align:left;position:relative;z-index:1}
+.stdfuss *{box-sizing:border-box}
+.stdfuss p{margin:0 0 8px;max-width:72ch}
+.stdfuss .stdfuss-row{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+.stdfuss .stdfuss-row button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:5px 0;min-height:30px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.stdfuss .stdfuss-row button::before{content:"";border:4.5px solid transparent;border-left:6px solid currentColor;border-right:0;transition:transform .15s}
+.stdfuss .stdfuss-row button[aria-expanded="true"]::before{transform:rotate(90deg)}
+.stdfuss .stdfuss-row button[aria-expanded="true"]{text-decoration:underline;text-underline-offset:3px}
+.stdfuss .stdfuss-panel{max-width:72ch;margin-top:4px}
+.stdfuss .stdfuss-panel[hidden]{display:none}
+.stdfuss ul{margin:4px 0 8px;padding-left:20px}
+.stdfuss li{margin:3px 0}
+.stdfuss a{color:inherit;text-decoration:underline}
+.stdfuss .stdfuss-hint{opacity:.75;font-size:12px}
+</style>
+<footer class="stdfuss" lang="de">
+<p>Eigenes Unterrichtsmaterial. Kein offizielles Material der Bremer Bildungsbehörde. Dein Fortschritt wird nur in diesem Browser gespeichert.</p>
+<div class="stdfuss-row">
+<button type="button" aria-expanded="false" aria-controls="stdfuss-p1">Datenschutz</button>
+<button type="button" aria-expanded="false" aria-controls="stdfuss-p2">Impressum</button>
+<button type="button" aria-expanded="false" aria-controls="stdfuss-p3">Schriftlizenzen</button>
+</div>
+<div class="stdfuss-panel" id="stdfuss-p1" hidden>
+<ul>
+<li><b>Keine Datensammlung:</b> Diese Seite erhebt keine personenbezogenen Daten. Keine Anmeldung, keine Cookies, kein Tracking, keine Formulare, die Daten verschicken.</li>
+<li><b>Speicherung nur im Browser:</b> Fortschritt und Eingaben werden höchstens im Speicher deines Browsers auf diesem Gerät abgelegt (localStorage) und nicht übertragen. Du kannst sie in den Einstellungen deines Browsers löschen.</li>
+<li><b>Hosting:</b> Die Seite liegt bei GitHub Pages (GitHub, Inc., USA). GitHub verarbeitet beim Aufruf technisch notwendige Daten wie deine IP-Adresse. <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a></li>
+<li><b>Nichts von fremden Servern:</b> Schriften, Skripte und Bilder werden von dieser Seite selbst geladen.</li>
+<li><b>Deine Rechte:</b> Nach der DSGVO hast du das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde.</li>
+<li><b>Verantwortlich:</b> siehe Impressum.</li>
+<li><b>Datenschutzbeauftragter:</b> datenschutz nord GmbH, Konsul-Smidt-Straße 88, 28217 Bremen, office@datenschutz-nord.de</li>
+</ul> <a href="datenschutz.html">Ausführliche Fassung</a>
+</div>
+<div class="stdfuss-panel" id="stdfuss-p2" hidden>
+<p><b>Oberschule an der Hermannsburg</b><br>Hermannsburg 32f<br>28259 Bremen<br>E-Mail: 505@schule.bremen.de</p>
+<p>Vertreten durch den Schulleiter Achim Kaschub</p>
+</div>
+<div class="stdfuss-panel" id="stdfuss-p3" hidden>
+<p>Alle Schriften werden von dieser Seite selbst geladen, ohne Verbindung zu Google oder anderen Schriftdiensten. Sie stehen unter der SIL Open Font License 1.1 und wurden nicht verändert.</p>
+<ul><li><b>Carlito</b> – Copyright 2013 The Carlito Project Authors, with Reserved Font Name &quot;Carlito&quot;</li></ul>
+<a href="assets/fonts/LIZENZEN.txt" target="_blank" rel="noopener">Vollständiger Lizenztext</a> (öffnet in neuem Tab)
+</div>
+<noscript><style>.stdfuss .stdfuss-panel[hidden]{display:block}.stdfuss .stdfuss-row{display:none}</style></noscript>
+<script>(function(){var b=document.querySelectorAll('.stdfuss-row button');b.forEach(function(x){x.addEventListener('click',function(){var on=x.getAttribute('aria-expanded')!=='true';b.forEach(function(y){y.setAttribute('aria-expanded','false');document.getElementById(y.getAttribute('aria-controls')).hidden=true;});if(on){x.setAttribute('aria-expanded','true');document.getElementById(x.getAttribute('aria-controls')).hidden=false;}});});})();</script>
+</footer>
+<script src="data/site.js"></script>
+<script src="data/uebungen.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var A = window.App, S = window.SITE, U = window.UEBUNGEN, $ = function (id) { return document.getElementById(id); };
+  var BER = {}; S.bereiche.forEach(function (b) { BER[b.id] = b; });
+  var niveau = A.load('uebung-niveau', 'basis');
+  var status = A.load('uebungen-status', {});
+  var cur = null;
+
+  function pick() { var h = location.hash.slice(1); return U.filter(function (u) { return u.id === h; })[0] || U[0]; }
+  function vis(x) { if (x.nurEin && niveau !== 'ein') return false; if (niveau === 'ein') return !!x.ein; if (niveau === 'basis') return !x.stern; return true; }
+  function filt(list) { var f = list.filter(vis); if (!f.length && niveau === 'ein') f = list.filter(function (x) { return !x.stern; }); return f; }
+  function done(pct) { var old = status[cur.id] || 0; if (pct > old) { status[cur.id] = pct; A.save('uebungen-status', status); } }
+  function score(el, ok, n) {
+    el.className = 'score ' + (ok === n ? 'ok' : 'bad');
+    el.textContent = ok === n ? 'Alles richtig! (' + ok + ' von ' + n + ')' : ok + ' von ' + n + ' richtig. Schau dir die rot markierten noch einmal an.';
+    done(Math.round(ok / n * 100));
+  }
+
+  function render() {
+    cur = pick();
+    var b = BER[cur.r];
+    document.title = cur.titel + ' · Strahlung';
+    $('kopf').textContent = b.titel;
+    $('titel').innerHTML = A.fmt(cur.titel);
+    $('intro').innerHTML = A.fmtM(cur.intro);
+    $('meta').innerHTML = '<span>Phase ' + b.phase + ' · ' + b.ds + '</span>' +
+      (cur.n !== 'stern' ? '<span class="tag">Basis</span>' : '') + (cur.n !== 'basis' ? '<span class="tag star">★</span>' : '') + (cur.ein ? '<span class="tag ein">Einstieg</span>' : '');
+    $('niveau').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.v === niveau)); });
+    /* erst nach der Simulation, damit nichts vorweggenommen wird */
+    var frei = !cur.schloss; try { frei = frei || sessionStorage.getItem('phy-rad:unlock:' + cur.schloss) === '1' || sessionStorage.getItem('phy-rad:unlock:*') === '1'; } catch (e) { }
+    if (!frei) $('body').innerHTML = '<div class="expl">Diese Übung verrät das Ergebnis der Simulation. Schalte zuerst das <a href="strahlungslabor.html">Strahlungslabor</a> mit deinem Code aus Blatt 02A frei. Danach kannst du hier üben.</div>';
+    else ({ zuordnen: cur.modus === 'stapel' ? stapel : zuordnen, sortieren: sortieren, quiz: cur.modus === 'stapel' ? quizStapel : quiz, luecke: luecke, schaetzen: schaetzen })[cur.typ]();
+    $('more').innerHTML = U.filter(function (u) { return u.r === cur.r && u.id !== cur.id; }).map(function (u) {
+      return '<a class="chip" href="#' + u.id + '">' + A.fmt(u.titel) + (status[u.id] === 100 ? ' ✓' : '') + '</a>'; }).join('') +
+      '<a class="chip" href="index.html">Alle Bereiche</a>';
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Zuordnen ---------- */
+  function zuordnen() {
+    var els = filt(cur.elemente), used = {};
+    els.forEach(function (e) { used[e.k] = 1; });
+    var cats = cur.kategorien.map(function (c, i) { return { c: c, i: i }; }).filter(function (c) { return niveau !== 'ein' || used[c.i]; });
+    var place = {}, pick = null, marked = false;
+    var order = A.shuffle(els.map(function (_, n) { return n; }));
+    function card(n) {
+      var e = els[n], cls = 'zcard' + (pick === n ? ' sel' : '');
+      var mark = '';
+      if (marked && place[n] != null) {
+        var good = place[n] === e.k, auch = e.k2 != null && place[n] === e.k2; cls += good || auch ? ' ok' : ' bad';
+        if (auch) mark = '<span class="rk auch">' + A.fmtM(e.e2).replace(/^Auch richtig:/, '<b>Auch richtig:</b>') + '</span>';
+        else if (!good) mark = '<span class="rk">richtig: ' + A.esc(cur.kategorien[e.k]) + '</span>' + (e.e ? '<span class="ex">' + A.fmtM(e.e) + '</span>' : '');
+      }
+      var ic = e.b && window.BILDER && BILDER[e.b] ? '<svg class="zic" viewBox="0 0 40 40" aria-hidden="true">' + BILDER[e.b] + '</svg>' : '';
+      return '<div class="' + cls + '" data-n="' + n + '" tabindex="0" role="button" aria-pressed="' + (pick === n) + '"><span class="grip" aria-hidden="true">⠿</span>' + ic + '<span class="zt">' + A.fmt(e.t) + '</span>' + (mark ? '<span class="fbk">' + mark + '</span>' : '') + '</div>';
+    }
+    function render() {
+      var free = order.filter(function (n) { return place[n] == null; });
+      $('body').innerHTML = '<p class="zhint">Ziehe jede Karte in das passende Feld – oder tippe eine Karte an und dann das Feld. Zum Zurücklegen die Karte in den Stapel ziehen.</p>' +
+        '<div class="zpool" id="zpool" aria-label="Kartenstapel">' + (free.length ? free.map(card).join('') : '<span class="zempty">Alle Karten sind zugeordnet. Jetzt prüfen!</span>') + '</div>' +
+        '<div class="zboxes' + (pick != null ? ' picking' : '') + '">' + cats.map(function (c) {
+          var inn = order.filter(function (n) { return place[n] === c.i; });
+          var f = form(c.c), fa = f ? ' data-f="' + f + '" style="--fc:' + Fluss.F[f][1] + '"' : '';
+          return '<div class="zbox"' + fa + ' data-k="' + c.i + '" tabindex="0" role="button" aria-label="Feld ' + A.esc(c.c) + '"><div class="zbox-h">' + (f ? '<span class="ab">' + f + '</span> ' : '') + A.esc(c.c) + (inn.length ? '<small>' + inn.length + '</small>' : '') + '</div><div class="zbox-in">' + inn.map(card).join('') + '</div></div>';
+        }).join('') + '</div>' +
+        '<div class="actions"><button class="btn" id="check" type="button">Prüfen</button><button class="linkbtn" id="reset-z" type="button">Neu mischen</button><span class="score" id="sc" aria-live="polite"></span></div>';
+      cols(); wire();
+    }
+    /* Felder gleichmäßig auf die Zeilen verteilen (z. B. 7 Felder: 4 + 3) */
+    function cols() {
+      var bx = $('body').querySelector('.zboxes'), w = bx.clientWidth, n = cats.length;
+      var max = Math.max(1, Math.floor((w + 10) / (170 + 10))), rows = Math.ceil(n / max);
+      bx.style.setProperty('--cols', Math.ceil(n / rows));
+    }
+    window.addEventListener('resize', function () { if ($('body').querySelector('.zboxes')) cols(); });
+    function form(name) { var F = window.Fluss && Fluss.F; if (!F) return null; for (var k in F) if (F[k][0] === name) return k; return null; }
+    function put(n, k) { if (k == null) delete place[n]; else place[n] = k; pick = null; marked = false; render(); }
+    function wire() {
+      $('body').querySelectorAll('.zcard').forEach(function (c) {
+        var n = +c.dataset.n;
+        c.addEventListener('click', function (ev) { ev.stopPropagation(); if (c.dataset.dragged) return; pick = pick === n ? null : n; render(); var f = $('body').querySelector('.zcard[data-n="' + n + '"]'); if (f) f.focus(); });
+        c.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); c.click(); } });
+        c.addEventListener('pointerdown', function (ev) { drag(ev, n, c); });
+      });
+      $('body').querySelectorAll('.zbox').forEach(function (b) {
+        b.addEventListener('click', function () { if (pick != null) put(pick, +b.dataset.k); });
+        b.addEventListener('keydown', function (ev) { if ((ev.key === 'Enter' || ev.key === ' ') && pick != null) { ev.preventDefault(); put(pick, +b.dataset.k); } });
+      });
+      $('zpool').addEventListener('click', function () { if (pick != null && place[pick] != null) put(pick, null); });
+      $('check').onclick = function () {
+        marked = true; render();
+        var ok = els.filter(function (e, n) { return place[n] === e.k || (e.k2 != null && place[n] === e.k2); }).length, open = els.length - Object.keys(place).length;
+        score($('sc'), ok, els.length);
+        if (open) $('sc').textContent += ' · noch ' + open + ' im Stapel';
+      };
+      $('reset-z').onclick = function () { place = {}; pick = null; marked = false; order = A.shuffle(order); render(); };
+    }
+    /* Ziehen: Maus an der ganzen Karte, Finger/Stift am Griff (sonst scrollt die Seite). Eine Kopie folgt dem Zeiger. */
+    function drag(ev, n, c) {
+      if (ev.button) return;
+      if (ev.pointerType !== 'mouse' && !ev.target.closest('.grip')) return;
+      ev.preventDefault();
+      var r = c.getBoundingClientRect(), dx = ev.clientX - r.left, dy = ev.clientY - r.top, x0 = ev.clientX, y0 = ev.clientY, g = null, hot = null, scr = 0;
+      function target(x, y) { var el = document.elementFromPoint(x, y); return el && (el.closest('.zbox') || el.closest('.zpool')); }
+      function mv(e) {
+        if (!g) { if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) < 6) return; g = c.cloneNode(true); g.classList.add('zghost'); g.style.width = r.width + 'px'; document.body.appendChild(g); c.style.opacity = '.35'; document.documentElement.classList.add('ziehen'); }
+        g.style.left = (e.clientX - dx) + 'px'; g.style.top = (e.clientY - dy) + 'px';
+        var t = target(e.clientX, e.clientY); if (t !== hot) { if (hot) hot.classList.remove('hot'); hot = t; if (hot) hot.classList.add('hot'); }
+        scr = e.clientY < 70 ? -14 : e.clientY > innerHeight - 70 ? 14 : 0;
+      }
+      var iv = setInterval(function () { if (scr && g) window.scrollBy(0, scr); }, 30);
+      function up(e) {
+        clearInterval(iv);
+        window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+        document.documentElement.classList.remove('ziehen');
+        if (!g) return;   /* nur angetippt: Klick wählt die Karte */
+        g.remove(); c.style.opacity = ''; if (hot) hot.classList.remove('hot');
+        c.dataset.dragged = '1'; setTimeout(function () { delete c.dataset.dragged; }, 0);
+        var t = e.type === 'pointerup' ? target(e.clientX, e.clientY) : null;
+        if (t && t.classList.contains('zbox')) put(n, +t.dataset.k); else if (t && t.id === 'zpool') put(n, null);
+      }
+      window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    }
+    render();
+  }
+
+
+
+  /* ---------- Quiz als Stapel (modus: 'stapel'): eine Frage nach der anderen, z = zweiter Schritt ---------- */
+  function quizStapel() {
+    var qs = filt(cur.fragen), queue, pos, res, stufe, wahl, mix;
+    function zOn(q) { return q.z && niveau !== 'ein'; }
+    function start(list) { queue = A.shuffle(list); pos = 0; res = res || {}; list.forEach(function (n) { delete res[n]; }); frage(); }
+    function frage() {
+      if (pos >= queue.length) return ende();
+      stufe = 1; wahl = null; zeigen();
+    }
+    function zeigen() {
+      var n = queue[pos], q = qs[n], r = res[n] || {}, total = qs.length, fertig = Object.keys(res).filter(function (k) { return res[k].fertig; }).length;
+      var html = '<div class="st-top"><span>Frage ' + (pos + 1) + ' von ' + queue.length + '</span><span class="st-bar" aria-hidden="true"><i style="width:' + Math.round(fertig / total * 100) + '%"></i></span></div>' +
+        '<div class="qs-q">' + (cur.ohneMarke ? A.fmt(q.f) : A.fmtM(q.f)) + '</div>';
+      if (stufe === 1) {
+        html += '<div class="qs-opts zwei">' + q.o.map(function (o, j) {
+          var cl = wahl == null ? '' : j === q.r ? ' right' : j === wahl ? ' wrong' : '';
+          return '<button class="opt' + cl + '" type="button" data-j="' + j + '"' + (wahl != null ? ' disabled' : '') + '>' + A.fmt(o) + '</button>'; }).join('') + '</div>';
+        if (wahl != null) html += '<div class="qs-fb"><p class="expl' + (wahl === q.r ? '' : ' bad') + '">' + (wahl === q.r ? '<b>Richtig.</b> ' : '<b>Nicht ganz.</b> ') + A.fmtM(q.e) + '</p></div>' +
+          '<div class="st-weiter"><button class="btn" id="qs-next" type="button">' + (zOn(q) ? 'Weiter: richtig formulieren' : 'Weiter') + '</button></div>';
+      } else {
+        html += '<p class="qs-step">Schritt 2: ' + A.esc(q.z.f) + '</p><div class="qs-opts drei">' + mix.map(function (j) {
+          var cl = wahl == null ? '' : j === q.z.r ? ' right' : j === wahl ? ' wrong' : '';
+          return '<button class="opt' + cl + '" type="button" data-j="' + j + '"' + (wahl != null ? ' disabled' : '') + '>' + A.fmt(q.z.o[j]) + '</button>';   /* Antworten nie hervorheben */ }).join('') + '</div>';
+        if (wahl != null) html += '<div class="qs-fb"><p class="expl' + (wahl === q.z.r ? '' : ' bad') + '">' + (wahl === q.z.r ? '<b>Richtig.</b> So ist es physikalisch korrekt.' : '<b>Nicht ganz.</b> Richtig ist der grün markierte Satz.') + '</p></div>' +
+          '<div class="st-weiter"><button class="btn" id="qs-next" type="button">Weiter</button></div>';
+      }
+      html += '<div class="actions"><button class="linkbtn" id="qs-reset" type="button">Neu mischen</button></div>';
+      $('body').innerHTML = html;
+      $('body').querySelectorAll('.qs-opts .opt').forEach(function (b) { b.onclick = function () { antwort(+b.dataset.j); }; });
+      if ($('qs-next')) { $('qs-next').onclick = weiter; $('qs-next').focus(); }
+      $('qs-reset').onclick = function () { res = {}; start(qs.map(function (_, i) { return i; })); };
+    }
+    function antwort(j) {
+      var n = queue[pos], q = qs[n]; res[n] = res[n] || {};
+      wahl = j;
+      if (stufe === 1) { res[n].a = j === q.r; if (!zOn(q)) res[n].fertig = true; }
+      else { res[n].b = j === q.z.r; res[n].fertig = true; }
+      zeigen();
+    }
+    function weiter() {
+      var q = qs[queue[pos]];
+      if (stufe === 1 && zOn(q)) { stufe = 2; wahl = null; mix = A.shuffle(q.z.o.map(function (_, j) { return j; })); zeigen(); return; }
+      pos++; frage();
+    }
+    function ende() {
+      var pkt = 0, max = 0, falsch = [];
+      qs.forEach(function (q, n) { var r = res[n] || {}; max += zOn(q) ? 2 : 1; pkt += (r.a ? 1 : 0) + (zOn(q) && r.b ? 1 : 0); if (!r.a || (zOn(q) && !r.b)) falsch.push(n); });
+      $('body').innerHTML = '<div class="st-top"><span>Fertig!</span><span class="st-bar" aria-hidden="true"><i style="width:100%"></i></span></div><p class="score" id="sc" aria-live="polite"></p>' +
+        '<div class="qs-end">' + qs.map(function (q, n) {
+          var r = res[n] || {}, ok = r.a && (!zOn(q) || r.b);
+          return '<div class="qs-row' + (ok ? '' : ' falsch') + '"><span class="ic ' + (ok ? 'ok">✓' : 'no">✗') + '</span><span>' + A.fmt(q.f) + ' – <b>' + A.esc(q.o[q.r]) + '</b></span>' +
+            (zOn(q) ? '<small>Richtig formuliert: ' + A.fmtM(q.z.o[q.z.r]) + '</small>' : '') + '</div>';
+        }).join('') + '</div>' +
+        '<div class="actions">' + (falsch.length ? '<button class="btn" id="qs-wdh" type="button">Nur die falschen nochmal (' + falsch.length + ')</button>' : '') + '<button class="' + (falsch.length ? 'linkbtn' : 'btn') + '" id="qs-reset" type="button">Neu mischen</button></div>';
+      score($('sc'), pkt, max); $('sc').textContent = $('sc').textContent.replace(' richtig', ' Punkten').replace('Alles richtig!', 'Alles richtig!');
+      if (falsch.length) $('qs-wdh').onclick = function () { start(falsch); };
+      $('qs-reset').onclick = function () { res = {}; start(qs.map(function (_, i) { return i; })); };
+    }
+    res = {}; start(qs.map(function (_, i) { return i; }));
+  }
+  /* ---------- Zuordnen als Stapel (modus: 'stapel') ---------- */
+  function stapel() {
+    var els = filt(cur.elemente), used = {};
+    els.forEach(function (e) { used[e.k] = 1; });
+    var cats = cur.kategorien.map(function (c, i) { return { c: c, i: i }; }).filter(function (c) { return niveau !== 'ein' || used[c.i]; });
+    var queue, pos, first, tries, done, wait;
+    function form(name) { var F = window.Fluss && Fluss.F; if (!F) return null; for (var k in F) if (F[k][0] === name) return k; return null; }
+    function ic(e, cls) { return e.b && window.BILDER && BILDER[e.b] ? '<svg class="zic' + (cls || '') + '" viewBox="0 0 40 40" aria-hidden="true">' + BILDER[e.b] + '</svg>' : ''; }
+    function fa(c) { var f = form(c.c); return f ? ' style="--fc:' + Fluss.F[f][1] + '"' : ''; }
+    function ab(c) { var f = form(c.c); return f ? '<span class="ab">' + f + '</span>' : ''; }
+    function cols(el, min) { var w = el.clientWidth, n = cats.length, max = Math.max(2, Math.floor((w + 10) / (min + 10))), rows = Math.ceil(n / max); el.style.setProperty('--cols', Math.ceil(n / rows)); }
+    function start(list) { queue = A.shuffle(list); pos = 0; tries = 0; wait = false; if (!first) first = {}; list.forEach(function (n) { delete first[n]; }); done = done || {}; list.forEach(function (n) { delete done[n]; }); show(); }
+    function count(k) { return Object.keys(done).filter(function (n) { return done[n] === k; }).length; }
+    function show(fb, cardCls, mark) {
+      if (pos >= queue.length) return summary();
+      var n = queue[pos], e = els[n], total = els.length, fertig = Object.keys(done).length;
+      $('body').innerHTML = '<div class="st-top"><span>Karte ' + (pos + 1) + ' von ' + queue.length + '</span><span class="st-bar" aria-hidden="true"><i style="width:' + Math.round(fertig / total * 100) + '%"></i></span></div>' +
+        '<div class="st-card' + (cardCls ? ' ' + cardCls : '') + '">' + ic(e) + '<span>' + A.fmt(e.t) + '</span></div>' +
+        '<div class="st-fb" aria-live="polite">' + (fb || '') + '</div>' +
+        (wait ? '<div class="st-weiter"><button class="btn" id="st-next" type="button">Weiter</button></div>' : '') +
+        '<div class="st-fields">' + cats.map(function (c) {
+          var cl = mark && mark[c.i] ? ' ' + mark[c.i] : '';
+          return '<button type="button" class="st-f' + cl + '" data-k="' + c.i + '"' + fa(c) + (wait ? ' disabled' : '') + '>' + ab(c) + '<span>' + A.esc(c.c) + '</span>' + '</button>';
+        }).join('') + '</div>' +
+        '<div class="actions"><button class="linkbtn" id="st-reset" type="button">Neu mischen</button></div>';
+      cols($('body').querySelector('.st-fields'), 170);
+      $('body').querySelectorAll('.st-f').forEach(function (b) { b.onclick = function () { pickK(+b.dataset.k); }; });
+      if (wait) { $('st-next').onclick = next; $('st-next').focus(); }
+      $('st-reset').onclick = function () { first = {}; done = {}; start(els.map(function (_, i) { return i; })); };
+    }
+    function next() { wait = false; tries = 0; pos++; show(); }
+    function pickK(k) {
+      var n = queue[pos], e = els[n], m = {};
+      if (k === e.k || (e.k2 != null && k === e.k2)) {
+        if (first[n] == null) first[n] = true;
+        done[n] = k; m[k] = 'yes';
+        if (k === e.k2) { wait = true; show('<span class="gut">Auch richtig:</span> ' + A.fmtM(e.e2.replace(/^Auch richtig:\s*/, '')), 'ok', m); }
+        else { show('<span class="gut">Richtig!</span>', 'ok', m); setTimeout(function () { if (queue[pos] === n && !wait) next(); }, 700); }
+        return;
+      }
+      first[n] = false; tries++; m[k] = 'no';
+      if (tries < 2) { show('Nicht ganz – versuche es noch einmal.', 'bad', m); return; }
+      done[n] = e.k; m[e.k] = 'yes'; wait = true;
+      show('<span class="rk">Richtig ist: ' + A.esc(cur.kategorien[e.k]) + '.</span> ' + (e.e ? A.fmtM(e.e) : ''), 'bad', m);
+    }
+    function summary() {
+      var ok = els.filter(function (_, n) { return first[n] === true; }).length, falsch = els.map(function (_, n) { return n; }).filter(function (n) { return first[n] === false; });
+      $('body').innerHTML = '<div class="st-top"><span>Fertig!</span><span class="st-bar" aria-hidden="true"><i style="width:100%"></i></span></div>' +
+        '<p class="score" id="sc" aria-live="polite"></p>' +
+        '<div class="st-sum">' + cats.map(function (c) {
+          var f = form(c.c), inn = els.map(function (_, n) { return n; }).filter(function (n) { return done[n] === c.i; });
+          return '<div class="zbox"' + (f ? ' data-f="' + f + '" style="--fc:' + Fluss.F[f][1] + '"' : '') + '><div class="zbox-h">' + ab(c) + ' ' + A.esc(c.c) + '</div><div class="zbox-in">' +
+            inn.map(function (n) { return '<span class="st-chip' + (first[n] === false ? ' falsch' : '') + '">' + ic(els[n]) + A.fmt(els[n].t) + '</span>'; }).join('') + '</div></div>';
+        }).join('') + '</div>' +
+        '<div class="actions">' + (falsch.length ? '<button class="btn" id="st-wdh" type="button">Nur die falschen nochmal (' + falsch.length + ')</button>' : '') + '<button class="' + (falsch.length ? 'linkbtn' : 'btn') + '" id="st-reset" type="button">Neu mischen</button></div>';
+      cols($('body').querySelector('.st-sum'), 170);
+      score($('sc'), ok, els.length);
+      if (falsch.length) $('st-wdh').onclick = function () { start(falsch); };
+      $('st-reset').onclick = function () { first = {}; done = {}; start(els.map(function (_, i) { return i; })); };
+    }
+    window.addEventListener('resize', function () { var f = $('body').querySelector('.st-fields, .st-sum'); if (f) cols(f, 170); });
+    first = {}; done = {}; start(els.map(function (_, i) { return i; }));
+  }
+  /* ---------- Sortieren ---------- */
+  function sortieren() {
+    var ks = filt(cur.ketten);
+    $('body').innerHTML = ks.map(function (k, i) {
+      return '<div class="card" id="k' + i + '"><h3>' + A.fmt(k.titel) + '</h3>' + (i === 0 ? '<p class="sort-hint">Ziehe die Karten in die richtige Reihenfolge (mit dem Finger am Griff ⠿) – oder tippe eine Karte an und dann die Stelle, an die sie soll.</p>' : '') + '<ol class="sort"></ol><div class="fb"></div></div>';
+    }).join('') + '<div class="actions"><button class="btn" id="check" type="button">Prüfen</button><button class="linkbtn" id="sol" type="button">Lösung zeigen</button><span class="score" id="sc" aria-live="polite"></span></div>';
+    var orders = ks.map(function (k) {
+      var o = A.shuffle(k.schritte.map(function (_, j) { return j; }));
+      if (o.every(function (v, j) { return v === j; })) o.reverse();
+      return o;
+    });
+    var sel = ks.map(function () { return null; }), justDragged = false;
+    function st(s) { return typeof s === 'string' ? { t: s } : s; }
+    function icon(b) { return b && window.BILDER && BILDER[b] ? '<svg class="sic" viewBox="0 0 40 40" aria-hidden="true">' + BILDER[b] + '</svg>' : ''; }
+    /* nach richtigem Sortieren: Umwandlungskette als Grafik (Webseiten-Standard 9a) */
+    function grafik(i, show) { var k = ks[i], fb = $('k' + i).querySelector('.fb'); fb.innerHTML = show && k.grafik && window.Fluss ? '<p class="kg-t">Als Umwandlungskette:</p><div class="kette">' + Fluss.kette(k.grafik) + '</div>' : ''; }
+    function move(i, from, to) { var o = orders[i], v = o.splice(from, 1)[0]; o.splice(to, 0, v); }
+    function draw(i, mark, focus) {
+      var ol = $('k' + i).querySelector('ol'), k = ks[i], o = orders[i];
+      if (!mark) grafik(i, false);
+      ol.className = 'sort' + (sel[i] != null ? ' picking' : '');
+      ol.innerHTML = o.map(function (v, p) {
+        var cls = (mark ? (v === p ? 'right' : 'wrong') : '') + (sel[i] === p ? ' sel' : '');
+        return '<li class="' + cls + '" data-p="' + p + '" tabindex="0" role="button" aria-pressed="' + (sel[i] === p) + '" aria-label="Karte ' + (p + 1) + ': ' + A.esc(st(k.schritte[v]).t) + '"><span class="nr">' + (p + 1) + '</span><span class="grip" aria-hidden="true">⠿</span><span class="tx">' + icon(st(k.schritte[v]).b) + '<span>' + A.fmtM(st(k.schritte[v]).t) + '</span></span></li>';
+      }).join('');
+      ol.querySelectorAll('li').forEach(function (li) {
+        var p = +li.dataset.p;
+        li.addEventListener('pointerdown', function (e) { startDrag(e, i, li); });
+        /* Antippen: erst die Karte, dann die Stelle, an die sie soll */
+        li.addEventListener('click', function () {
+          if (justDragged) return;
+          $('k' + i).className = 'card';
+          if (sel[i] == null) sel[i] = p; else if (sel[i] === p) sel[i] = null; else { move(i, sel[i], p); sel[i] = null; }
+          draw(i, false, p);
+        });
+        li.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); li.click(); }
+          else if ((ev.key === 'ArrowLeft' && p > 0) || (ev.key === 'ArrowRight' && p < o.length - 1)) {
+            ev.preventDefault(); var q = p + (ev.key === 'ArrowLeft' ? -1 : 1); move(i, p, q); sel[i] = null; $('k' + i).className = 'card'; draw(i, false, q);
+          }
+        });
+      });
+      if (focus != null) { var f = ol.querySelector('li[data-p="' + focus + '"]'); if (f) f.focus(); }
+    }
+    /* Ziehen und Ablegen mit Maus, Finger oder Stift (Pointer Events). Die Karte folgt dem Zeiger;
+       sobald sie über die halbe Nachbarkarte geschoben ist, tauschen beide den Platz. */
+    function startDrag(e, i, li) {
+      if (e.pointerType !== 'mouse' && !e.target.closest('.grip')) return;
+      if (e.button) return;
+      e.preventDefault();
+      var ol = li.parentNode, o = orders[i], r0 = li.getBoundingClientRect(), gx = e.clientX - r0.left, gy = e.clientY - r0.top, x0 = e.clientX, y0 = e.clientY, moved = false;
+      function idx(el) { return Array.prototype.indexOf.call(ol.children, el); }
+      /* Karte folgt dem Zeiger; liegt der Zeiger über einer anderen Karte, rückt sie an deren Platz (auch in die nächste Zeile) */
+      function mv(ev) {
+        if (!moved) { if (Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0) < 6) return; moved = true; sel[i] = null; li.classList.add('drag'); $('k' + i).className = 'card'; document.documentElement.classList.add('ziehen'); }
+        var tgt = null;
+        Array.prototype.forEach.call(ol.children, function (c) {
+          if (c === li) return; var r = c.getBoundingClientRect();
+          if (ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) tgt = c;
+        });
+        if (tgt) {
+          var from = idx(li), to = idx(tgt), v = o.splice(from, 1)[0]; o.splice(to, 0, v);
+          ol.insertBefore(li, to > from ? tgt.nextSibling : tgt);
+        }
+        li.style.transform = ''; var r = li.getBoundingClientRect();
+        li.style.transform = 'translate(' + (ev.clientX - gx - r.left) + 'px,' + (ev.clientY - gy - r.top) + 'px)';
+        Array.prototype.forEach.call(ol.children, function (c, j) { c.querySelector('.nr').textContent = j + 1; });
+      }
+      function up() {
+        window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+        document.documentElement.classList.remove('ziehen');
+        if (!moved) return;   /* nur angetippt: der Klick wählt die Karte */
+        li.style.transform = ''; li.classList.remove('drag'); draw(i, false);
+        justDragged = true; setTimeout(function () { justDragged = false; }, 0);
+      }
+      window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    }
+    ks.forEach(function (_, i) { draw(i, false); });
+    /* Karten gleichmäßig auf die Zeilen verteilen (keine einzelne Karte allein in der letzten Zeile, wenn vermeidbar) */
+    function cols() {
+      ks.forEach(function (k, i) {
+        var ol = $('k' + i).querySelector('ol'), w = ol.clientWidth - 22, n = k.schritte.length;
+        var max = Math.max(2, Math.floor((w + 26) / (130 + 26))), rows = Math.ceil(n / max);
+        ol.style.setProperty('--cols', Math.ceil(n / rows));
+      });
+    }
+    cols(); window.addEventListener('resize', cols);
+    $('check').onclick = function () {
+      var ok = 0, n = 0;
+      ks.forEach(function (k, i) { draw(i, true); var good = orders[i].every(function (v, p) { return v === p; }); n++; if (good) ok++; $('k' + i).className = 'card ' + (good ? 'ok' : 'bad'); grafik(i, good); });
+      score($('sc'), ok, n);
+    };
+    $('sol').onclick = function () { orders = ks.map(function (k) { return k.schritte.map(function (_, j) { return j; }); }); ks.forEach(function (_, i) { draw(i, true); $('k' + i).className = 'card'; grafik(i, true); }); };
+  }
+
+  /* ---------- Quiz ---------- */
+  function diagram(d) {   /* Standard-Energieflussdiagramm der Reihe (assets/fluss.js) */
+    function num(v) { return typeof v === 'number' ? v : parseFloat(String(v)); }
+    function form(n) { n = n.toLowerCase(); return /licht|strahl/.test(n) ? 'StE' : /therm|wärme/.test(n) ? 'TE' : /beweg/.test(n) ? 'BE' : /elektr/.test(n) ? 'EE' : /chem/.test(n) ? 'CE' : /lage/.test(n) ? 'LE' : 'SpE'; }
+    var zu = num(d.zu[1]), known = 0;
+    d.raus.forEach(function (r) { if (r[1] !== '?') known += num(r[1]); });
+    var unit = typeof d.zu[1] === 'string' && d.zu[1].indexOf('%') >= 0 ? '%' : 'J';
+    function lbl(v) { return v === '?' ? '?' : A.num(num(v)) + ' ' + unit; }
+    var vals = d.raus.map(function (r) { return r[1] === '?' ? zu - known : num(r[1]); });
+    var spec = { unit: unit, zu: [[form(d.zu[0]), zu, d.zu[0], lbl(d.zu[1])]],
+      steps: [{ name: d.w.replace(' (', '\n('), out: [[form(d.raus[0][0]), vals[0], d.raus[0][0], lbl(d.raus[0][1])]],
+        loss: [[form(d.raus[1][0]), vals[1], d.raus[1][0] + (/nicht genutzt|Umgebung/.test(d.raus[1][0]) ? '' : ' (nicht genutzt)'), lbl(d.raus[1][1])]] }] };
+    return '<div class="dia">' + Fluss.svg(spec) + '</div>';
+  }
+  function elabel(l) {
+    var C = { A: '#00A651', B: '#50B848', C: '#BED630', D: '#FFF200', E: '#FDB913', F: '#F37021', G: '#ED1C24' };
+    return '<div class="elabel" aria-label="' + A.esc(l.name) + ': Klasse ' + l.klasse + ', ' + l.kwh + ' kWh pro Jahr"><b>' + A.esc(l.name) + '</b><div class="sc">' +
+      'ABCDEFG'.split('').map(function (k, i) { return '<i class="' + (k === l.klasse ? 'on' : '') + '" style="background:' + C[k] + ';width:' + (40 + i * 16) + 'px;color:' + (k === 'D' || k === 'C' ? '#1a1a1a' : '#fff') + '">' + k + '</i>'; }).join('') +
+      '</div><div class="kwh">' + l.kwh + ' kWh</div><small>pro Jahr</small></div>';
+  }
+  function quiz() {
+    var fs = filt(cur.fragen).map(function (q) {   // Antworten mischen (außer feste Paare wie „richtig / Alltagssprache“)
+      var idx = q.o.map(function (_, j) { return j; });
+      if (q.o.length > 2) idx = A.shuffle(idx);
+      return { f: q.f, dia: q.dia, stern: q.stern, e: q.e, o: idx.map(function (j) { return q.o[j]; }), r: idx.indexOf(q.r) };
+    }), answered = 0, ok = 0;
+    $('body').innerHTML = (cur.label ? '<div class="label-row" aria-label="Energielabel">' + cur.label.map(elabel).join('') + '</div><p class="muted" style="font-size:14px">Vereinfachte Darstellung des Energielabels.</p>' : '') +
+      fs.map(function (q, i) {
+        var star = q.stern ? ' <span class="tag star">★</span>' : '';
+        return '<div class="card" id="q' + i + '">' + (q.dia ? diagram(q.dia) : '') + '<p class="q">' + (cur.ohneMarke ? A.fmt(q.f) : A.fmtM(q.f)) + star + '</p><div class="opts">' +
+          q.o.map(function (o, j) { return '<button class="opt" type="button" data-i="' + i + '" data-j="' + j + '">' + A.fmt(o) + '</button>'; }).join('') +
+          '</div><div class="fb"></div></div>';
+      }).join('') + '<div class="actions"><span class="score" id="sc" aria-live="polite"></span></div>';
+    $('body').querySelectorAll('.opt').forEach(function (b) {
+      b.onclick = function () {
+        var i = +b.dataset.i, q = fs[i], c = $('q' + i), good = +b.dataset.j === q.r;
+        c.querySelectorAll('.opt').forEach(function (x) { x.disabled = true; if (+x.dataset.j === q.r) x.classList.add('right'); });
+        if (!good) b.classList.add('wrong');
+        c.className = 'card ' + (good ? 'ok' : 'bad');
+        c.querySelector('.fb').innerHTML = '<p class="expl' + (good ? '' : ' bad') + '">' + (good ? '<b>Richtig.</b> ' : '<b>Nicht ganz.</b> ') + A.fmtM(q.e) + '</p>';
+        answered++; if (good) ok++;
+        if (answered === fs.length) {
+          score($('sc'), ok, fs.length);
+          $('sc').insertAdjacentHTML('afterend', ' <button class="btn ghost" id="again" type="button">Noch einmal</button>');
+          $('again').onclick = render;
+        }
+      };
+    });
+  }
+
+  /* ---------- Lückentext ---------- */
+  function luecke() {
+    var words = [], i = 0;
+    var html = cur.text.replace(/\{([^}]+)\}/g, function (_, w) { words.push(w); return '%%' + (i++) + '%%'; });
+    var pool = A.shuffle(words.concat(niveau === 'ein' ? [] : cur.extra));
+    html = A.fmtM(html).replace(/%%(\d+)%%/g, function (_, n) {
+      return '<label class="sr" for="g' + n + '">Lücke ' + (+n + 1) + '</label><select id="g' + n + '"><option value="">…</option>' +
+        pool.map(function (w) { return '<option>' + A.esc(w) + '</option>'; }).join('') + '</select>';
+    });
+    $('body').innerHTML = '<div class="card"><div class="wort"><b>Wortspeicher</b>' + pool.map(function (w) { return '<span>' + A.esc(w) + '</span>'; }).join('') + '</div>' +
+      '<p class="gaptext">' + html + '</p></div><div class="actions"><button class="btn" id="check" type="button">Prüfen</button><button class="linkbtn" id="sol" type="button">Lösung zeigen</button><span class="score" id="sc" aria-live="polite"></span></div>';
+    $('check').onclick = function () {
+      var ok = 0;
+      words.forEach(function (w, n) { var s = $('g' + n); s.classList.remove('right', 'wrong'); if (s.value === w) { ok++; s.classList.add('right'); } else s.classList.add('wrong'); });
+      score($('sc'), ok, words.length);
+    };
+    $('sol').onclick = function () { words.forEach(function (w, n) { var s = $('g' + n); s.value = w; s.classList.remove('wrong'); s.classList.add('right'); }); };
+  }
+
+  /* ---------- Schätzen ---------- */
+  function schaetzen() {
+    var st = filt(cur.schritte);
+    $('body').innerHTML = '<div class="card">' + st.map(function (s, n) {
+      return '<div class="step"><label for="s' + n + '">' + (n + 1) + '. ' + A.fmtM(s.l) + (s.hinweis ? '<small>' + A.esc(s.hinweis) + '</small>' : '') + '</label>' +
+        '<div class="in"><input id="s' + n + '" inputmode="decimal" autocomplete="off"><span class="unit">' + A.esc(s.u) + '</span></div><div class="fb" id="f' + n + '" style="grid-column:1/-1"></div></div>';
+    }).join('') + '</div><div class="actions"><button class="btn" id="check" type="button">' + (cur.rechnung ? 'Ausrechnen' : 'Prüfen') + '</button><button class="linkbtn" id="sol" type="button">Musterlösung zeigen</button></div>' +
+      '<div id="out"></div>';
+    $('check').onclick = function () {
+      var vals = {}, all = true;
+      st.forEach(function (s, n) {
+        var x = A.parse($('s' + n).value), f = $('f' + n), inp = $('s' + n);
+        inp.classList.remove('right', 'wrong'); f.innerHTML = '';
+        if (!isFinite(x)) { all = false; return; }
+        vals[s.id || n] = x;
+        if (s.w != null) {
+          var good = Math.abs(x - s.w) <= Math.abs(s.w) * s.tol + 1e-9;
+          inp.classList.add(good ? 'right' : 'wrong');
+          f.innerHTML = '<p class="expl' + (good ? '' : ' bad') + '">' + (good ? 'Richtig.' : 'Noch nicht. Tipp: ' + A.fmtM(s.tipp)) + '</p>';
+        }
+      });
+      if (cur.rechnung === 'zocken') {
+        if (!all) { $('out').innerHTML = '<p class="res">Trage zuerst alle vier Werte ein.</p>'; return; }
+        var P = (vals.pk + vals.pf) / 1000, E = P * vals.h * vals.tage, K = E * 0.37;
+        $('out').innerHTML = '<div class="res"><b>Deine Rechnung:</b><br>P = ' + A.num(vals.pk) + ' W + ' + A.num(vals.pf) + ' W = ' + A.num(+P.toFixed(3)) + ' kW<br>' +
+          'E = ' + A.num(+P.toFixed(3)) + ' kW · ' + A.num(vals.h) + ' h · ' + A.num(vals.tage) + ' = <b>' + A.num(+E.toFixed(1)) + ' kWh</b><br>' +
+          'Kosten = ' + A.num(+E.toFixed(1)) + ' kWh · 0,37 €/kWh ≈ <b>' + A.num(K, 2) + ' €</b> pro Jahr' +
+          (niveau === 'stern' ? '<br>★ CO₂ ≈ ' + A.num(+(E * 0.34).toFixed(0)) + ' kg pro Jahr (0,34 kg pro kWh)' : '') + '</div>';
+        done(100);
+      } else {
+        var allOk = st.every(function (s, n) { return s.w == null || $('s' + n).classList.contains('right'); });
+        if (allOk && all) done(100);
+      }
+    };
+    $('sol').onclick = function () { $('out').innerHTML = '<div class="res"><b>Musterlösung</b><br>' + cur.loesung.map(function (x) { return A.fmtM(x); }).join('<br>') + '</div>'; };
+  }
+
+  $('niveau').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; niveau = b.dataset.v; A.save('uebung-niveau', niveau); render(); });
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>
+<script src="assets/vollbild.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strahlungslabor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--a:#E0605B;--b:#3D8BD0;--g:#F59A3A;--neutron:#B3B3B3}
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100dvh;font-size:16px;line-height:1.4}
+.leiste{display:flex;align-items:center;gap:12px;background:var(--band);color:var(--band-ink);padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid #2E9A5C;min-height:48px}
+.leiste h1{color:var(--band-ink);font-size:20px}
+.leiste .wo{color:var(--band-muted);font-size:14px}
+.leiste button{font:700 14px var(--f-text);color:var(--band-ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:9px;min-height:34px;padding:0 12px;cursor:pointer}
+.leiste button[aria-pressed=true]{background:var(--band-ink);color:#0E3B5C}
+.leiste .rechts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.leiste .vb-knopf{position:static!important;box-shadow:none!important;padding:0!important;width:36px!important;height:36px!important;margin-left:0!important}
+.leiste .vb-knopf svg{width:20px;height:20px}
+main{padding:8px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));gap:8px;flex:1;max-width:1240px;width:100%;margin:0 auto;min-height:0}
+ol.schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.schritte li{font-weight:700;font-size:14px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 8px;text-align:center}
+.schritte li[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+.schritte li.fertig{color:var(--green-d);border-color:var(--green)}
+.labor{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:10px;flex:1;min-height:0}
+.links,.rechts-sp{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.kasten{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bild{padding:0;overflow:hidden}
+.bild svg{display:block;width:100%;height:auto;max-height:calc(100dvh - 412px);min-height:190px;background:#EAF2F9}
+.auftrag{font-size:16px}
+.auftrag b{color:var(--ink)}
+.reihe{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reihe+.reihe{margin-top:8px}
+.reihe>.n{font-weight:700;color:var(--ink);min-width:104px}
+.w{font:700 15px var(--f-text);min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.w[aria-pressed=true]{border-color:var(--blue);background:var(--sky);color:var(--navy)}
+.haupt{font:700 17px var(--f-text);min-height:48px;padding:0 20px;border-radius:10px;border:0;background:#1F6FB2;color:#fff;cursor:pointer}
+.haupt:disabled{background:var(--line);color:var(--muted);cursor:default}
+#r-dauer .w{padding:0 9px}
+.w:disabled{opacity:.55;cursor:default}
+input[type=range]{flex:1;min-width:150px;height:44px;accent-color:var(--blue)}
+.wert{font-weight:700;color:var(--blue);min-width:66px;font-variant-numeric:tabular-nums}
+.meld{min-height:1.4em;font-weight:700;color:var(--bad)}
+.meld.gut{color:var(--green-d)}
+.prot{flex:1;min-height:120px;display:flex;flex-direction:column}
+.prot h2,.kasten h2{font-size:17px;margin-bottom:4px}
+.rolle{overflow:auto;flex:1 1 0;min-height:90px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{position:sticky;top:0;background:var(--sky);color:var(--navy);font-size:14px}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font-weight:700;color:var(--ink)}
+.leer{color:var(--muted);font-size:15px;padding:8px 0}
+select{font:700 16px var(--f-text);min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--surface);color:var(--ink);padding:0 8px}
+.stern{color:var(--green-d)}
+.tipp{background:var(--mint);border-radius:10px;padding:8px 12px;color:var(--text)}
+[hidden]{display:none!important}
+.fuss{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:center;font-size:12.5px;line-height:1.3;color:var(--muted);padding:3px 16px calc(5px + env(safe-area-inset-bottom,0px))}
+.fuss button{font:700 12.5px var(--f-text);color:var(--blue);background:none;border:0;padding:4px 2px;cursor:pointer}
+.fuss i{width:1px;height:12px;background:var(--line)}
+dialog{border:0;border-radius:14px;max-width:min(640px,92vw);max-height:84dvh;overflow:auto;padding:20px;background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(14,59,92,.6)}
+dialog h2{margin-bottom:8px}
+.led{fill:#5B2A28}.led.an{fill:#FF4B3E}
+svg text{font-family:var(--f-text)}
+@media(max-width:820px){
+ main,.labor,.links,.rechts-sp,.prot{flex:none;min-height:auto}
+ .labor{display:block}.links{display:contents}.links>*,.rechts-sp{margin-bottom:8px}
+ .bild{position:sticky;top:0;z-index:5}
+ .bild svg{max-height:none;min-height:0}
+ .schritte li{font-size:11.5px;padding:4px 2px}
+ .leiste .wo{display:none}.leiste h1{font-size:17px}.leiste button{padding:0 8px}
+ .rolle{flex:none;max-height:260px}
+ .reihe>.n{min-width:100%}
+}
+</style>
+<style>.leiste .zur{color:var(--band-ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}@media(max-width:820px){.leiste .zur span{display:none}}</style>
+</head>
+<body>
+<header class="leiste">
+ <a class="zur" href="index.html" aria-label="Zur Übersicht">←<span> Übersicht</span></a>
+ <h1>Strahlungslabor</h1><span class="wo">DS 2 | Blatt 02B</span>
+ <div class="rechts"><button id="einstieg" aria-pressed="false">Einstieg</button><button id="ton" aria-pressed="false">Ton: aus</button><span id="vb" class="lk-bar" style="display:contents"></span></div>
+</header>
+<main>
+ <ol class="schritte" id="schritte"><li>1 Vermuten</li><li>2 Ohne Probe</li><li>3 Untersuchen</li><li>4 Entscheiden</li><li>5 Auflösung</li></ol>
+ <div class="labor">
+  <div class="links">
+   <div class="kasten bild">
+    <svg id="messplatz" viewBox="0 -62 860 332" role="img" aria-label="Messplatz: links der Probenhalter, in der Mitte Platz für eine Abschirmung, rechts das Zählrohr auf einer Schiene mit Zentimeterskala">
+     <rect y="222" width="860" height="48" fill="#C9D6E2"/>
+     <rect x="60" y="196" width="780" height="14" rx="3" fill="#8A9BAA"/><rect x="60" y="210" width="780" height="12" fill="#6D7F8F"/>
+     <g id="skala"></g>
+     <rect x="96" y="150" width="34" height="46" fill="#5A6C7B"/><rect x="82" y="88" width="68" height="66" rx="6" fill="#7E909F" stroke="#33434F" stroke-width="2"/>
+     <g id="probe"><rect x="122" y="104" width="28" height="34" rx="3" fill="#F2C230" stroke="#33434F" stroke-width="2"/><text id="probetext" x="112" y="76" text-anchor="middle" font-size="19" font-weight="700" fill="#10324D"></text></g>
+     <text id="ohne" x="116" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#56697A">leer</text>
+     <g id="platte"><rect id="plattekoerper" x="158" y="72" width="3" height="124" stroke="#33434F"/><text id="plattetext" x="176" y="60" text-anchor="middle" font-size="16" font-weight="700" fill="#10324D"></text></g>
+     <g id="rohr"><rect x="36" y="140" width="22" height="56" fill="#5A6C7B"/><rect x="0" y="98" width="128" height="46" rx="6" fill="#2F5D82" stroke="#17344B" stroke-width="2"/><rect x="0" y="103" width="7" height="36" fill="#DCE8F3" stroke="#17344B"/><text x="68" y="127" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Zählrohr</text></g>
+     <g transform="translate(-212 -62) scale(1.25)"><rect x="560" y="8" width="284" height="74" rx="8" fill="#24333F"/><rect x="572" y="18" width="128" height="54" rx="4" fill="#CFE3C8"/><text id="zahl" x="690" y="56" text-anchor="end" font-size="32" font-weight="700" fill="#16301C">–</text>
+      <text x="714" y="38" font-size="16" fill="#E4EDF5" font-weight="700">Impulse</text><text id="zeit" x="714" y="60" font-size="16" fill="#E4EDF5">in 5 s</text><circle id="led" class="led" cx="824" cy="44" r="9"/></g>
+    </svg>
+   </div>
+
+   <div class="kasten" id="s1">
+    <p class="auftrag"><b>Drei Proben, drei Strahlungsarten:</b> Eine sendet α-Strahlung aus, eine β-Strahlung und eine γ-Strahlung. Welche Strahlung lässt sich am schwersten abschirmen? Schreibe deine Vermutung auch auf dein Blatt.</p>
+    <div class="reihe" style="margin-top:8px" id="verm"></div>
+    <div class="reihe"><button class="haupt" id="los">Labor öffnen</button><p class="meld" id="m1" aria-live="polite"></p></div>
+   </div>
+
+   <div class="kasten" id="s23" hidden>
+    <p class="auftrag" id="auftrag"></p>
+    <div class="reihe" id="r-probe" style="margin-top:6px"><span class="n">Probe</span></div>
+    <div class="reihe" id="r-schirm"><span class="n">Abschirmung</span></div>
+    <div class="reihe"><label class="n" for="abst">Abstand</label><input type="range" id="abst" min="3" max="30" step="0.5" value="3"><span class="wert" id="abstwert">3 cm</span><span class="reihe" id="r-dauer" role="group" aria-label="Messdauer" style="gap:4px;margin:0"></span><button class="haupt" id="messen">5 s messen</button></div>
+   </div>
+
+   <div class="kasten" id="s4" hidden>
+    <p class="auftrag"><b>Welche Probe ist welche?</b> Begründe jede Entscheidung auf deinem Blatt mit deinen Messwerten.</p>
+    <div class="reihe" style="margin-top:8px" id="wahl"></div>
+    <div class="reihe"><button class="haupt" id="pruefen">Entscheidung prüfen</button><button class="w" id="zurueck">Weiter messen</button></div>
+    <p class="meld" id="m4" aria-live="polite"></p>
+   </div>
+
+   <div class="kasten" id="s5" hidden>
+    <p class="auftrag" id="fazit"></p>
+    <p class="auftrag" style="margin-top:6px"><b class="stern">★ Weiterdenken:</b> Luft hält γ-Strahlung kaum auf. Trotzdem sinkt die Zählrate, wenn du das Zählrohr wegschiebst. Erkläre das auf deinem Blatt.</p>
+    <div class="reihe" style="margin-top:8px"><button class="haupt" id="neu">Neue Proben</button></div>
+   </div>
+  </div>
+
+  <div class="rechts-sp">
+   <div class="tipp" id="tipp" hidden></div>
+   <div class="kasten prot"><h2>Messprotokoll</h2><div class="rolle" tabindex="0" aria-label="Messprotokoll"><table id="tab" hidden><thead><tr><th>Probe</th><th>Abschirmung</th><th>Abstand</th><th>Dauer</th><th>Impulse</th></tr></thead><tbody id="tb"></tbody></table><p class="leer" id="tleer">Hier stehen gleich deine Messwerte (Impulse und Messdauer). Übertrage sie auf dein Blatt.</p></div></div>
+   <button class="haupt" id="weiter" hidden></button>
+   <p class="meld" id="m3" aria-live="polite"></p>
+  </div>
+ </div>
+</main>
+<footer class="fuss"><span>Eigenes Unterrichtsmaterial. Kein offizielles Material der Bremer Bildungsbehörde. Dein Fortschritt wird nur in diesem Browser gespeichert.</span><i></i><button data-d="d1">Datenschutz</button><i></i><button data-d="d2">Impressum</button><i></i><button data-d="d3">Schriftlizenzen</button></footer>
+<dialog id="d1"><h2>Datenschutz</h2><ul><li>Diese Seite sammelt keine Daten: keine Anmeldung, keine Cookies, kein Tracking.</li><li>Dein Stand bleibt nur in diesem Browser und wird gelöscht, wenn du ihn schließt.</li><li>Hosting über GitHub Pages (GitHub, Inc., USA). GitHub verarbeitet beim Aufruf deine IP-Adresse.</li><li>Schriften, Skripte und Bilder kommen von dieser Seite selbst, nichts von fremden Servern.</li><li>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde.</li><li>Verantwortlich: siehe Impressum.</li></ul><button class="w" data-zu>Schließen</button></dialog>
+<dialog id="d2"><h2>Impressum</h2><p><b>Oberschule an der Hermannsburg</b><br>Hermannsburg 32f<br>28259 Bremen<br>E-Mail: 505@schule.bremen.de</p>
+<p>Vertreten durch den Schulleiter Achim Kaschub</p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<dialog id="d3"><h2>Schriftlizenzen</h2><p><b>Carlito</b> – Copyright 2013 The Carlito Project Authors, with Reserved Font Name "Carlito". SIL Open Font License 1.1, unverändert.</p><p><a href="assets/fonts/LIZENZEN.txt" target="_blank" rel="noopener">Vollständiger Lizenztext</a></p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<script>window.SIM_ID='strahlungslabor';</script>
+<script src="data/codes.js"></script>
+<script src="assets/lock.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)}, NS='http://www.w3.org/2000/svg', KEY='phy-rad:strahlungslabor';
+var SCHIRM=[['keine',0,''],['Papier',3,'#FFFFFF'],['Aluminium 5 mm',9,'#C3CDD6'],['Blei 2 cm',36,'#59636C']];
+var NAME={a:'α-Strahlung',b:'β-Strahlung',g:'γ-Strahlung'}, NULLRATE=0.4;
+/* Modellwerte: Durchlass je Abschirmung [keine, Papier, Aluminium 5 mm, Blei 2 cm] */
+var DURCH={a:[1,0,0,0],b:[1,.96,0,0],g:[1,1,.93,.27]};
+var Z, probe=-1, schirm=0, abst=3, dauer=5, lauf=null, einstieg=false, ton=false, ac=null;
+
+function neu(){var art=['a','b','g'];for(var i=2;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=art[i];art[i]=art[j];art[j]=t}
+ Z={schritt:1,verm:'',art:art,akt:[0,0,0].map(function(){return 20+Math.random()*10}),log:[]}}
+function sichern(){try{sessionStorage.setItem(KEY,JSON.stringify(Z))}catch(e){}}
+function laden(){try{var s=JSON.parse(sessionStorage.getItem(KEY));if(s&&s.art&&s.log)return s}catch(e){}return null}
+
+function rate(p,s,d){ if(p<0)return NULLRATE;
+ var a=Z.art[p], luft=a==='a'?1/(1+Math.exp((d-3.7)/.14)):a==='b'?Math.exp(-d/400):1;
+ return NULLRATE+Z.akt[p]*Math.pow(4.5/(d+1.5),2)*DURCH[a][s]*luft }
+function poisson(m){var n=0,x=0;for(;;){x-=Math.log(1-Math.random());if(x>m)return n;n++}}
+function cm(d){return String(d).replace('.',',')+' cm'}
+
+/* Bild */
+(function(){var h='';for(var i=0;i<=30;i++){var x=150+18*i,g=i%5===0;h+='<path d="M'+x+' 196v'+(g?14:7)+'" stroke="#22384A" stroke-width="'+(g?2:1)+'"/>';if(g)h+='<text x="'+x+'" y="241" text-anchor="middle" font-size="16" fill="#22384A">'+i+'</text>'}
+ $('skala').innerHTML=h+'<text x="742" y="241" font-size="16" fill="#22384A">cm</text>'})();
+function bild(){
+ $('rohr').setAttribute('transform','translate('+(150+18*abst)+' 0)');
+ $('probe').style.display=probe<0?'none':'';$('ohne').style.display=probe<0?'':'none';
+ $('probetext').textContent='Probe '+(probe+1);
+ var s=SCHIRM[schirm];$('platte').style.display=schirm?'':'none';
+ $('plattekoerper').setAttribute('width',s[1]);$('plattekoerper').setAttribute('fill',s[2]||'none');$('plattetext').textContent=s[0];$('plattetext').setAttribute('x',158+Math.max(s[1]/2,18));
+ $('abstwert').textContent=cm(abst);$('abst').value=abst}
+
+/* Ton: kurzer Knack, erst nach dem Einschalten */
+function knack(){if(!ton||!ac)return;var o=ac.createBufferSource(),b=ac.createBuffer(1,220,ac.sampleRate),c=b.getChannelData(0);
+ for(var i=0;i<220;i++)c[i]=(Math.random()*2-1)*Math.exp(-i/38);var g=ac.createGain();g.gain.value=.35;o.buffer=b;o.connect(g);g.connect(ac.destination);o.start()}
+$('ton').onclick=function(){ton=!ton;if(ton&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ton&&ac&&ac.state==='suspended')ac.resume();this.textContent='Ton: '+(ton?'an':'aus');this.setAttribute('aria-pressed',ton)};
+
+/* Laufendes Zählrohr */
+var alt=0,ledaus=0;
+function takt(t){var dt=Math.min(.1,(t-alt)/1000);alt=t;
+ if(Z.schritt>=2&&Z.schritt<=3){
+  if(lauf){var rest=dauer-lauf.t;if(dt>rest)dt=rest}
+  var n=poisson(rate(probe,schirm,abst)*dt);
+  if(n){knack();$('led').classList.add('an');ledaus=t+60}
+  if(lauf){lauf.t+=dt;lauf.n+=n;$('zahl').textContent=lauf.n;$('zeit').textContent='noch '+Math.ceil(dauer-lauf.t-1e-9)+' s';if(lauf.t>=dauer-1e-6)fertig()}}
+ if(t>ledaus)$('led').classList.remove('an');
+ requestAnimationFrame(takt)}
+function fertig(){Z.log.push([probe,schirm,abst,lauf.n,dauer]);lauf=null;$('zeit').textContent='in '+dauer+' s';sperre(false);sichern();protokoll();zeige()}
+function sperre(x){document.querySelectorAll('#s23 button,#s23 input,#weiter').forEach(function(e){e.disabled=x});$('messen').textContent=x?'Messung läuft':dauer+' s messen'}
+$('messen').onclick=function(){lauf={t:0,n:0};$('m3').textContent='';sperre(true)};
+function anzeigeLeer(){$('zahl').textContent='–';$('zeit').textContent='in '+dauer+' s';$('m3').textContent=''}
+
+function knopf(ziel,texte,fn){return texte.map(function(t,i){var b=document.createElement('button');b.className='w';b.textContent=t;b.onclick=function(){fn(i)};ziel.append(b);return b})}
+var kp=knopf($('r-probe'),['Probe 1','Probe 2','Probe 3'],function(i){probe=i;anzeigeLeer();zeige()});
+var ks=knopf($('r-schirm'),SCHIRM.map(function(s){return s[0]}),function(i){schirm=i;anzeigeLeer();zeige()});
+var kd=knopf($('r-dauer'),['5 s','10 s'],function(i){dauer=[5,10][i];$('messen').textContent=dauer+' s messen';anzeigeLeer();zeige()});
+var kv=knopf($('verm'),['α-Strahlung','β-Strahlung','γ-Strahlung'],function(i){Z.verm='abg'[i];$('m1').textContent='';sichern();zeige()});
+$('abst').oninput=function(){abst=+this.value;anzeigeLeer();bild();tipp()};
+$('los').onclick=function(){if(!Z.verm){$('m1').textContent='Wähle zuerst deine Vermutung.';return}geh(2)};
+$('einstieg').onclick=function(){einstieg=!einstieg;this.setAttribute('aria-pressed',einstieg);zeige();protokoll()};
+
+function protokoll(){var l=Z.log.slice().map(function(e,i){return e.slice(0,4).concat(e[4]||10,i)}).sort(function(a,b){return a[0]-b[0]||a[5]-b[5]});
+ $('tab').hidden=!l.length;$('tleer').hidden=!!l.length;var tb=$('tb');tb.textContent='';
+ l.forEach(function(e){var r=tb.insertRow();[e[0]<0?'ohne':String(e[0]+1),SCHIRM[e[1]][0],cm(e[2]),e[4]+' s',String(e[3])].forEach(function(x){r.insertCell().textContent=x});if(e[5]===Z.log.length-1){r.style.background='var(--sky)';setTimeout(function(){r.scrollIntoView&&(r.parentNode.parentNode.parentNode.scrollTop=Math.max(0,r.offsetTop-90))},0)}})}
+
+function fehlt(){for(var p=0;p<3;p++){var s={};Z.log.forEach(function(e){if(e[0]===p)s[e[1]]=1});
+ if(!s[0])return 'Miss Probe '+(p+1)+' zuerst ohne Abschirmung.';if(Object.keys(s).length<3)return 'Miss Probe '+(p+1)+' noch mit einer anderen Abschirmung.'}return ''}
+$('weiter').onclick=function(){if(Z.schritt===2)return geh(3);var f=fehlt();if(f){$('m3').textContent=f;return}geh(4)};
+$('zurueck').onclick=function(){geh(3)};
+$('neu').onclick=function(){var v=Z.verm;neu();Z.verm=v;Z.schritt=2;sichern();geh(2)};
+
+var sel=[0,1,2].map(function(i){var l=document.createElement('label'),s=document.createElement('select');l.className='reihe';l.style.margin=0;l.append('Probe '+(i+1)+': ',s);
+ s.innerHTML='<option value="">wählen</option><option value="a">α</option><option value="b">β</option><option value="g">γ</option>';s.onchange=function(){$('m4').textContent=''};$('wahl').append(l);return s});
+$('pruefen').onclick=function(){var v=sel.map(function(s){return s.value}),m=$('m4');
+ if(v.indexOf('')>=0){m.textContent='Wähle für jede Probe eine Strahlungsart.';return}
+ if(v[0]===v[1]||v[0]===v[2]||v[1]===v[2]){m.textContent='Jede Strahlungsart kommt genau einmal vor.';return}
+ if(v.join()===Z.art.join()){geh(5);return}
+ m.textContent='Das passt noch nicht zu allen Messwerten. Vergleiche, was sich hinter Papier und hinter Aluminium ändert.'};
+
+function tipp(){var t='';if(einstieg){
+ if(Z.schritt===1)t='Abschirmen heißt: Ein Stoff hält die Strahlung auf.';
+ if(Z.schritt===2)t='Drücke auf „'+dauer+' s messen“. Zähle mit: Knackt es auch ohne Probe?';
+ if(Z.schritt===3){var p=probe<0?0:probe,s={};Z.log.forEach(function(e){if(e[0]===p&&e[2]===3)s[e[1]]=1});var n=[0,1,2,3].filter(function(i){return !s[i]})[0];
+  t=n===undefined?'Probe '+(p+1)+' ist fertig. Nimm die nächste Probe oder verändere den Abstand.':'Probe '+(p+1)+': Lass den Abstand bei 3 cm. Miss jetzt '+(n?'mit '+SCHIRM[n][0]:'ohne Abschirmung')+'.'}
+ if(Z.schritt===4)t='Papier stoppt? Aluminium stoppt? Oder kommt immer noch etwas durch? Vergleiche jede Zahl mit der Messung ohne Probe.';
+ if(Z.schritt===5)t='Sieh dir das Bild an: Wo hört jede Linie auf?'}
+ $('tipp').hidden=!t;$('tipp').textContent=t}
+
+/* Auflösung */
+function strahl(x1,x2,y,a){if(a==='g'){var d='M'+x1+' '+y,x=x1,h=x1>640?5:11;for(;x<x2-15;x+=16)d+='q4 '+(-h)+' 8 0t8 0';return '<path d="'+d+'" fill="none" stroke="#F59A3A" stroke-width="'+(x1>640?1.8:3.5)+'"/>'}
+ return '<path d="M'+x1+' '+y+'H'+x2+'" stroke="'+(a==='a'?'#E0605B':'#3D8BD0')+'" stroke-width="'+(a==='a'?8:4)+'"'+(a==='a'?' stroke-dasharray="16 6"':'')+'/>'}
+function loesungsbild(){var h='',T='<text font-size="17" font-weight="700" fill="#10324D" ';
+ [[330,4,'#FFFFFF','Papier'],[470,12,'#C3CDD6','Aluminium'],[600,40,'#59636C','Blei']].forEach(function(p){h+='<rect x="'+p[0]+'" y="34" width="'+p[1]+'" height="222" fill="'+p[2]+'" stroke="#33434F"/>'+T+'x="'+(p[0]+p[1]/2)+'" y="24" text-anchor="middle">'+p[3]+'</text>'});
+ ['a','b','g'].forEach(function(a,i){var y=74+72*i,p=Z.art.indexOf(a)+1;h+=T+'x="16" y="'+(y-3)+'">'+NAME[a]+'</text><text x="16" y="'+(y+17)+'" font-size="16" fill="#22384A">Probe '+p+'</text>';
+  var k=function(x,yy,r,f){return '<circle cx="'+x+'" cy="'+yy+'" r="'+r+'" fill="'+f+'" stroke="#33434F"/>'};
+  if(a==='a')h+=k(150,y-7,8,'#E0605B')+k(164,y-7,8,'#B3B3B3')+k(150,y+7,8,'#B3B3B3')+k(164,y+7,8,'#E0605B');
+  if(a==='b')h+=k(157,y,7,'#3D8BD0');
+  h+=strahl(182,a==='a'?328:a==='b'?468:600,y,a);if(a==='g')h+=strahl(644,840,y,a)});
+ return h}
+
+function geh(n){Z.schritt=n;sichern();if(n===2){probe=-1;schirm=0;abst=3}if(n===3&&probe<0)probe=0;if(n===4)$('m4').textContent='';anzeigeLeer();zeige();protokoll()}
+function zeige(){var n=Z.schritt,l=$('schritte').children;
+ for(var i=0;i<5;i++){l[i].className=i<n-1?'fertig':'';if(i===n-1)l[i].setAttribute('aria-current','step');else l[i].removeAttribute('aria-current')}
+ $('s1').hidden=n!==1;$('s23').hidden=n!==2&&n!==3;$('s4').hidden=n!==4;$('s5').hidden=n!==5;
+ $('r-probe').hidden=$('r-schirm').hidden=n!==3;
+ kd.forEach(function(b,i){b.setAttribute('aria-pressed',dauer===[5,10][i])});kv.forEach(function(b,i){b.setAttribute('aria-pressed',Z.verm==='abg'[i])});
+ kp.forEach(function(b,i){b.setAttribute('aria-pressed',i===probe)});ks.forEach(function(b,i){b.setAttribute('aria-pressed',i===schirm)});
+ if(n===2)$('auftrag').innerHTML='<b>Der Probenhalter ist leer.</b> Miss mehrmals und schreibe die Werte auf. Was fällt dir auf?';
+ if(n===3)$('auftrag').innerHTML='<b>Untersuche die drei Proben.</b> Verändere immer nur eine Sache. Vergleiche nur Werte mit gleicher Messdauer.';
+ var w=$('weiter'),leer=Z.log.filter(function(e){return e[0]<0}).length;w.hidden=!(n===2&&leer>=2||n===3);w.textContent=n===2?'Proben holen':'Ich kann entscheiden';
+ if(n===5){$('loesung').style.display='';$('loesung').innerHTML=loesungsbild();$('messplatz').style.display='none';
+  $('fazit').innerHTML='<b>Deine Entscheidung passt zu den Messwerten.</b> Vermutet hattest du: '+NAME[Z.verm]+' lässt sich am schwersten abschirmen. Vergleiche mit dem Bild und halte das Ergebnis auf deinem Blatt fest.'}
+ else{$('loesung').style.display='none';$('messplatz').style.display='';bild()}
+ tipp()}
+var ls=document.createElementNS(NS,'svg');ls.id='loesung';ls.setAttribute('viewBox','0 -30 860 332');ls.setAttribute('role','img');ls.setAttribute('aria-label','Auflösung: Die Linie der Alphastrahlung endet am Papier, die der Betastrahlung am Aluminium. Gammastrahlung kommt geschwächt auch hinter dem Blei an.');$('messplatz').after(ls);
+
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){$(b.dataset.d).showModal()}});
+document.querySelectorAll('[data-zu]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+Z=laden();if(!Z)neu();if(Z.schritt===3)probe=0;
+zeige();protokoll();requestAnimationFrame(function(t){alt=t;takt(t)});
+})();
+</script>
+<script src="assets/vollbild.js"></script>
+</body>
+</html>

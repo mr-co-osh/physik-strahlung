@@ -1,0 +1,28 @@
+/* Fachwort-Glossar Strahlung und Radioaktivität (Physik 9/10), DS 1–2 – ENTWURF zur Freigabe. Felder wie in der Reihe Energie. */
+window.GLOSSAR = [
+  { b: 'elektromagnetisches Spektrum', r: 'spektrum', ds: '1', n: 'basis', e: 'Alle elektromagnetischen Wellen, geordnet nach Wellenlänge und Energie.', s: 'Das sichtbare Licht ist nur ein kleiner Teil im elektromagnetischen Spektrum.', g: 'elektromagnetischen Spektrum' },
+  { b: 'Wellenlänge', r: 'spektrum', ds: '1', n: 'basis', kern: true, e: 'Abstand von einem Wellenberg zum nächsten. Je kleiner, desto mehr Energie hat die Strahlung.', s: 'Radiowellen haben eine große Wellenlänge.' },
+  { b: 'Infrarot', r: 'spektrum', ds: '1', n: 'basis', e: 'Unsichtbare Strahlung mit etwas weniger Energie als rotes Licht.', s: 'Eine Fernbedienung sendet Infrarot aus.' },
+  { b: 'ionisierende Strahlung', r: 'spektrum', ds: '1', n: 'basis', kern: true, e: 'Strahlung mit so viel Energie, dass sie Elektronen aus Atomen herausschlagen kann.', s: 'Röntgenstrahlung ist ionisierende Strahlung.' },
+  { b: 'Ion', r: 'spektrum', ds: '1', n: 'basis', e: 'Ein Atom, das Elektronen verloren oder aufgenommen hat und deshalb geladen ist.', s: 'Verliert ein Atom ein Elektron, wird es zu einem positiven Ion.' },
+  { b: 'radioaktiv', r: 'spektrum', ds: '1', n: 'basis', kern: true, e: 'So nennt man einen Stoff, dessen Atomkerne von selbst zerfallen und dabei ionisierende Strahlung aussenden.', s: 'Uran ist radioaktiv.' },
+  { b: 'Zählrohr', r: 'spektrum', ds: '1', n: 'basis', kern: true, e: 'Messgerät, das ionisierende Strahlung nachweist. Oft hört man dabei ein Knacken.', s: 'Das Zählrohr knackt auch ohne Probe.' },
+  { b: 'Impuls', r: 'spektrum', ds: '1', n: 'basis', kern: true, e: 'Ein einzelnes Signal im Zählrohr. Man hört es als Knacken.', s: 'In einer Minute zählen wir 20 Impulse.', g: 'Impulse' },
+  { b: 'Zählrate', r: 'spektrum', ds: '1', n: 'basis', kern: true, e: 'Zahl der Impulse in einer bestimmten Zeit, zum Beispiel in einer Minute.', s: 'Näher an der Probe ist die Zählrate größer.' },
+  { b: 'Nullrate', r: 'spektrum', ds: '1', n: 'basis', e: 'Zählrate ohne Probe. Sie entsteht durch die natürliche Umgebungsstrahlung.', s: 'Vor jeder Messung bestimmt man die Nullrate.' },
+  { b: 'Umgebungsstrahlung', r: 'spektrum', ds: '1', n: 'basis', e: 'Ionisierende Strahlung, die es überall gibt, zum Beispiel aus dem Boden, aus Baustoffen und aus dem Weltall.', s: 'Die natürliche Umgebungsstrahlung ist nicht an jedem Ort gleich stark.' },
+  { b: 'Radon', k: 'Rn', r: 'spektrum', ds: '1', n: 'basis', e: 'Radioaktives Gas, das aus dem Boden in die Luft gelangt.', s: 'In schlecht gelüfteten Kellern kann sich Radon sammeln.' },
+  { b: 'Atomkern', r: 'kern', ds: '2', n: 'basis', kern: true, e: 'Die winzige Mitte des Atoms aus Protonen und Neutronen.', s: 'Im Atomkern steckt fast die ganze Masse des Atoms.' },
+  { b: 'Proton', k: 'p', r: 'kern', ds: '2', n: 'basis', kern: true, e: 'Positiv geladenes Teilchen im Atomkern.', s: 'Ein Kohlenstoffkern hat immer sechs Protonen.', g: 'Protonen' },
+  { b: 'Neutron', k: 'n', r: 'kern', ds: '2', n: 'basis', kern: true, e: 'Ungeladenes Teilchen im Atomkern.', s: 'Ein Neutron hat keine elektrische Ladung.' },
+  { b: 'Kernkraft', r: 'kern', ds: '2', n: 'basis', e: 'Sehr starke Anziehung zwischen allen Kernteilchen. Sie wirkt nur auf ganz kurze Entfernung.', s: 'Die Kernkraft hält Protonen und Neutronen zusammen.' },
+  { b: 'Ordnungszahl', r: 'kern', ds: '2', n: 'basis', e: 'Zahl der Protonen im Kern. Sie legt das Element fest.', s: 'Uran hat die Ordnungszahl 92.' },
+  { b: 'Massenzahl', r: 'kern', ds: '2', n: 'basis', e: 'Zahl der Protonen und Neutronen zusammen.', s: 'Helium-4 hat die Massenzahl 4.' },
+  { b: 'Isotop', r: 'kern', ds: '2', n: 'basis', e: 'Isotope sind Atome desselben Elements mit verschieden vielen Neutronen.', s: 'Kohlenstoff-14 ist ein radioaktives Isotop.' },
+  { b: 'Kernumwandlung', r: 'kern', ds: '2', n: 'basis', kern: true, e: 'Ein instabiler Kern wandelt sich von selbst in einen anderen Kern um.', s: 'Bei einer Kernumwandlung kann ein neues Element entstehen.' },
+  { b: 'α-Zerfall', r: 'kern', ds: '2', n: 'basis', e: 'Der Kern stößt einen Heliumkern aus und verliert zwei Protonen und zwei Neutronen.', s: 'Beim α-Zerfall sinkt die Massenzahl um 4.' },
+  { b: 'β-Zerfall', r: 'kern', ds: '2', n: 'basis', e: 'Im Kern wandelt sich ein Neutron in ein Proton und ein Elektron um. Das Elektron verlässt den Kern.', s: 'Beim β-Zerfall bleibt die Massenzahl gleich.' },
+  { b: 'γ-Strahlung', r: 'kern', ds: '2', n: 'basis', e: 'Sehr energiereiche elektromagnetische Welle aus dem Atomkern.', s: 'Bei der Abgabe von γ-Strahlung bleibt das Element gleich.' },
+  { b: 'Abschirmung', r: 'kern', ds: '2', n: 'basis', kern: true, e: 'Ein Stoff, der Strahlung aufhält oder schwächt.', s: 'Als Abschirmung untersuchen wir Papier, Aluminium und Blei.' },
+  { b: 'Zerfallsgleichung', r: 'kern', ds: '2', n: 'stern', e: 'Kurze Schreibweise für eine Kernumwandlung. Massenzahlen und Ordnungszahlen sind links und rechts zusammen gleich groß.', s: 'In der Zerfallsgleichung steht links der alte Kern.' }
+];
