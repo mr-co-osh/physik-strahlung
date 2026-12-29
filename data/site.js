@@ -56,6 +56,7 @@ window.SITE = {
     { id: 'kernenergie', phase: 3, ds: 'DS 6–7', titel: 'Kernenergie und Endlager',
       text: 'Kettenreaktion, Kernkraftwerk, Endlagerung',
       items: [{ typ: 'sim', titel: 'Reaktor steuern', kurz: 'Kettenreaktion gleichmäßig halten', n: 'beide', ein: true, href: 'reaktor.html' }, { typ: 'sim', titel: 'Zeitreise Endlager', kurz: 'Was strahlt nach 10 000 Jahren?', n: 'beide', ein: true, href: 'zeitreise.html' },
+        { typ: 'sim', titel: 'Plasma zünden', kurz: 'Kernfusion auf der Erde', n: 'beide', ein: true, href: 'plasma.html' },
         { typ: 'zuordnen', titel: 'Chance oder Risiko?', kurz: 'Argumente zuordnen', n: 'basis', ein: true, href: 'uebung.html#chancen-risiken' },
         { typ: 'quiz', titel: 'Energie aus Uran', kurz: 'Rechnen mit Kernenergie', n: 'stern', href: 'uebung.html#energie-uran' }] },
     { id: 'abschluss', phase: 4, ds: 'DS 8–9', titel: 'Wiederholen',

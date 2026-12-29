@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plasma zünden</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--a:#E0605B;--b:#3D8BD0;--g:#F59A3A;--neutron:#B3B3B3}
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100dvh;font-size:16px;line-height:1.4}
+.leiste{display:flex;align-items:center;gap:12px;background:var(--band);color:var(--band-ink);padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid #2E9A5C;min-height:48px}
+.leiste h1{color:var(--band-ink);font-size:20px}
+.leiste .wo{color:var(--band-muted);font-size:14px}
+.leiste button{font:700 14px var(--f-text);color:var(--band-ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:9px;min-height:34px;padding:0 12px;cursor:pointer}
+.leiste button[aria-pressed=true]{background:var(--band-ink);color:#0E3B5C}
+.leiste .rechts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.leiste .vb-knopf{position:static!important;box-shadow:none!important;padding:0!important;width:36px!important;height:36px!important;margin-left:0!important}
+.leiste .vb-knopf svg{width:20px;height:20px}
+main{padding:8px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));gap:8px;flex:1;max-width:1240px;width:100%;margin:0 auto;min-height:0}
+ol.schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.schritte li{font-weight:700;font-size:14px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 8px;text-align:center}
+.schritte li[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+.schritte li.fertig{color:var(--green-d);border-color:var(--green)}
+.labor{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:10px;flex:1;min-height:0}
+.links,.rechts-sp{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.kasten{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bild{padding:0;overflow:hidden}
+.bild svg{display:block;width:100%;height:auto;max-height:calc(100dvh - 412px);min-height:190px;background:#EAF2F9}
+.auftrag{font-size:16px}
+.auftrag b{color:var(--ink)}
+.reihe{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reihe+.reihe{margin-top:8px}
+.reihe>.n{font-weight:700;color:var(--ink);min-width:104px}
+.w{font:700 15px var(--f-text);min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.w[aria-pressed=true]{border-color:var(--blue);background:var(--sky);color:var(--navy)}
+.haupt{font:700 17px var(--f-text);min-height:48px;padding:0 20px;border-radius:10px;border:0;background:#1F6FB2;color:#fff;cursor:pointer}
+.haupt:disabled{background:var(--line);color:var(--muted);cursor:default}
+#r-dauer .w{padding:0 9px}
+.w:disabled{opacity:.55;cursor:default}
+input[type=range]{flex:1;min-width:150px;height:44px;accent-color:var(--blue)}
+.wert{font-weight:700;color:var(--blue);min-width:66px;font-variant-numeric:tabular-nums}
+.meld{min-height:1.4em;font-weight:700;color:var(--bad)}
+.meld.gut{color:var(--green-d)}
+.prot{flex:1;min-height:120px;display:flex;flex-direction:column}
+.prot h2,.kasten h2{font-size:17px;margin-bottom:4px}
+.rolle{overflow:auto;flex:1 1 0;min-height:90px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{position:sticky;top:0;background:var(--sky);color:var(--navy);font-size:14px}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font-weight:700;color:var(--ink)}
+.leer{color:var(--muted);font-size:15px;padding:8px 0}
+select{font:700 16px var(--f-text);min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--surface);color:var(--ink);padding:0 8px}
+.stern{color:var(--green-d)}
+.tipp{background:var(--mint);border-radius:10px;padding:8px 12px;color:var(--text)}
+[hidden]{display:none!important}
+.fuss{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:center;font-size:12.5px;line-height:1.3;color:var(--muted);padding:3px 16px calc(5px + env(safe-area-inset-bottom,0px))}
+.fuss button{font:700 12.5px var(--f-text);color:var(--blue);background:none;border:0;padding:4px 2px;cursor:pointer}
+.fuss i{width:1px;height:12px;background:var(--line)}
+dialog{border:0;border-radius:14px;max-width:min(640px,92vw);max-height:84dvh;overflow:auto;padding:20px;background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(14,59,92,.6)}
+dialog h2{margin-bottom:8px}
+.led{fill:#5B2A28}.led.an{fill:#FF4B3E}
+svg text{font-family:var(--f-text)}
+@media(max-width:820px){
+ main,.labor,.links,.rechts-sp,.prot{flex:none;min-height:auto}
+ .labor{display:block}.links{display:contents}.links>*,.rechts-sp{margin-bottom:8px}
+ .bild{position:sticky;top:0;z-index:5}
+ .bild svg{max-height:none;min-height:0}
+ .schritte li{font-size:11.5px;padding:4px 2px}
+ .leiste .wo{display:none}.leiste h1{font-size:17px}.leiste button{padding:0 8px}
+ .rolle{flex:none;max-height:260px}
+ .reihe>.n{min-width:100%}
+}
+main{display:flex;flex-direction:column;gap:10px}ol.schritte{grid-template-columns:repeat(3,minmax(0,1fr))}
+.zr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:10px;flex:1;min-height:0}.steuer{grid-column:1/-1;height:184px;overflow:hidden}.cv{grid-row:2/4}.kopfz{display:flex;gap:14px;align-items:flex-start}.kopfz .auftrag{flex:1}.kopfz .haupt{flex:none}.rs{min-height:0}
+.cv{position:relative;min-height:0;background:#F1F6FB;border:1px solid var(--line);border-radius:12px;overflow:hidden}.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.unten{display:flex;flex-direction:column;gap:8px;justify-content:flex-end}.kl{font-size:14px;color:var(--muted)}#zeit{min-width:120px}
+#ri td,#ri th{padding:7px 6px}#ri .zahl{text-align:center}#ri .zahl:last-child{text-align:center}#ri .gr{color:var(--green-d);font-weight:700}
+.gross{font-size:40px;font-weight:700;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}.gross small{font-size:16px;font-weight:400;color:var(--muted)}
+.ziel{margin-top:10px}.ziel .bk{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:3px}.ziel .bk i{display:block;height:100%;background:var(--green);width:0}.ziel.jetzt{font-weight:700;color:var(--navy)}
+@media(min-width:821px) and (max-height:720px){#ri td,#ri th{padding:4px 6px}#ri p{margin-top:6px!important;font-size:14.5px!important;line-height:1.3}}
+.noch{border:1px solid var(--line);background:var(--bg);border-radius:8px;width:34px;height:30px;font-size:17px;color:var(--blue);cursor:pointer}.noch:disabled{opacity:.4}
+@media(max-width:820px){.zr{display:flex;flex-direction:column}.steuer{height:176px;flex:none}.drei .steuer{height:190px}.cv{flex:none;height:46vw;min-height:200px}.zwei .rs{order:3}.zwei .unten{order:2}.kl{display:none}.reihe>.n{min-width:0}#zeit{flex:1 1 180px}.gross{font-size:30px}}
+@media(max-width:520px){.kopfz{flex-direction:column;gap:6px}.kopfz .auftrag{order:2;flex:none}.kopfz .haupt{width:100%;min-height:42px;font-size:16px}.steuer{height:206px;padding:8px 10px}.zwei .steuer{height:236px}.drei .steuer{height:262px}.steuer .auftrag{font-size:15px}.steuer .reihe{gap:6px}#wahl button{font-size:14px;padding:0 9px;min-height:42px;flex:1 1 auto}.meld{font-size:14.5px;line-height:1.25}#hoch,#tief{flex:1}}
+[hidden]{display:none!important}
+.pl{margin-top:8px}.pl b{display:block;font-size:14px;color:var(--navy);margin-bottom:3px}.pl div{display:flex;gap:6px;flex-wrap:wrap}.pl .w{min-height:38px;padding:0 10px;font-size:14.5px;flex:1 1 auto}
+.erg{display:grid;grid-template-columns:26px 1fr;gap:2px 6px;margin-top:9px;font-size:15px;line-height:1.3}.erg i{font-style:normal;font-weight:700;font-size:18px;text-align:center}.erg .ja{color:var(--green-d)}.erg .na{color:#B3261E}.erg .vi{color:#9A5B00}
+.schatz{margin-top:9px;font-size:15px;color:var(--text)}
+@media(min-width:821px) and (max-height:720px){.pl{margin-top:5px}.pl .w{min-height:33px;font-size:14px}.erg{font-size:14px;margin-top:6px}.schatz{font-size:14px;margin-top:6px}.eins #ri td,.eins #ri th{padding:3px 6px;font-size:14.5px}.eins #ri p{font-size:14px!important;line-height:1.25}}
+@media(max-width:820px){.steuer,.drei .steuer{height:230px}.zwei .steuer{height:150px}}
+@media(max-width:520px){.steuer{height:300px}.zwei .steuer{height:172px}.drei .steuer{height:270px}#zeit{flex:1 1 100%}#r-zeit .n{display:none}.pl .w{min-height:44px}}
+@media(min-width:821px){.zwei .steuer{height:122px}.drei .steuer{height:136px}}
+.rg{margin-top:12px}.rg label{display:flex;justify-content:space-between;font-weight:700;color:var(--navy);font-size:15.5px}.rg input{width:100%;height:34px;accent-color:var(--blue)}.rg small{display:block;color:var(--muted);font-size:13.5px;margin-top:-2px}
+@media(min-width:821px){.steuer,.zwei .steuer,.drei .steuer{height:146px}}
+@media(min-width:821px) and (max-height:720px){.rg{margin-top:5px}.rg input{height:26px}.rg small{font-size:13px}.rg label{font-size:14.5px}}
+@media(max-width:820px){.eins .steuer,.zwei .steuer,.drei .steuer{height:172px}.drei .rs{order:3}.drei .unten{order:2}}
+@media(max-width:520px){.eins .steuer,.zwei .steuer,.drei .steuer{height:262px}}
+
+.eins #ri th:last-child,.eins #ri td:last-child{text-align:left}
+.eins #ri td:first-child{white-space:nowrap}
+
+.was{display:block;margin-top:5px;font-size:15.5px;line-height:1.35}
+.zwei #ri p{font-size:15px;line-height:1.35}.wk{font-size:16px;color:var(--navy);margin:9px 0 2px}.spir{display:block;width:100%;max-width:330px;height:auto}.spt{font-size:13.5px!important;font-weight:700;margin:0 0 4px}
+@media(min-width:821px) and (max-height:720px){.was{font-size:14.5px;line-height:1.3}.zwei #ri p{font-size:13.5px!important;line-height:1.28;margin-top:4px!important}.wk{font-size:14.5px;margin:5px 0 0}.spir{max-width:250px}}
+@media(max-width:820px){.drei .steuer{height:190px}}
+@media(max-width:520px){.drei .steuer{height:330px}}
+</style>
+<style>.leiste .zur{color:var(--band-ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}@media(max-width:820px){.leiste .zur span{display:none}}</style>
+</head>
+<body>
+<header class="leiste">
+ <a class="zur" href="index.html" aria-label="Zur Übersicht">←<span> Übersicht</span></a>
+ <h1>Plasma zünden</h1><span class="wo">DS 11 | vereinfachtes Modell</span>
+ <div class="rechts"><button id="neu">Von vorn</button><button id="einstieg" aria-pressed="false">Einstieg</button><span id="vb" class="lk-bar" style="display:contents"></span></div>
+</header>
+<main>
+ <ol class="schritte" id="schritte"><li>1 | Verschmelzen</li><li>2 | Einschließen</li><li>3 | Zünden</li></ol>
+ <div class="zr">
+  <div class="kasten steuer"><div class="kopfz"><p class="auftrag" id="auf" aria-live="polite"></p><button class="haupt" id="weiter" hidden></button></div><div class="reihe" id="wahl" style="margin-top:8px"></div>
+   <p class="meld" id="m" aria-live="polite"></p></div>
+  <div class="cv"><canvas id="c" role="img" aria-label=""></canvas></div>
+  <div class="kasten rs"><h2 id="rh"></h2><div id="ri"></div></div>
+  <div class="unten"><div class="tipp" id="tipp" hidden></div></div>
+ </div>
+</main>
+<footer class="fuss"><span>Eigenes Unterrichtsmaterial. Kein offizielles Material der Bremer Bildungsbehörde. Dein Fortschritt wird nur in diesem Browser gespeichert.</span><i></i><button data-d="d1">Datenschutz</button><i></i><button data-d="d2">Impressum</button><i></i><button data-d="d3">Schriftlizenzen</button></footer>
+<dialog id="d1"><h2>Datenschutz</h2><ul><li>Diese Seite sammelt keine Daten: keine Anmeldung, keine Cookies, kein Tracking.</li><li>Dein Stand bleibt nur in diesem Browser und wird gelöscht, wenn du ihn schließt.</li><li>Hosting über GitHub Pages (GitHub, Inc., USA). GitHub verarbeitet beim Aufruf deine IP-Adresse.</li><li>Schriften, Skripte und Bilder kommen von dieser Seite selbst, nichts von fremden Servern.</li><li>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde.</li><li>Verantwortlich: siehe Impressum.</li></ul><button class="w" data-zu>Schließen</button></dialog>
+<dialog id="d2"><h2>Impressum</h2><p><b>Oberschule an der Hermannsburg</b><br>Hermannsburg 32f<br>28259 Bremen<br>E-Mail: 505@schulverwaltung.bremen.de</p>
+<p>Vertreten durch den Schulleiter Achim Kaschub</p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<dialog id="d3"><h2>Schriftlizenzen</h2><p><b>Carlito</b> – Copyright 2013 The Carlito Project Authors, with Reserved Font Name "Carlito". SIL Open Font License 1.1, unverändert.</p><p><a href="assets/fonts/LIZENZEN.txt" target="_blank" rel="noopener">Vollständiger Lizenztext</a></p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},KEY='phy-rad:plasma',c=$('c'),x=c.getContext('2d'),W=760,HH=400,ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches,einstieg=false;
+var TEMP=[[1,'1 Million °C'],[20,'20 Millionen °C'],[150,'150 Millionen °C']];
+function neu(){return{s:1,b:[],q1:0,m:[],q2:0,T:50,n:60,t:.2,z:0,q3:0}}
+var Z=neu();try{var g=JSON.parse(sessionStorage.getItem(KEY));if(g&&g.s)Z=g}catch(e){}
+function sichern(){try{sessionStorage.setItem(KEY,JSON.stringify(Z))}catch(e){}}
+function meld(t,gut){$('m').textContent=t||'';$('m').className='meld'+(gut?' gut':'')}
+/* Fusion von Wasserstoff-2 und Wasserstoff-3: Reaktivität in 1e-22 m³/s über der Temperatur in keV (gerundete Tabellenwerte) */
+var RE=[[1,.00007],[2,.003],[5,.13],[10,1.13],[15,2.7],[20,4.24],[30,6.65],[50,8.65],[70,8.9],[100,8.45]];
+function reakt(k){if(k<=1)return RE[0][1]*k;for(var i=1;i<RE.length;i++)if(k<=RE[i][0]){var a=RE[i-1],b=RE[i],u=Math.log(k/a[0])/Math.log(b[0]/a[0]);return a[1]*Math.pow(b[1]/a[1],u)}return 8.45}
+/* Heizung durch die Heliumkerne geteilt durch die Wärmeverluste. n in 1e18 pro m³, t in s, T in Mio. °C */
+function anteil(T,n,t){var k=T/11.6;return n*1e18*t*reakt(k)*1e-22*3500/(12*k)}
+/* ---------- Zeichnen ---------- */
+function kreis(a,b,r,f,k,w){x.beginPath();x.arc(a,b,r,0,7);if(f){x.fillStyle=f;x.fill()}if(k){x.strokeStyle=k;x.lineWidth=w||1.3;x.stroke()}}
+function txt(p,s,a,b,f,w,al){x.font=(w||700)+' '+p+'px Carlito,sans-serif';x.fillStyle=f||'#10324D';x.textAlign=al||'center';x.fillText(s,a,b)}
+function kasten(a,b,w,h,r,f,k,l){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h);if(f){x.fillStyle=f;x.fill()}if(k){x.strokeStyle=k;x.lineWidth=l||2;x.stroke()}}
+var kl=1;
+function mal(){var r=c.getBoundingClientRect(),d=Math.min(3,devicePixelRatio||1);if(r.width<2)return;var w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ var k=Math.min(r.width/W,r.height/HH);kl=k<.62?1.4:1;x.setTransform(d,0,0,d,0,0);x.fillStyle=Z.s===1?'#0F2536':'#F1F6FB';x.fillRect(0,0,r.width,r.height);x.setTransform(d*k,0,0,d*k,d*(r.width-W*k)/2,d*(r.height-HH*k)/2);[mal1,mal2,mal3][Z.s-1]()}
+function teil(a,b,p,r){kreis(a,b,r,p?'#E0605B':'#B3B3B3',p?'#7A1F18':'#55595E',1.6);if(p)txt(r*1.5,'+',a,b+r*.5,'#fff')}
+function kern(a,b,z,n,r,w){var l=[];for(var i=0;i<z+n;i++)l.push(i<z);var N=l.length,o=N===2?[[-.95,0],[.95,0]]:N===3?[[-.95,.55],[.95,.55],[0,-1.05]]:[[-.95,-.95],[.95,.95],[.95,-.95],[-.95,.95]];if(N===4)l=[1,1,0,0];x.save();x.translate(a,b);x.rotate(w||0);x.restore();
+ o.map(function(q,i){var s=Math.sin(w||0),k=Math.cos(w||0);return[a+(q[0]*k-q[1]*s)*r,b+(q[0]*s+q[1]*k)*r,l[i]]}).forEach(function(q){teil(q[0],q[1],q[2],r)})}
+var A={t:0,k:-1};
+/* ---------- 1 Verschmelzen ---------- */
+function mal1(){var k=A.k,u=A.t,y=200,r=19;txt(19*kl,k<0?'Wähle eine Temperatur.':TEMP[k][1],W/2,40,'#EAF2F8');
+ var nah=k<0?260:[120,62,0][k],d;
+ if(k<0||u===0){d=260}else if(k<2){d=u<.5?260-(260-nah)*Math.sin(u*Math.PI):260-(260-nah)*Math.sin(u*Math.PI)}else d=Math.max(0,260*(1-u/.45));
+ if(k===2&&u>=.45){var v=(u-.45)/.55;if(v<.35){var g=x.createRadialGradient(380,y,4,380,y,60+v*500);g.addColorStop(0,'rgba(255,244,190,'+(1-v*2.6)+')');g.addColorStop(1,'rgba(255,180,60,0)');x.fillStyle=g;x.fillRect(0,0,W,HH)}
+  kern(380-v*70,y+v*26,2,2,r,v*3);teil(380+v*300,y-v*110,false,r);if(v>.6){txt(17*kl,'Heliumkern',310,y+92,'#EAF2F8');txt(17*kl,'schnelles Neutron',640,y-140+(kl>1?-6:0),'#EAF2F8');txt(21*kl,'Energie wird frei!',380,372,'#FFD75E')}}
+ else{kern(380-d-(nah?0:0),y,1,1,r,.3+u*2);kern(380+d,y,1,2,r,-.2-u*2);if(k>=0&&k<2&&u>.35&&u<.75){var s=1-Math.abs(u-.5)*4;x.globalAlpha=Math.max(0,s);x.strokeStyle='#FFB3AE';x.lineWidth=3;[-1,1].forEach(function(q){for(var i=0;i<3;i++){x.beginPath();x.arc(380,y,18+i*12,q>0?-.6:Math.PI-.6,q>0?.6:Math.PI+.6);x.stroke()}});x.globalAlpha=1}
+  if(k<0||u===0||u>=1){txt(17*kl,'Wasserstoff-2',120,y+62,'#EAF2F8');txt(17*kl,'Wasserstoff-3',640,y+72,'#EAF2F8')}if(k>=0&&u>=1)txt(20*kl,'Abgestoßen. Keine Fusion.',380,372,'#FFB3AE')}
+ c.setAttribute('aria-label',k<0?'Zwei Kerne: Wasserstoff-2 und Wasserstoff-3':TEMP[k][1]+': '+(k===2?'Die Kerne verschmelzen zu Helium, ein Neutron fliegt weg.':'Die Kerne stoßen sich ab.'))}
+/* ---------- 2 Einschließen ---------- */
+var P=[],hitze=100,mag=null;
+function start2(m){mag=m;hitze=100;P=[];for(var i=0;i<46;i++){var w=Math.random()*6.283,q=128+(Math.random()-.5)*26;P.push({w:w,q:q,r0:q,X:200+Math.cos(w)*q,Y:200+Math.sin(w)*q,a:Math.random()*6.283,v:1,f:Math.random()*6,d:i%2?1:-1})}}
+function schritt2(dt){P.forEach(function(p){if(mag){p.w+=dt*1.5*p.d;p.f+=dt*9;p.q=p.r0+Math.sin(p.f)*6;p.X=200+Math.cos(p.w)*p.q;p.Y=200+Math.sin(p.w)*p.q}else{p.X+=Math.cos(p.a)*dt*150*p.v;p.Y+=Math.sin(p.a)*dt*150*p.v;var ex=p.X-200,ey=p.Y-200,q=Math.hypot(ex,ey);if(q>168||q<84){var z=q>168?167:85;p.X=200+ex/q*z;p.Y=200+ey/q*z;p.a=Math.atan2(ey,ex)+(q>168?Math.PI:0)+(Math.random()-.5)*2;p.v=Math.max(.12,p.v*.72)}}});var s=0;P.forEach(function(p){s+=p.v});if(!mag)hitze=Math.max(3,Math.round(100*Math.pow(s/P.length,2)))}
+function ring(gl){x.beginPath();x.arc(200,200,178,0,2*Math.PI);x.moveTo(275,200);x.arc(200,200,75,0,2*Math.PI,true);x.fillStyle='#10202D';x.fill();kreis(200,200,178,null,'#5B6B78',9);kreis(200,200,75,null,'#5B6B78',9);if(gl){x.save();x.beginPath();x.arc(200,200,172,0,2*Math.PI);x.moveTo(280,200);x.arc(200,200,80,0,2*Math.PI,true);x.clip();x.strokeStyle=gl;x.lineWidth=44;x.shadowColor=gl;x.shadowBlur=30;x.beginPath();x.arc(200,200,128,0,7);x.stroke();x.restore()}}
+function spulen(an){for(var i=0;i<12;i++){x.save();x.translate(200,200);x.rotate(i*Math.PI/6+.26);kasten(62,-9,130,18,6,an?'rgba(226,135,47,.88)':'rgba(180,190,198,.5)',an?'#8A4B1E':'#8D979F',1.6);x.restore()}}
+function farbe(h,a){return h>60?'rgba(255,150,225,'+a+')':h>25?'rgba(235,110,120,'+a+')':'rgba(140,120,170,'+a+')'}
+function mal2(){ring(mag===null?null:farbe(hitze,mag?.5:.12+hitze/400));if(mag)spulen(true);P.forEach(function(p){kreis(p.X,p.Y,4.6,mag||p.v>.6?'#FFE2F6':p.v>.35?'#F2A0A0':'#9FA8C8')});
+ txt(17*kl,'Blick von oben auf den Ring',560,46);if(mag!==null){txt(16*kl,'Temperatur im Plasma',560,110,'#33434F',400);kasten(430,126,260,30,8,'#fff','#8D979F');kasten(433,129,254*hitze/100,24,6,hitze>60?'#D93F9E':hitze>25?'#E0605B':'#8A93B8');txt(26*kl,hitze+' %',560,192+(kl>1?8:0));
+  txt(16*kl,mag?'Magnetspulen: an':'Magnetspulen: aus',560,250,mag?'#8A4B1E':'#33434F');txt(16*kl,mag?'Die Teilchen kreisen im Ring.':hitze<30?'Zu kalt. Das Plasma erlischt.':'Die Teilchen treffen die Wand.',560,278,'#33434F',400)}
+ c.setAttribute('aria-label','Ring mit Plasma, '+(mag===null?'noch leer':mag?'mit Magnetfeld, Temperatur bleibt bei 100 %':'ohne Magnetfeld, Temperatur fällt auf '+hitze+' %'))}
+/* ---------- 3 Zünden ---------- */
+var ph=0;
+function proz(a){var p=a*100;return p<1?'weniger als 1':String(Math.round(p))}
+function mal3(){var a=anteil(Z.T,Z.n,Z.t),an=a>=1,h=Math.min(1,Z.T/150),f=an?'rgba(255,214,120,'+(.8+.12*Math.sin(ph*4))+')':'rgba(255,'+Math.round(110+60*h)+',225,'+(.15+.5*h*(.4+Z.n/250)).toFixed(2)+')';ring(f);spulen(true);
+ var N=Math.round(Z.n/4);for(var i=0;i<N;i++){var w=ph*(.5+Z.T/200)+i*2.39996,q=128+Math.sin(i*7.3+ph*3)*15;kreis(200+Math.cos(w)*q,200+Math.sin(w)*q,3.6,an?'#FFF6D8':'#FFE2F6')}
+ txt(17*kl,'So viel Wärme geht verloren',560,52,'#33434F',400);kasten(420,64,280,34,8,'#8A93B8');txt(17*kl,'100 %',560,87,'#fff');
+ txt(17*kl,'So viel heizt die Fusion selbst',560,142,'#33434F',400);kasten(420,154,280,34,8,'#fff','#8D979F');var b=Math.min(1,a)*274;if(b>2)kasten(423,157,b,28,Math.min(6,b/2),an?'#2E9A5C':'#E2872F');txt(26*kl,proz(a)+' %',560,226+(kl>1?6:0),an?'#1E7A45':'#10324D');
+ kasten(430,262,260,54*(kl>1?1.15:1),12,an?'#E3F2E8':'#fff',an?'#2E9A5C':'#C9D3DB',2.5);txt(20*kl,an?'Gezündet!':'Noch nicht gezündet',560,296+(kl>1?6:0),an?'#1E7A45':'#33434F');
+ c.setAttribute('aria-label','Plasma bei '+Z.T+' Millionen Grad: Die Fusion deckt '+proz(a)+' % der Verluste.'+(an?' Gezündet.':''))}
+/* ---------- Tafel rechts ---------- */
+function komma(v){return String(v).replace('.',',')}
+function tafel(){if(Z.s===1){$('rh').textContent='Beobachtung';$('ri').innerHTML='<table><thead><tr><th>Temperatur</th><th>Was passiert?</th></tr></thead><tbody>'+TEMP.map(function(t,i){return'<tr><td style="font-weight:700">'+t[1]+'</td><td>'+(Z.b.indexOf(i)<0?'?':i===2?'Die Kerne verschmelzen.':i===1?'Sie kommen sich näher, aber keine Fusion.':'Sie stoßen sich früh ab.')+'</td></tr>'}).join('')+'</tbody></table><p style="margin-top:10px;font-size:15px">Hohe Temperatur bedeutet: Die Teilchen sind sehr schnell. Gezeigt ist jeweils ein typisches Paar. In Wirklichkeit verschmilzt auch bei 150 Millionen °C nur ein kleiner Teil.</p>'}
+ if(Z.s===2){$('rh').textContent='Was ist ein Plasma?';$('ri').innerHTML='<p style="font-size:15.5px">Bei sehr hoher Temperatur trennen sich Atomkerne und Elektronen. So ein Gas aus geladenen Teilchen heißt <b>Plasma</b>. Ein Magnetfeld kann geladene Teilchen auf Bahnen lenken.</p><p style="margin-top:9px;font-size:15.5px">Kein Material hält 150 Millionen °C aus. Zum Glück ist das Plasma sehr dünn: Im Ring ist viel weniger Stoff als in der Luft.</p>'+(Z.m.indexOf(1)<0?'':'<h3 class="wk">Warum kreisen die Teilchen?</h3>'+SPIRALE+'<p>Die Teilchen sind schon schnell, weil das Plasma so heiß ist. Das Magnetfeld macht sie nicht schneller, es <b>lenkt sie ab</b>: Auf bewegte geladene Teilchen wirkt im Magnetfeld eine Kraft zur Seite. Deshalb fliegen sie auf engen Schraubenbahnen an den Feldlinien entlang. Die Feldlinien laufen im Ring herum, also bleiben auch die Teilchen im Ring.</p>')}
+ if(Z.s===3&&!$('s-T')){$('rh').textContent='Dein Plasma';$('ri').innerHTML=[['T','Temperatur',20,800,10,'Wie schnell sind die Teilchen?'],['n','Dichte',20,150,5,'Wie viele Teilchen sind im Ring?'],['t','Einschlusszeit',.1,4,.1,'Wie gut hält das Plasma seine Wärme? Denk an eine Thermoskanne: Je besser sie isoliert, desto länger bleibt der Tee heiß. Gemeint ist nicht, wie lange die Anlage läuft.']].map(function(r){return'<div class="rg"><label for="s-'+r[0]+'"><span>'+r[1]+'</span><span id="w-'+r[0]+'"></span></label><input type="range" id="s-'+r[0]+'" min="'+r[2]+'" max="'+r[3]+'" step="'+r[4]+'"><small>'+r[5]+'</small></div>'}).join('');
+  ['T','n','t'].forEach(function(k){$('s-'+k).value=Z[k];$('s-'+k).oninput=function(){Z[k]=+this.value;werte();mal();pruefe3()}});werte()}}
+function werte(){$('w-T').textContent=Z.T+' Mio. °C';$('w-n').textContent=Z.n+' Trillionen pro m³';$('w-t').textContent=komma(Z.t.toFixed(1))+' s'}
+function pruefe3(){var a=anteil(Z.T,Z.n,Z.t);if(a>=1&&!Z.z){Z.z=1;sichern();zeige();return}sichern();if(!Z.z)meld(a>.5?'Schon mehr als die Hälfte!':Z.T>450?'Sehr heiß. Probiere, ob weniger Temperatur besser ist.':'',true)}
+/* ---------- Ablauf ---------- */
+var SPIRALE=(function(){var o='',v='',i,a,X,Y,an=0;for(i=0;i<=360;i++){a=i/360*2*Math.PI*9;X=22+i*.72+7*Math.sin(a);Y=27-14*Math.cos(a);var h=Math.sin(a)>=0;if(i&&h!==an){if(h)o+='M'+px+' '+py;else v+='M'+px+' '+py}if(!i)(h?o='M'+X+' '+Y:v='M'+X+' '+Y);else if(h)o+='L'+X.toFixed(1)+' '+Y.toFixed(1);else v+='L'+X.toFixed(1)+' '+Y.toFixed(1);an=h;var px=X.toFixed(1),py=Y.toFixed(1)}
+ return'<svg class="spir" viewBox="0 0 330 54" role="img" aria-label="Ein Teilchen fliegt auf einer Schraubenbahn an einer Feldlinie entlang."><path d="'+v+'" fill="none" stroke="#E9A3CC" stroke-width="2.4"/><path d="M4 27H316" stroke="#1F6FB2" stroke-width="2.6"/><path d="M326 27L313 21V33Z" fill="#1F6FB2"/><path d="'+o+'" fill="none" stroke="#C2307F" stroke-width="2.8"/><circle cx="'+X.toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="6" fill="#E0605B" stroke="#7A1F18" stroke-width="1.5"/></svg><p class="spt"><span style="color:#1F6FB2">blau: Feldlinie</span> | <span style="color:#A3286B">pink: Bahn eines Teilchens</span></p>'})();
+var F1=['<b>Warum verschmelzen die Kerne nur bei sehr hoher Temperatur?</b>',['Sie sind schnell genug trotz Abstoßung.','Sie ziehen sich dann gegenseitig an.','Sie verlieren dann ihre Ladung.'],0,'Beide Kerne sind positiv geladen. Was machen sie, wenn sie sich nähern?'],
+F2=['<b>Warum darf das Plasma die Wand nicht berühren?</b>',['Es würde sonst wie eine Bombe explodieren.','Es kühlt sofort ab, und die Wand kann beschädigt werden.','Es würde dann immer heißer.'],1,'Schau dir die Temperatur ohne Magnetfeld noch einmal an.'],
+F3=['<b>Was braucht man, damit ein Plasma zündet?</b>',['nur eine möglichst hohe Temperatur','nur ein starkes Magnetfeld','genug Temperatur, Dichte und Einschlusszeit gleichzeitig'],2,'Stelle einen der drei Regler ganz nach links. Was passiert?'];
+function knopf(t,k,f,aus){var b=document.createElement('button');b.className=k;b.textContent=t;b.disabled=!!aus;b.onclick=f;$('wahl').append(b);return b}
+function frage(f,ok){$('auf').innerHTML=f[0];f[1].forEach(function(t,i){knopf(t,'w',function(){if(i===f[2])ok();else meld('Das passt nicht. '+f[3])})})}
+function weiter(t){$('weiter').hidden=false;$('weiter').textContent=t}
+function zeige(){var l=$('schritte').children;for(var i=0;i<3;i++){l[i].className=i<Z.s-1?'fertig':'';if(i===Z.s-1)l[i].setAttribute('aria-current','step');else l[i].removeAttribute('aria-current')}
+ document.querySelector('.zr').className='zr '+['eins','zwei','drei'][Z.s-1];$('wahl').textContent='';$('weiter').hidden=true;meld('');[z1,z2,z3][Z.s-1]();tafel();tipp();mal()}
+var laeuft=false;
+function schuss(i){if(laeuft)return;A={k:i,t:0};function fertig(){laeuft=false;A.t=1;if(Z.b.indexOf(i)<0)Z.b.push(i);sichern();zeige()}if(ruhig)return fertig();laeuft=true;zeige();var t0=0;requestAnimationFrame(function k(t){if(!laeuft||Z.s!==1)return;t0=t0||t;A.t=Math.min(1,(t-t0)/(i===2?2600:2200));mal();if(A.t<1)requestAnimationFrame(k);else fertig()})}
+function z1(){var alle=Z.b.length===3&&!laeuft;if(alle&&!Z.q1)return frage(F1,function(){Z.q1=1;sichern();zeige()});if(alle){$('auf').innerHTML='<b>Genau.</b> Kerne sind positiv geladen und stoßen sich ab. Nur sehr schnelle Kerne kommen sich nah genug.';weiter('Plasma einschließen')}
+ else $('auf').innerHTML='<b>Bringe zwei Wasserstoffkerne zum Verschmelzen.</b> Überlege erst: Bei welcher Temperatur klappt es? Probiere dann alle drei aus.';TEMP.forEach(function(t,i){knopf(t[1]+(Z.b.indexOf(i)>=0?' ✓':''),Z.b.indexOf(i)>=0?'w':'haupt',function(){schuss(i)},laeuft)})}
+var lauf=0;
+function ringlauf(m){var nr=++lauf,t0=0,alt=0;start2(m);function fertig(){if(Z.m.indexOf(m?1:0)<0){Z.m.push(m?1:0);sichern();if(Z.s===2)zeige()}}if(ruhig){for(var i=0;i<200;i++)schritt2(.03);mal();return fertig()}
+ zeige();requestAnimationFrame(function k(t){if(nr!==lauf||Z.s!==2)return;t0=t0||t;alt=alt||t;schritt2(Math.min(.04,(t-alt)/1000));alt=t;mal();if(t-t0>3800)fertig();requestAnimationFrame(k)})}
+function z2(){var alle=Z.m.length===2;if(alle&&!Z.q2)return frage(F2,function(){Z.q2=1;sichern();zeige()});if(alle){$('auf').innerHTML='<b>Richtig.</b> Magnetspulen halten das Plasma von der Wand fern. Fällt das Magnetfeld aus, wird das Plasma kalt und die Fusion hört auf.';weiter('Plasma zünden')}
+ else $('auf').innerHTML='<b>Das Plasma fliegt in einem Ring.</b> Was passiert ohne und was mit Magnetfeld? Vergleiche beides.';[['ohne Magnetfeld',0],['mit Magnetfeld',1]].forEach(function(o){var da=Z.m.indexOf(o[1])>=0;knopf(o[0]+(da?' ✓':''),da?'w':'haupt',function(){ringlauf(!!o[1])})})}
+function z3(){if(!Z.z){$('auf').innerHTML='<b>Zünde das Plasma!</b> Stelle '+(innerWidth<821?'unten':'rechts')+' Temperatur, Dichte und Einschlusszeit ein.<span class="was"><b>Was heißt „gezündet“?</b> Es ist wie beim Lagerfeuer: Erst brauchst du ein Streichholz, dann brennt das Holz von selbst weiter. Auch das Plasma muss man zuerst von außen heizen. Bei der Fusion entstehen aber schnelle Heliumkerne, die das Plasma mitheizen. Ersetzen sie die ganze Wärme, die verloren geht, ist das Plasma gezündet. Die Heizung von außen kann dann aus. Man muss nur noch Wasserstoff nachfüllen.</span>';return}
+ if(!Z.q3)return frage(F3,function(){Z.q3=1;sichern();zeige()});$('auf').innerHTML='<b>Genau.</b> Alle drei müssen stimmen. Heutige Versuchsanlagen erreichen noch nicht alle drei gleichzeitig. Probiere noch: Ist heißer immer besser?';weiter('Noch einmal von vorn')}
+function tipp(){var t=Z.s===1?'Rot mit Plus sind Protonen, grau sind Neutronen.':Z.s===2?'Achte auf den Balken: Bleibt das Plasma heiß?':!Z.z?'Fang mit etwa 150 Millionen °C an. Ändere danach immer nur einen Regler.':'Lass Dichte und Einschlusszeit gleich und schiebe nur die Temperatur.';if($('tipp').textContent!==t)$('tipp').textContent=t;$('tipp').hidden=!einstieg}
+(function puls(){if(ruhig)return;var alt=0;requestAnimationFrame(function k(t){if(Z.s===3){ph+=Math.min(.05,(t-(alt||t))/1000);mal()}alt=t;requestAnimationFrame(k)})})();
+$('einstieg').onclick=function(){einstieg=!einstieg;this.setAttribute('aria-pressed',einstieg);tipp()};
+function von(){laeuft=false;lauf++;A={k:-1,t:0};P=[];mag=null;hitze=100;Z=neu();$('ri').innerHTML='';sichern();zeige()}
+$('neu').onclick=von;$('weiter').onclick=function(){if(Z.s===3)return von();lauf++;Z.s++;$('ri').innerHTML='';sichern();zeige()};
+zeige();addEventListener('resize',function(){setTimeout(mal,60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mal);
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){$(b.dataset.d).showModal()}});
+document.querySelectorAll('[data-zu]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+})();
+</script>
+<script src="assets/vollbild.js"></script>
+</body>
+</html>
