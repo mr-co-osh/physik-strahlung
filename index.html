@@ -35,7 +35,7 @@
       </div>
     </div>
     <div>
-      <div class="reiter" role="tablist" aria-label="Phasen der Reihe" id="phasen" style="--n:4"></div>
+      <div class="reiter" role="tablist" aria-label="Phasen der Reihe" id="phasen" style="--n:5"></div>
       <div class="mappe" role="tabpanel" id="bereich-mappe"><div class="areas" id="bereiche"></div></div>
     </div>
   </section>
@@ -63,7 +63,7 @@
   }).join('');
 
   var DONE = A.load('uebungen-status', {});
-  var PC = { 1: 'var(--p1)', 2: 'var(--p2)', 3: 'var(--p3)', 4: 'var(--p4)' };
+  var PC = { 1: 'var(--p1)', 2: 'var(--p2)', 3: 'var(--p3)', 4: 'var(--p4)', 5: 'var(--p5)' };
   function tags(it) {
     var t = [];
     if (it.n === 'basis' || it.n === 'beide') t.push('<span class="tag">Basis</span>');

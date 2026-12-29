@@ -10,8 +10,9 @@ window.SITE = {
   phasen: [
     { n: 1, name: 'Strahlung nachweisen', ds: 'DS 1–2', anzahl: 2 },
     { n: 2, name: 'Zerfall verstehen', ds: 'DS 3–4', anzahl: 2 },
-    { n: 3, name: 'Nutzen und Risiken', ds: 'DS 5–7', anzahl: 3 },
-    { n: 4, name: 'Üben und abschließen', ds: 'DS 8–9', anzahl: 2 }
+    { n: 3, name: 'Nutzen und Risiken', ds: 'DS 5–8', anzahl: 4 },
+    { n: 4, name: 'Üben und abschließen', ds: 'DS 9–10', anzahl: 2 },
+    { n: 5, name: 'Ausblick', ds: 'DS 11', anzahl: 1 }
   ],
   werkzeuge: [
     { id: 'glossar', titel: 'Glossar', text: 'Alle Fachwörter mit Erklärung und Beispielsatz', href: 'glossar.html' },
@@ -52,15 +53,23 @@ window.SITE = {
         { typ: 'zuordnen', titel: 'Frühschaden oder Spätschaden?', kurz: 'Aussagen zuordnen', n: 'basis', ein: true, href: 'uebung.html#schaeden' }] },
     { id: 'medizin', phase: 3, ds: 'DS 5', titel: 'Strahlung in der Medizin',
       text: 'Röntgen, CT, Szintigrafie und Strahlentherapie',
-      items: [{ typ: 'quiz', titel: 'Übungen zur Medizin', kurz: 'Nutzen und Risiko', n: 'beide' }] },
-    { id: 'kernenergie', phase: 3, ds: 'DS 6–7', titel: 'Kernenergie und Endlager',
+      items: [
+        { typ: 'zuordnen', titel: 'Welches Verfahren?', kurz: 'Aussagen zuordnen', n: 'basis', ein: true, href: 'uebung.html#verfahren' },
+        { typ: 'zuordnen', titel: 'Dosen und Abläufe ordnen', kurz: 'Karten in die richtige Reihenfolge bringen', n: 'basis', ein: true, href: 'uebung.html#dosen-ordnen' },
+        { typ: 'quiz', titel: 'Nutzen und Risiko', kurz: 'Wann ist Strahlung sinnvoll?', n: 'beide', ein: true, href: 'uebung.html#nutzen-risiko' },
+        { typ: 'quiz', titel: 'Mit Dosen rechnen', kurz: 'Millisievert vergleichen', n: 'stern', href: 'uebung.html#dosen-rechnen' }] },
+    { id: 'kernenergie', phase: 3, ds: 'DS 6–8', titel: 'Kernenergie und Endlager',
       text: 'Kettenreaktion, Kernkraftwerk, Endlagerung',
       items: [{ typ: 'sim', titel: 'Reaktor steuern', kurz: 'Kettenreaktion gleichmäßig halten', n: 'beide', ein: true, href: 'reaktor.html' }, { typ: 'sim', titel: 'Zeitreise Endlager', kurz: 'Was strahlt nach 10 000 Jahren?', n: 'beide', ein: true, href: 'zeitreise.html' },
-        { typ: 'sim', titel: 'Plasma zünden', kurz: 'Kernfusion auf der Erde', n: 'beide', ein: true, href: 'plasma.html' },
         { typ: 'zuordnen', titel: 'Chance oder Risiko?', kurz: 'Argumente zuordnen', n: 'basis', ein: true, href: 'uebung.html#chancen-risiken' },
         { typ: 'quiz', titel: 'Energie aus Uran', kurz: 'Rechnen mit Kernenergie', n: 'stern', href: 'uebung.html#energie-uran' }] },
-    { id: 'abschluss', phase: 4, ds: 'DS 8–9', titel: 'Wiederholen',
-      text: 'Alles aus DS 1 bis 7 noch einmal üben',
-      items: [{ typ: 'quiz', titel: 'Gemischt wiederholen', kurz: 'Aufgaben aus allen Phasen', n: 'beide' }] }
+    { id: 'abschluss', phase: 4, ds: 'DS 9–10', titel: 'Wiederholen',
+      text: 'Alles aus DS 1 bis 8 noch einmal üben',
+      items: [{ typ: 'quiz', titel: 'Gemischt wiederholen', kurz: 'Aufgaben aus allen Phasen', n: 'beide' }] },
+    { id: 'fusion', phase: 5, ds: 'DS 11', titel: 'Fusionskraftwerk',
+      text: 'Atomkerne verschmelzen: Wie könnte daraus ein Kraftwerk werden?',
+      items: [
+        { typ: 'sim', titel: 'Plasma zünden', kurz: 'Verschmelzen, einschließen, zünden', n: 'beide', ein: true, href: 'plasma.html' },
+        { typ: 'sim', titel: 'Filme zu Wendelstein 7-X', kurz: 'Zu Besuch in Greifswald', n: 'beide', ein: true, href: 'film.html' }] }
   ]
 };

@@ -93,6 +93,46 @@ window.UEBUNGEN = [
       { t: 'nur nach einer sehr hohen Dosis in kurzer Zeit', k: 0, ein: true, e: 'Bei kleiner Dosis gibt es keine Frühschäden. Der Körper repariert die meisten Schäden selbst.' },
       { t: 'auch bei kleiner Dosis möglich, aber selten', k: 1, e: 'Man geht davon aus: Je größer die Dosis ist, desto größer ist das Risiko.' }
     ] },
+  { id: 'verfahren', r: 'medizin', typ: 'zuordnen', modus: 'stapel', n: 'basis', ein: true, titel: 'Welches Verfahren?',
+    intro: 'Vier Verfahren der Medizin nutzen ionisierende Strahlung. Ordne jede Aussage zu.',
+    kategorien: ['Röntgen', 'CT', 'Szintigrafie', 'Strahlentherapie'],
+    elemente: [
+      { t: 'macht ein einfaches Bild, zum Beispiel von einem gebrochenen Arm', k: 0, ein: true, e: 'Knochen halten viel Röntgenstrahlung auf und sind auf dem Bild hell.' },
+      { t: 'hat die kleinste Dosis der vier Verfahren', k: 0, ein: true, e: 'Ein Zahnbild hat zum Beispiel nur etwa 0,01 mSv.' },
+      { t: 'Eine Röntgenröhre kreist um den Körper.', k: 1, ein: true, e: 'So wird der Körper aus vielen Richtungen durchstrahlt.' },
+      { t: 'Ein Computer berechnet viele Schnittbilder.', k: 1, ein: true, e: 'Man sieht den Körper wie in Scheiben, auch weiches Gewebe.' },
+      { t: 'Ein radioaktiver Stoff wird in die Vene gespritzt.', k: 2, ein: true, e: 'Der Stoff sammelt sich im Organ und sendet γ-Strahlung aus.' },
+      { t: 'Eine Gammakamera misst Strahlung, die aus dem Körper kommt.', k: 2, e: 'Das Bild zeigt, wie stark ein Organ arbeitet.' },
+      { t: 'Danach soll man einen Tag lang Abstand zu Babys halten.', k: 2, e: 'Für kurze Zeit ist noch radioaktiver Stoff im Körper.' },
+      { t: 'soll Krebszellen zerstören', k: 3, ein: true, e: 'Hier nutzt man, dass Strahlung Zellen schädigen kann.' },
+      { t: 'Die Dosis wird auf viele Termine verteilt.', k: 3, e: 'So können sich gesunde Zellen zwischendurch erholen.' }
+    ] },
+  { id: 'dosen-ordnen', r: 'medizin', typ: 'sortieren', n: 'basis', ein: true, titel: 'Dosen und Abläufe ordnen',
+    intro: 'Bringe die Karten in die richtige Reihenfolge. Die Dosen sind typische Werte.',
+    ketten: [
+      { titel: 'Von der kleinsten zur größten Dosis', schritte: ['Röntgen: Zahn', 'Röntgen: Brustkorb', 'Szintigrafie: Schilddrüse', 'CT: Kopf', 'CT: Bauch'] },
+      { titel: 'So läuft eine Szintigrafie ab', schritte: ['Ein radioaktiver Stoff wird gespritzt.', 'Der Stoff sammelt sich im Organ.', 'Seine Kerne senden γ-Strahlung aus.', 'Eine Gammakamera misst die Strahlung.', 'Ein Bild zeigt, wie stark das Organ arbeitet.'] },
+      { titel: 'Kleine Dosis zuerst', ein: true, nurEin: true, schritte: ['Röntgen: Zahn', 'CT: Kopf', 'CT: Bauch'] },
+      { titel: 'So entsteht ein Röntgenbild', ein: true, nurEin: true, schritte: ['Die Röntgenröhre sendet Strahlung aus.', 'Knochen halten viel Strahlung auf.', 'Der Detektor misst, was durchkommt.'] }
+    ] },
+  { id: 'nutzen-risiko', r: 'medizin', typ: 'quiz', n: 'beide', ein: true, titel: 'Nutzen und Risiko',
+    intro: 'Eine Untersuchung mit Strahlung ist sinnvoll, wenn der Nutzen größer ist als das Risiko.',
+    fragen: [
+      { f: 'Dein Arm wurde geröntgt. Das Gerät ist jetzt aus. Strahlt dein Arm noch?', o: ['Ja, ein paar Tage lang.', 'Ja, aber nur ein paar Minuten.', 'Nein, er wurde nur bestrahlt.'], r: 2, ein: true, e: 'Beim Röntgen kommt kein radioaktiver Stoff in den Körper. Ist das Gerät aus, ist auch die Strahlung weg.' },
+      { f: 'Nach einem Sturz könnte ein Finger gebrochen sein. Was ist sinnvoll?', o: ['ein Röntgenbild vom Finger', 'ein CT vom ganzen Körper', 'eine Strahlentherapie'], r: 0, ein: true, e: 'Das Röntgenbild zeigt den Knochen, und die Dosis ist sehr klein. Ein CT hätte eine viel größere Dosis, ohne mehr zu nützen.' },
+      { f: 'Eine Ärztin möchte ein Baby im Bauch der Mutter sehen. Welches Verfahren nimmt sie?', o: ['Röntgen', 'Ultraschall', 'Szintigrafie'], r: 1, ein: true, e: 'Ultraschall kommt ganz ohne ionisierende Strahlung aus.' },
+      { f: 'Warum nimmt man für eine Szintigrafie einen Stoff mit kurzer Halbwertszeit?', o: ['Er strahlt dann gar nicht.', 'Er ist billiger.', 'Nach kurzer Zeit ist nur noch wenig davon im Körper.'], r: 2, e: 'Technetium-99m hat eine Halbwertszeit von 6 Stunden. Nach einem Tag ist nur noch etwa ein Sechzehntel übrig.' },
+      { f: 'Warum geht das Personal beim Röntgen hinter eine Schutzwand?', o: ['Es röntgt jeden Tag viele Menschen.', 'Die Patienten strahlen danach.', 'Das Licht im Raum blendet.'], r: 0, e: 'Viele kleine Dosen würden sich im Laufe der Zeit summieren.' },
+      { f: 'Technetium-99m hat eine Halbwertszeit von 6 Stunden. Wie viel ist nach 18 Stunden noch übrig?', o: ['ein Drittel', 'ein Sechstel', 'ein Achtel', 'nichts'], r: 2, stern: true, e: '18 Stunden sind drei Halbwertszeiten: ½ · ½ · ½ = ⅛. Tatsächlich ist es noch weniger, weil der Körper einen Teil ausscheidet.' }
+    ] },
+  { id: 'dosen-rechnen', r: 'medizin', typ: 'quiz', n: 'stern', ein: false, titel: 'Mit Dosen rechnen',
+    intro: 'Die natürliche Strahlung beträgt etwa 2 mSv im Jahr. Rechne mit typischen Werten.',
+    fragen: [
+      { f: 'Ein CT hat eine Dosis von 8 mSv. Wie vielen Jahren natürlicher Strahlung entspricht das?', o: ['2 Jahre', '4 Jahre', '8 Jahre', '16 Jahre'], r: 1, e: '8 mSv : 2 mSv pro Jahr = 4 Jahre.' },
+      { f: 'Ein CT des Bauches hat etwa 10 mSv, ein Zahnbild etwa 0,01 mSv. Wie viele Zahnbilder ergeben zusammen dieselbe Dosis?', o: ['10', '100', '1000', '10 000'], r: 2, e: '10 mSv : 0,01 mSv = 1000.' },
+      { f: 'Ein Röntgenbild des Brustkorbs hat etwa 0,03 mSv. In welcher Zeit bekommt man das durch natürliche Strahlung?', o: ['in etwa 5 Stunden', 'in etwa 5 Tagen', 'in etwa 5 Wochen'], r: 1, e: '2 mSv : 365 Tage ≈ 0,0055 mSv pro Tag. 0,03 mSv : 0,0055 mSv pro Tag ≈ 5,5 Tage.' },
+      { f: 'Wer beruflich mit Strahlung arbeitet, darf höchstens 20 mSv im Jahr bekommen. Eine Pilotin hat schon 4 mSv. Wie viel bleibt bis zum Grenzwert?', o: ['5 mSv', '16 mSv', '20 mSv', '24 mSv'], r: 1, e: '20 mSv − 4 mSv = 16 mSv. Der Grenzwert ist keine Dosis, die man ausnutzen soll. Man hält sie immer so klein wie möglich.' }
+    ] },
   { id: 'chancen-risiken', r: 'kernenergie', typ: 'zuordnen', modus: 'stapel', n: 'basis', ein: true, titel: 'Chance oder Risiko?',
     intro: 'Beide Seiten haben Argumente. Wie wichtig dir ein Argument ist, entscheidest du selbst.',
     kategorien: ['Chance', 'Risiko'],
