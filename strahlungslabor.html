@@ -161,9 +161,10 @@ function neu(){var art=['a','b','g'];for(var i=2;i>0;i--){var j=Math.floor(Math.
 function sichern(){try{sessionStorage.setItem(KEY,JSON.stringify(Z))}catch(e){}}
 function laden(){try{var s=JSON.parse(sessionStorage.getItem(KEY));if(s&&s.art&&s.log)return s}catch(e){}return null}
 
+/* Abstand: gerichteter Strahler. Die Quelle sitzt 6,5 cm tief im Halter, der Strahl läuft nur langsam auseinander. */
 function rate(p,s,d){ if(p<0)return NULLRATE;
  var a=Z.art[p], luft=a==='a'?1/(1+Math.exp((d-3.7)/.14)):a==='b'?Math.exp(-d/400):1;
- return NULLRATE+Z.akt[p]*Math.pow(4.5/(d+1.5),2)*DURCH[a][s]*luft }
+ return NULLRATE+Z.akt[p]*Math.pow(9.5/(d+6.5),2)*DURCH[a][s]*luft }
 function poisson(m){var n=0,x=0;for(;;){x-=Math.log(1-Math.random());if(x>m)return n;n++}}
 function cm(d){return String(d).replace('.',',')+' cm'}
 
@@ -213,7 +214,7 @@ function protokoll(){var l=Z.log.slice().map(function(e,i){return e.slice(0,4).c
 
 function fehlt(){for(var p=0;p<3;p++){var s={};Z.log.forEach(function(e){if(e[0]===p)s[e[1]]=1});
  if(!s[0])return 'Miss Probe '+(p+1)+' zuerst ohne Abschirmung.';if(Object.keys(s).length<3)return 'Miss Probe '+(p+1)+' noch mit einer anderen Abschirmung.'}return ''}
-$('weiter').onclick=function(){if(Z.schritt===2)return geh(3);var f=fehlt();if(f){$('m3').textContent=f;return}geh(4)};
+$('weiter').onclick=function(){if(Z.schritt===2)return geh(3);var f=fehlt(),o=(Z.sperre||0)-Z.log.length;if(!f&&o>0)f=o===1?'Miss noch einen neuen Wert.':'Miss noch '+o+' neue Werte.';if(f){$('m3').textContent=f;return}geh(4)};
 $('zurueck').onclick=function(){geh(3)};
 $('neu').onclick=function(){var v=Z.verm;neu();Z.verm=v;Z.schritt=2;sichern();geh(2)};
 
@@ -223,6 +224,7 @@ $('pruefen').onclick=function(){var v=sel.map(function(s){return s.value}),m=$('
  if(v.indexOf('')>=0){m.textContent='Wähle für jede Probe eine Strahlungsart.';return}
  if(v[0]===v[1]||v[0]===v[2]||v[1]===v[2]){m.textContent='Jede Strahlungsart kommt genau einmal vor.';return}
  if(v.join()===Z.art.join()){geh(5);return}
+ Z.falsch=(Z.falsch||0)+1;if(Z.falsch%2===0){Z.sperre=Z.log.length+3;geh(3);$('m3').textContent='Zweimal daneben. Miss zuerst drei neue Werte und vergleiche sie. Danach kannst du wieder entscheiden.';return}sichern();
  m.textContent='Das passt noch nicht zu allen Messwerten. Vergleiche, was sich hinter Papier und hinter Aluminium ändert.'};
 
 function tipp(){var t='';if(einstieg){

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blick ins Zählrohr</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--a:#E0605B;--b:#3D8BD0;--g:#F59A3A;--neutron:#B3B3B3}
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100dvh;font-size:16px;line-height:1.4}
+.leiste{display:flex;align-items:center;gap:12px;background:var(--band);color:var(--band-ink);padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid #2E9A5C;min-height:48px}
+.leiste h1{color:var(--band-ink);font-size:20px}
+.leiste .wo{color:var(--band-muted);font-size:14px}
+.leiste button{font:700 14px var(--f-text);color:var(--band-ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:9px;min-height:34px;padding:0 12px;cursor:pointer}
+.leiste button[aria-pressed=true]{background:var(--band-ink);color:#0E3B5C}
+.leiste .rechts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.leiste .vb-knopf{position:static!important;box-shadow:none!important;padding:0!important;width:36px!important;height:36px!important;margin-left:0!important}
+.leiste .vb-knopf svg{width:20px;height:20px}
+main{padding:8px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));gap:8px;flex:1;max-width:1240px;width:100%;margin:0 auto;min-height:0}
+ol.schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.schritte li{font-weight:700;font-size:14px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 8px;text-align:center}
+.schritte li[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+.schritte li.fertig{color:var(--green-d);border-color:var(--green)}
+.labor{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:10px;flex:1;min-height:0}
+.links,.rechts-sp{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.kasten{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bild{padding:0;overflow:hidden}
+.bild svg{display:block;width:100%;height:auto;max-height:calc(100dvh - 412px);min-height:190px;background:#EAF2F9}
+.auftrag{font-size:16px}
+.auftrag b{color:var(--ink)}
+.reihe{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reihe+.reihe{margin-top:8px}
+.reihe>.n{font-weight:700;color:var(--ink);min-width:104px}
+.w{font:700 15px var(--f-text);min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.w[aria-pressed=true]{border-color:var(--blue);background:var(--sky);color:var(--navy)}
+.haupt{font:700 17px var(--f-text);min-height:48px;padding:0 20px;border-radius:10px;border:0;background:#1F6FB2;color:#fff;cursor:pointer}
+.haupt:disabled{background:var(--line);color:var(--muted);cursor:default}
+#r-dauer .w{padding:0 9px}
+.w:disabled{opacity:.55;cursor:default}
+input[type=range]{flex:1;min-width:150px;height:44px;accent-color:var(--blue)}
+.wert{font-weight:700;color:var(--blue);min-width:66px;font-variant-numeric:tabular-nums}
+.meld{min-height:1.4em;font-weight:700;color:var(--bad)}
+.meld.gut{color:var(--green-d)}
+.prot{flex:1;min-height:120px;display:flex;flex-direction:column}
+.prot h2,.kasten h2{font-size:17px;margin-bottom:4px}
+.rolle{overflow:auto;flex:1 1 0;min-height:90px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{position:sticky;top:0;background:var(--sky);color:var(--navy);font-size:14px}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font-weight:700;color:var(--ink)}
+.leer{color:var(--muted);font-size:15px;padding:8px 0}
+select{font:700 16px var(--f-text);min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--surface);color:var(--ink);padding:0 8px}
+.stern{color:var(--green-d)}
+.tipp{background:var(--mint);border-radius:10px;padding:8px 12px;color:var(--text)}
+[hidden]{display:none!important}
+.fuss{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:center;font-size:12.5px;line-height:1.3;color:var(--muted);padding:3px 16px calc(5px + env(safe-area-inset-bottom,0px))}
+.fuss button{font:700 12.5px var(--f-text);color:var(--blue);background:none;border:0;padding:4px 2px;cursor:pointer}
+.fuss i{width:1px;height:12px;background:var(--line)}
+dialog{border:0;border-radius:14px;max-width:min(640px,92vw);max-height:84dvh;overflow:auto;padding:20px;background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(14,59,92,.6)}
+dialog h2{margin-bottom:8px}
+.led{fill:#5B2A28}.led.an{fill:#FF4B3E}
+svg text{font-family:var(--f-text)}
+@media(max-width:820px){
+ main,.labor,.links,.rechts-sp,.prot{flex:none;min-height:auto}
+ .labor{display:block}.links{display:contents}.links>*,.rechts-sp{margin-bottom:8px}
+ .bild{position:sticky;top:0;z-index:5}
+ .bild svg{max-height:none;min-height:0}
+ .schritte li{font-size:11.5px;padding:4px 2px}
+ .leiste .wo{display:none}.leiste h1{font-size:17px}.leiste button{padding:0 8px}
+ .rolle{flex:none;max-height:260px}
+ .reihe>.n{min-width:100%}
+}
+main{display:flex;flex-direction:column;gap:10px}ol.schritte{grid-template-columns:repeat(4,minmax(0,1fr))}
+.zr{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px;flex:1;min-height:0}
+.cv{position:relative;min-height:0;background:#F1F6FB;border:1px solid var(--line);border-radius:12px;overflow:hidden}.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.vier{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.vier li{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:16px;line-height:1.3;color:var(--text)}.vier li.an{border-color:var(--blue);background:var(--sky);color:var(--navy);font-weight:700}
+.zaehl{display:flex;gap:8px;margin-top:10px}.zaehl div{flex:1;background:var(--sky);border-radius:10px;padding:5px 10px}.zaehl span{display:block;font-size:14px;color:var(--navy)}.zaehl b{font-size:24px;color:var(--navy);font-variant-numeric:tabular-nums}
+.steuer{min-height:150px}.unten{display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+@media(max-width:820px){.zr{display:flex;flex-direction:column}.cv{flex:none;height:62vw}.steuer{min-height:0}}
+[hidden]{display:none!important}
+</style>
+<style>.leiste .zur{color:var(--band-ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}@media(max-width:820px){.leiste .zur span{display:none}}</style>
+</head>
+<body>
+<header class="leiste">
+ <a class="zur" href="index.html" aria-label="Zur Übersicht">←<span> Übersicht</span></a>
+ <h1>Blick ins Zählrohr</h1><span class="wo">DS 1 | Blatt 01B</span>
+ <div class="rechts"><button id="ton" aria-pressed="false">Ton: aus</button><button id="einstieg" aria-pressed="false">Einstieg</button><span id="vb" class="lk-bar" style="display:contents"></span></div>
+</header>
+<main>
+ <ol class="schritte" id="schritte"><li>1 | Vermuten</li><li>2 | Mit Spannung</li><li>3 | Ohne Spannung</li><li>4 | ★ Totzeit</li></ol>
+ <div class="zr">
+  <div class="cv"><canvas id="c" role="img" aria-label="Zählrohr von der Seite"></canvas></div>
+  <div class="kasten"><ol class="vier" id="vier"><li>1. Strahlung dringt durch das dünne Fenster ein.</li><li>2. Ein Gasteilchen verliert ein Elektron. Es ist ionisiert.</li><li>3. Der Draht zieht das Elektron an. Eine Lawine entsteht.</li><li>4. Kurz fließt ein Strom: Knack!</li></ol>
+   <div class="zaehl"><div id="z-ein" hidden><span>eingedrungen</span><b id="n0">0</b></div><div><span>Impulse</span><b id="n">0</b></div></div></div>
+  <div class="kasten steuer"><p class="auftrag" id="auf" aria-live="polite"></p>
+   <div class="reihe" id="wahl" style="margin-top:8px"></div>
+   <div class="reihe" id="r-los" style="margin-top:8px"><button class="haupt" id="los">Strahlung losschicken</button><label for="v">Zeitlupe</label><input type="range" id="v" min="1" max="3" step="1" value="2" style="max-width:150px"><span class="wert" id="vw">mittel</span></div>
+   <p class="meld" id="m" aria-live="polite"></p></div>
+  <div class="unten"><div class="tipp" id="tipp" hidden></div><button class="haupt" id="weiter" hidden></button></div>
+ </div>
+</main>
+<footer class="fuss"><span>Eigenes Unterrichtsmaterial. Kein offizielles Material der Bremer Bildungsbehörde. Dein Fortschritt wird nur in diesem Browser gespeichert.</span><i></i><button data-d="d1">Datenschutz</button><i></i><button data-d="d2">Impressum</button><i></i><button data-d="d3">Schriftlizenzen</button></footer>
+<dialog id="d1"><h2>Datenschutz</h2><ul><li>Diese Seite sammelt keine Daten: keine Anmeldung, keine Cookies, kein Tracking.</li><li>Dein Stand bleibt nur in diesem Browser und wird gelöscht, wenn du ihn schließt.</li><li>Hosting über GitHub Pages (GitHub, Inc., USA). GitHub verarbeitet beim Aufruf deine IP-Adresse.</li><li>Schriften, Skripte und Bilder kommen von dieser Seite selbst, nichts von fremden Servern.</li><li>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde.</li><li>Verantwortlich: siehe Impressum.</li></ul><button class="w" data-zu>Schließen</button></dialog>
+<dialog id="d2"><h2>Impressum</h2><p><b>Oberschule an der Hermannsburg</b><br>Hermannsburg 32f<br>28259 Bremen<br>E-Mail: 505@schule.bremen.de</p>
+<p>Vertreten durch den Schulleiter Achim Kaschub</p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<dialog id="d3"><h2>Schriftlizenzen</h2><p><b>Carlito</b> – Copyright 2013 The Carlito Project Authors, with Reserved Font Name "Carlito". SIL Open Font License 1.1, unverändert.</p><p><a href="assets/fonts/LIZENZEN.txt" target="_blank" rel="noopener">Vollständiger Lizenztext</a></p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},KEY='phy-rad:zaehlrohr',Z={s:1,v:''},c=$('c'),x=c.getContext('2d'),W=760,HH=420,L=110,R=690,O=66,U=346,D=206;
+var gas=[],e=[],ion=[],s=null,ph='bereit',t=0,blitz=0,letzt=0,lauf=false,an=true,n=0,gez=0,ton=false,ac=null,einstieg=false,schritt=0,hin='',flut=null,spur=[],tz={};
+try{var g=JSON.parse(sessionStorage.getItem(KEY));if(g&&g.s)Z=g}catch(q){}
+function sichern(){try{sessionStorage.setItem(KEY,JSON.stringify(Z))}catch(q){}}
+for(var i=0;i<34;i++)gas.push([L+30+((i*97)%(R-L-60)),O+24+((i*61)%(U-O-48))]);gas=gas.filter(function(q){return Math.abs(q[1]-D)>20});
+var V=['Es knackt lauter','Es knackt genauso','Es knackt nicht mehr'];
+function knack(){if(!ton||!ac)return;var b=ac.createBuffer(1,220,ac.sampleRate),d=b.getChannelData(0),i;for(i=0;i<220;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/38);var q=ac.createBufferSource(),w=ac.createGain();w.gain.value=.35;q.buffer=b;q.connect(w);w.connect(ac.destination);q.start()}
+$('ton').onclick=function(){ton=!ton;if(ton&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(q){}}if(ton&&ac&&ac.state==='suspended')ac.resume();this.textContent='Ton: '+(ton?'an':'aus');this.setAttribute('aria-pressed',ton)};
+$('einstieg').onclick=function(){einstieg=!einstieg;this.setAttribute('aria-pressed',einstieg);zeige()};
+$('v').oninput=function(){$('vw').textContent=['','stark','mittel','wenig'][this.value]};
+$('los').onclick=function(){if(ph!=='bereit'){$('m').textContent='Das Zählrohr ist noch nicht wieder bereit.';return}$('m').textContent='';var y=D+(Math.random()<.5?-1:1)*(70+Math.random()*50);s={x:0,y:y,z:260+Math.random()*180};ph='flug';e=[];ion=[];schritt=1;hin='';gez++;zeige();start()};
+function start(){if(!lauf){lauf=true;letzt=0;requestAnimationFrame(takt)}}
+function takt(z){var dt=letzt?Math.min(.05,(z-letzt)/1000):0;letzt=z;if(flut){flute(dt)}else einzeln(dt*[0,.45,1,2.2][$('v').value]);
+ blitz=Math.max(0,blitz-dt*(flut?9:1.3));mal();if(ph==='bereit'&&blitz<=0&&!flut){lauf=false;return}requestAnimationFrame(takt)}
+function einzeln(dt){t+=dt;
+ if(ph==='flug'){s.x+=260*dt;if(s.x>=s.z){ion.push([s.z,s.y]);e.push({x:s.z+16,y:s.y,v:0,g:1,dx:0});ph='elektron';t=0;schritt=2;zeige()}}
+ else if(ph==='elektron'){s.x+=260*dt;
+  if(!an){if(t>2.4){e=[];ion=[];ph='bereit';schritt=0;hin='aus';zeige()}}
+  else if(t>1){if(t-dt<=1){schritt=3;zeige()}
+   var neu=[];e.forEach(function(q){q.v+=60*dt;q.y+=(q.y<D?1:-1)*q.v*dt*1.6;q.x+=q.dx*dt;if(q.g<6&&Math.abs(D-q.y)<100-q.g*15){q.g++;ion.push([q.x,q.y]);neu.push({x:q.x,y:q.y,v:q.v,g:q.g,dx:q.dx+14+Math.random()*10});q.dx-=14+Math.random()*10}});
+   e=e.concat(neu).filter(function(q){return Math.abs(D-q.y)>5});
+   if(!e.length){n++;blitz=1;knack();ph='pause';t=0;schritt=4;zeige()}}}
+ else if(ph==='pause'){s.x+=260*dt;ion.forEach(function(q){q[1]+=(q[1]<D?-1:1)*60*dt});ion=ion.filter(function(q){return q[1]>O+8&&q[1]<U-8});if(!ion.length&&t>1.6){ph='bereit';schritt=0;hin='fertig';zeige()}}}
+/* ★ Totzeit: stark verlängert (0,05 s), damit man sie sieht */
+function flute(dt){var f=flut,k=Math.min(dt,5-f.t);f.t+=k;var a=0,q=-Math.log(1-Math.random());while(q<f.r*k){var ok=f.t+q/f.r-f.l>.05;if(ok){f.l=f.t+q/f.r;f.n++;blitz=1;knack()}f.e++;spur.push({y:O+16+Math.random()*(U-O-32),ok:ok,a:1});q-=Math.log(1-Math.random())}
+ $('n0').textContent=f.e;$('n').textContent=f.n;if(f.t>=5){Z[f.w]=[f.e,f.n];flut=null;sichern();zeige()}}
+function kreis(a,b,r,f,k,w){x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=f;x.fill();x.strokeStyle=k;x.lineWidth=w||2;x.stroke()}
+function schrift(p,a,b,f,w,al){x.font=(w||700)+' '+p+'px Carlito,sans-serif';x.fillStyle=f;x.textAlign=al||'center';x.fillText(a[0],a[1],b)}
+function mal(){var r=c.getBoundingClientRect(),d=Math.min(3,devicePixelRatio||1);if(r.width<2)return;if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}
+ var k=Math.min(r.width/W,r.height/HH),kl=k<.6?1.45:1;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);x.setTransform(d*k,0,0,d*k,d*(r.width-W*k)/2,d*(r.height-HH*k)/2);
+ x.fillStyle='#fff';x.fillRect(L,O,R-L,U-O);x.lineWidth=7;x.strokeStyle='#2A2A2A';x.beginPath();x.moveTo(L,O);x.lineTo(R,O);x.lineTo(R,U);x.lineTo(L,U);x.stroke();x.lineWidth=2;x.strokeStyle='#8D979F';x.beginPath();x.moveTo(L,O);x.lineTo(L,U);x.stroke();
+ schrift(21*kl,['Fenster',L],O-20,'#10324D');schrift(21*kl,['Rohr mit Gas',(L+R)/2],O-20,'#10324D');
+ gas.forEach(function(q){kreis(q[0],q[1],10,'#F4F6F8','#8D979F')});
+ x.strokeStyle=blitz>0?'#F59A3A':'#33434F';x.lineWidth=5+8*blitz;x.beginPath();x.moveTo(L+40,D);x.lineTo(W-6,D);x.stroke();schrift(21*kl,['Draht',W-34],D-18,'#10324D');
+ if(an)for(var a=L+90;a<R;a+=130){schrift(30,['+',a],D-10,'#B3261E');schrift(30,['–',a],O+28,'#1F6FB2');schrift(30,['–',a],U-12,'#1F6FB2')}
+ ion.forEach(function(q){kreis(q[0],q[1],11,'#FCEBEB','#C7472F',3);schrift(20,['+',q[0]],q[1]+7,'#C7472F')});e.forEach(function(q){kreis(q.x,q.y,7,'#3D8BD0','#0E3B5C')});
+ function welle(X,y,f,w){x.strokeStyle=f;x.lineWidth=w;x.beginPath();for(var b=0;b<=60;b+=2){var A=X-60+b,B=y+8*Math.sin(b/5);b?x.lineTo(A,B):x.moveTo(A,B)}x.stroke()}
+ if(s&&s.x<W+60&&ph!=='bereit')welle(s.x,s.y,'#F59A3A',5);
+ spur=spur.filter(function(q){return q.a>0});spur.forEach(function(q){x.globalAlpha=q.a;x.strokeStyle=q.ok?'#F59A3A':'#8D979F';x.lineWidth=q.ok?4:2;x.beginPath();x.moveTo(L-60,q.y);x.lineTo(R-20,q.y);x.stroke();q.a-=.07});x.globalAlpha=1;
+ if(Z.s===4)schrift(19*kl,['orange: gezählt   |   grau: nicht gezählt',W/2],HH-22,'#33434F',400);else if(blitz>0)schrift(34,['Knack!',W/2],HH-18,'#8A4B08');else schrift(19*kl,['blau: Elektron   |   rot: ionisiertes Gasteilchen',W/2],HH-22,'#33434F',400);
+ c.setAttribute('aria-label','Zählrohr von der Seite, Spannung '+(an?'an':'aus')+', '+n+' Impulse')}
+function knoepfe(l,w,f){var r=$('wahl');r.textContent='';l.forEach(function(q){var b=document.createElement('button');b.className='w';b.textContent=q;if(w!==null)b.setAttribute('aria-pressed',w===q);b.onclick=function(){f(q)};r.append(b)})}
+function geh(k){Z.s=k;sichern();an=k!==3;ph='bereit';s=null;e=[];ion=[];schritt=0;hin='';gez=0;n=0;flut=null;spur=[];$('m').textContent='';$('n').textContent='0';$('n0').textContent='0';zeige();mal()}
+$('weiter').onclick=function(){if(Z.s===1&&!Z.v){$('m').textContent='Wähle zuerst deine Vermutung.';return}geh(Z.s===4?2:Z.s+1)};
+function zeige(){var k=Z.s,l=$('schritte').children,a='',tp='';for(var i=0;i<4;i++){l[i].className=i<k-1?'fertig':'';if(i===k-1)l[i].setAttribute('aria-current','step');else l[i].removeAttribute('aria-current');$('vier').children[i].className=schritt===i+1?'an':''}
+ $('wahl').textContent='';$('r-los').hidden=k===1||k===4;$('z-ein').hidden=k!==4;$('vier').hidden=k===4;if(k!==4)$('n').textContent=n;
+ var w=$('weiter');w.hidden=true;
+ if(k===1){a='<b>Zwischen Draht und Rohrwand liegt eine hohe Spannung.</b> Was passiert, wenn du sie ausschaltest?';knoepfe(V,Z.v,function(q){Z.v=q;$('m').textContent='';sichern();zeige()});w.hidden=false;w.textContent='Zählrohr öffnen';tp='Der Draht ist positiv geladen. Was macht er mit Elektronen?'}
+ if(k===2){a='<b>Die Spannung ist an.</b> Schicke mindestens zweimal Strahlung los. Die Liste zeigt, welcher Schritt gerade läuft.';w.hidden=n<2||ph!=='bereit';w.textContent='Spannung ausschalten';tp='Stelle die Zeitlupe auf „stark“ und achte auf den blauen Punkt.'}
+ if(k===3){a=hin==='aus'?'<b>Kein Knacken.</b> Ohne Spannung zieht nichts am Elektron, und es entsteht keine Lawine. Vermutet hattest du: '+Z.v+'.':'<b>Die Spannung ist aus.</b> Schicke wieder Strahlung los. Was passiert jetzt mit dem Elektron?';w.hidden=!gez||ph!=='bereit';w.textContent='★ Weiter zur Totzeit';tp='Vergleiche: Welche Schritte in der Liste laufen noch ab, welche nicht mehr?'}
+ if(k===4){var A=Z.a,B=Z.b;a=Z.ok?'<b class="stern">★</b> <b>Genau.</b> Diese kurze Pause heißt Totzeit. Hier ist sie stark verlängert. Bei echten Zählrohren dauert sie nur etwa eine Zehntausendstelsekunde.':A&&B?'<b class="stern">★</b> <b>Schwach: '+A[0]+' eingedrungen, '+A[1]+' gezählt. Stark: '+B[0]+' eingedrungen, '+B[1]+' gezählt.</b> Warum fehlen bei starker Strahlung so viele Impulse?':'<b class="stern">★</b> <b>Wird jede Strahlung gezählt?</b> Miss 5 s lang schwache und 5 s lang starke Strahlung.';
+  if(!flut){if(A&&B&&!Z.ok)knoepfe(['Die Strahlung ist zu schwach.','Nach jedem Impuls ist das Rohr kurz nicht bereit.','Das Gas hält die Strahlung auf.'],null,function(q){if(q.indexOf('Nach')===0){Z.ok=true;$('m').textContent='';sichern();zeige()}else $('m').textContent='Das passt nicht. Achte auf die grauen Linien direkt nach einem Impuls.'});
+   else if(!Z.ok)knoepfe(['schwache Strahlung','starke Strahlung'],null,function(q){flut={r:q.indexOf('schwach')===0?3:45,t:0,e:0,n:0,l:-9,w:q.indexOf('schwach')===0?'a':'b'};zeige();start()});}
+  w.hidden=!Z.ok;w.textContent='Noch einmal von vorn';tp='Vergleiche die beiden Zahlen „eingedrungen“ und „Impulse“.'}
+ if($('auf').innerHTML!==a)$('auf').innerHTML=a;$('tipp').hidden=!einstieg;$('tipp').textContent=tp}
+an=Z.s!==3;zeige();mal();addEventListener('resize',function(){setTimeout(mal,60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mal);
+$('weiter').addEventListener('click',function(){if(Z.s===2&&Z.ok){Z.ok=false;Z.a=Z.b=null;sichern()}});
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){$(b.dataset.d).showModal()}});
+document.querySelectorAll('[data-zu]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+})();
+</script>
+<script src="assets/vollbild.js"></script>
+</body>
+</html>

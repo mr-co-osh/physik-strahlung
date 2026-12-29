@@ -160,7 +160,7 @@ function wert(x){var a=Math.floor(x),b=Math.min(MAX,a+1);return h[a]+(h[b]-h[a])
 $('pruefen').onclick=function(){var v=parseFloat($('hwz').value.replace(',','.')),m=$('m');m.className='meld';
  if(isNaN(v)){m.textContent='Trage zuerst eine Zeit in Minuten ein.';return}
  if(Math.abs(v-Z.T)<=.5){Z.hw=true;m.textContent='';sichern();zeige();return}
- m.textContent=v>Z.T*1.7?'Das ist zu lang. Bei der Halbwertszeit ist erst die Hälfte zerfallen, nicht alles.':'Das passt noch nicht. Am Anfang sind es 10 000 Kerne. Bei wie vielen ist die Hälfte erreicht?'};
+ m.textContent=v>Z.T*1.7?'Das ist zu lang. Bei der Halbwertszeit ist erst etwa die Hälfte zerfallen, nicht alles.':'Das passt noch nicht. Am Anfang sind es 10 000 Kerne. Bei wie vielen ist die Hälfte erreicht?'};
 $('hwz').oninput=function(){$('m').textContent=''};
 $('feld').onclick=function(e){if(Z.s!==1||t)return;var r=this.getBoundingClientRect(),g=raster(r.width,r.height),x=Math.floor((e.clientX-r.left-g.x)/g.g),y=Math.floor((e.clientY-r.top-g.y)/g.g),i=y*g.q+x;
  if(x<0||y<0||x>=g.q||i>=20||y>=g.r)return;Z.tipp=i;$('m').textContent='';sichern();zeige()};
@@ -195,9 +195,9 @@ function zeige(){var s=Z.s,l=$('schritte').children,a='',v=voll();
  if(s===1)a=v?'<b>Alle 20 Kerne sind zerfallen.</b> Der letzte zerfiel nach '+t+' min, dein Kern nach '+Z.tz+' min. Starte noch einmal: Wird es wieder genauso?':Z.erst?'<b>'+(Z.erst==='ja'?'Dein Kern ist zerfallen. Das war Zufall!':Z.tz?'Jetzt ist auch dein Kern zerfallen.':'Dein Kern war nicht der erste.')+'</b> Niemand kann vorhersagen, wann ein bestimmter Kern zerfällt. Lass die Zeit weiterlaufen, bis alle zerfallen sind.':Z.tipp<0?'<b>Welcher Kern zerfällt zuerst?</b> Tippe auf einen Kern.':'<b>Dein Tipp ist markiert.</b> Lass jetzt die Zeit laufen.';
  if(s===2){a=Z.l.length>1?'<b>Vergleiche deine Durchgänge.</b> Was ist gleich? Was ist verschieden? Vermutet hattest du: '+Z.verm+'.':Z.l.length?'<b>Der erste Durchgang ist fertig.</b> Starte einen neuen Durchgang mit demselben Stoff.':'<b>Du untersuchst 100 Kerne zweimal.</b> Wie sehen die beiden Kurven aus?';
   if(!Z.l.length&&!t)knoepfe(['genau gleich','ähnlich','ganz verschieden'],Z.verm,function(x){Z.verm=x;$('m').textContent='';sichern();zeige()})}
- if(s===3){a=Z.hw?'<b>Richtig, die Halbwertszeit beträgt etwa '+de(Z.T)+' min.</b> Wie viele Kerne sind nach zwei Halbwertszeiten noch übrig?':v?'<b>Bestimme die Halbwertszeit.</b> Das ist die Zeit, nach der nur noch die Hälfte der Kerne übrig ist.':'<b>Jetzt sind es 10 000 Kerne.</b> Lass sie zerfallen. Vergleiche die Kurve mit denen von 100 Kernen.';
+ if(s===3){a=Z.hw?'<b>Richtig, die Halbwertszeit beträgt etwa '+de(Z.T)+' min.</b> Wie viele Kerne sind nach zwei Halbwertszeiten ungefähr noch übrig?':v?'<b>Bestimme die Halbwertszeit.</b> Das ist die Zeit, nach der nur noch etwa die Hälfte der Kerne übrig ist.':'<b>Jetzt sind es 10 000 Kerne.</b> Lass sie zerfallen. Vergleiche die Kurve mit denen von 100 Kernen.';
   if(Z.hw)knoepfe(['keine','2 500','5 000'],'',function(x){var m=$('m');m.className='meld';if(x==='2 500'){geh(4);return}m.textContent=x==='keine'?'In der zweiten Halbwertszeit zerfällt nicht der ganze Rest. Was passiert mit den 5 000 Kernen?':'So viele sind es nach einer Halbwertszeit. Und nach der nächsten?'})}
- if(s===4)a='<b>In jeder Halbwertszeit zerfällt die Hälfte vom Rest.</b> Einzelne Kerne zerfallen zufällig. Bei sehr vielen Kernen lässt sich trotzdem gut vorhersagen, wie viele übrig bleiben.<br><b class="stern">★ Weiterdenken:</b> Wann sind nur noch 625 Kerne übrig? Berechne.';
+ if(s===4)a='<b>In jeder Halbwertszeit zerfällt etwa die Hälfte vom Rest.</b> Einzelne Kerne zerfallen zufällig. Bei sehr vielen Kernen lässt sich trotzdem gut vorhersagen, wie viele übrig bleiben.<br><b class="stern">★ Weiterdenken:</b> Wann sind nur noch 625 Kerne übrig? Berechne.';
  if($('auftrag').innerHTML!==a)$('auftrag').innerHTML=a;
  $('fh').textContent=zahl(n())+' Kerne'+(s>2?' von Stoff '+'ABCDEFGH'[STOFFE.indexOf(Z.T)]:'');
  $('r-lauf').hidden=s===4||s===3&&v;$('lesen').hidden=!(s===3&&v&&!Z.hw);
@@ -207,7 +207,7 @@ function zeige(){var s=Z.s,l=$('schritte').children,a='',v=voll();
  $('dleg').textContent=s===2&&Z.l.length?'grau: frühere Durchgänge':s===4?'grün: nach 1, 2 und 3 Halbwertszeiten':'';
  $('tab').hidden=s!==2||!Z.l.length;var tb=$('tb');tb.textContent='';if(s===2)Z.l.slice(-3).forEach(function(x,i){var r=tb.insertRow();['Durchgang '+(Math.max(0,Z.l.length-3)+i+1),x[4],x[8],x[12]].forEach(function(y){r.insertCell().textContent=y})});
  var w=$('weiter');w.hidden=!(s===1&&Z.erst&&!uhr||s===2&&Z.l.length>1&&!uhr||s===4);w.textContent=s===1?'Weiter mit 100 Kernen':s===2?'Weiter mit 10 000 Kernen':'Neuer Stoff';
- var tp='';if(einstieg)tp=s===1?'Es gibt kein Richtig oder Falsch. Rate einfach!':s===2?'Schau in die Tabelle: Stehen untereinander gleiche Zahlen?':s===3?(Z.hw?'Nach einer Halbwertszeit sind es 5 000. Davon zerfällt wieder die Hälfte.':v?'Schiebe die Ablesehilfe, bis etwa 5 000 dort steht. Lies unten die Zeit ab.':'Drücke auf „Ablaufen lassen“.'):'10 000, 5 000, 2 500, 1 250: Es wird immer halbiert.';
+ var tp='';if(einstieg)tp=s===1?'Es gibt kein Richtig oder Falsch. Rate einfach!':s===2?'Schau in die Tabelle: Stehen untereinander gleiche Zahlen?':s===3?(Z.hw?'Nach einer Halbwertszeit sind es etwa 5 000. Davon zerfällt wieder etwa die Hälfte.':v?'Schiebe die Ablesehilfe, bis etwa 5 000 dort steht. Lies unten die Zeit ab.':'Drücke auf „Ablaufen lassen“.'):'10 000, 5 000, 2 500, 1 250: Es wird immer ungefähr halbiert.';
  $('tipp').hidden=!tp;$('tipp').textContent=tp;hw();feld();dia()}
 Z=laden();if(!Z)neu();setz();zeige();
 var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){feld();dia()},60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){feld();dia()});

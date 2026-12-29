@@ -42,7 +42,7 @@ window.UEBUNGEN = [
     text: 'Ein Atomkern besteht aus {Protonen} und Neutronen. Manche Kerne sind {instabil}: Sie wandeln sich von selbst um. Beim α-Zerfall stößt der Kern einen {Heliumkern} aus. Beim β-Zerfall wird im Kern aus einem {Neutron} ein Proton und ein {Elektron}. In beiden Fällen entsteht ein neues {Element}.',
     extra: ['Elektronen', 'stabil', 'Gas'] },
   { id: 'strahlungsarten', r: 'kern', typ: 'zuordnen', modus: 'stapel', n: 'basis', ein: true, schloss: 'strahlungslabor', titel: 'α, β oder γ?',
-    intro: 'Zu welcher Strahlungsart passt die Beschreibung?',
+    intro: 'Zu welcher Strahlungsart passt die Karte?',
     kategorien: ['α-Strahlung', 'β-Strahlung', 'γ-Strahlung'],
     elemente: [
       { t: 'besteht aus Heliumkernen', k: 0, ein: true, e: 'Ein Heliumkern hat 2 Protonen und 2 Neutronen.' },
@@ -52,7 +52,10 @@ window.UEBUNGEN = [
       { t: 'geht durch Papier, wird aber von 5 mm Aluminium aufgehalten', k: 1, ein: true, e: 'Elektronen kommen weiter als Heliumkerne.' },
       { t: 'wird auch von dickem Blei nur geschwächt', k: 2, ein: true, e: 'Je dicker das Blei, desto weniger γ-Strahlung kommt durch.' },
       { t: 'kommt in Luft nur wenige Zentimeter weit', k: 0, e: 'Im Strahlungslabor zeigt das der Vergleich von 3 cm und 10 cm Abstand.' },
-      { t: 'verändert die Zahl der Protonen im Kern nicht', k: 2, e: 'Der Kern gibt nur Energie ab. Das Element bleibt gleich.' }
+      { t: 'verändert die Zahl der Protonen im Kern nicht', k: 2, e: 'Der Kern gibt nur Energie ab. Das Element bleibt gleich.' },
+      { t: 'Welche Strahlung sendet dieser Kern aus?', abb: 'kern_he', k: 0, ein: true, e: '2 Protonen und 2 Neutronen bilden zusammen einen Heliumkern. Das ist α-Strahlung.' },
+      { t: 'Welche Strahlung wurde hier gemessen? (Impulse in 5 s, ohne Probe: 2)', abb: 'mess_b', k: 1, ein: true, e: 'Papier ändert kaum etwas. Hinter Aluminium misst man nur noch so viel wie ohne Probe.' },
+      { t: 'Welche Strahlung wurde hier gemessen? (Impulse in 5 s, ohne Probe: 2)', abb: 'mess_g', k: 2, ein: true, e: 'Sogar hinter Blei misst man noch deutlich mehr Impulse als ohne Probe.' }
     ] },
   { id: 'aktivitaet', r: 'zerfall', typ: 'zuordnen', modus: 'stapel', n: 'basis', ein: true, titel: 'Aktivität oder Zählrate?',
     intro: 'Zu welcher Größe passt die Aussage?',
@@ -67,7 +70,7 @@ window.UEBUNGEN = [
     ] },
   { id: 'halbwertszeit', r: 'zerfall', typ: 'luecke', n: 'basis', ein: true, schloss: 'zerfallslabor', titel: 'Lückentext Halbwertszeit',
     intro: 'Ergänze den Text mit Wörtern aus dem Wortspeicher.',
-    text: 'Niemand kann vorhersagen, wann ein {einzelner} Kern zerfällt. Das ist {Zufall}. Bei sehr {vielen} Kernen gilt aber eine Regel. Nach einer Halbwertszeit ist noch die {Hälfte} der Kerne übrig, nach zwei Halbwertszeiten ein {Viertel}. Die Zerfallskurve wird dabei immer {flacher}.',
+    text: 'Niemand kann vorhersagen, wann ein {einzelner} Kern zerfällt. Das ist {Zufall}. Bei sehr {vielen} Kernen gilt aber eine Regel. Nach einer Halbwertszeit ist noch etwa die {Hälfte} der Kerne übrig, nach zwei Halbwertszeiten etwa ein {Viertel}. Die Zerfallskurve wird dabei immer {flacher}.',
     extra: ['steiler', 'nichts', 'wenigen'] },
   { id: 'hwz-rechnen', r: 'zerfall', typ: 'quiz', n: 'beide', ein: true, schloss: 'zerfallslabor', titel: 'Mit der Halbwertszeit rechnen',
     intro: 'In jeder Halbwertszeit zerfällt etwa die Hälfte vom Rest. Hier rechnest du mit genau der Hälfte. In Wirklichkeit ist der Zerfall Zufall, und die Zahlen weichen etwas ab.',

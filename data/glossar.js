@@ -25,7 +25,7 @@ window.GLOSSAR = [
   { b: 'γ-Strahlung', r: 'kern', ds: '2', n: 'basis', e: 'Sehr energiereiche elektromagnetische Welle aus dem Atomkern.', s: 'Bei der Abgabe von γ-Strahlung bleibt das Element gleich.' },
   { b: 'Abschirmung', r: 'kern', ds: '2', n: 'basis', kern: true, e: 'Ein Stoff, der Strahlung aufhält oder schwächt.', s: 'Als Abschirmung untersuchen wir Papier, Aluminium und Blei.' },
   { b: 'Zerfallsgleichung', r: 'kern', ds: '2', n: 'stern', e: 'Kurze Schreibweise für eine Kernumwandlung. Massenzahlen und Ordnungszahlen sind links und rechts zusammen gleich groß.', s: 'In der Zerfallsgleichung steht links der alte Kern.' },
-  { b: 'Halbwertszeit', r: 'zerfall', ds: '3', n: 'basis', kern: true, e: 'Zeit, nach der nur noch die Hälfte der Kerne eines Stoffs übrig ist.', s: 'Technetium-99m hat eine Halbwertszeit von 6 Stunden.' },
+  { b: 'Halbwertszeit', r: 'zerfall', ds: '3', n: 'basis', kern: true, e: 'Zeit, nach der nur noch etwa die Hälfte der Kerne eines Stoffs übrig ist.', s: 'Technetium-99m hat eine Halbwertszeit von 6 Stunden.' },
   { b: 'Zerfallskurve', r: 'zerfall', ds: '3', n: 'basis', kern: true, e: 'Diagramm, das zeigt, wie viele Kerne zu jeder Zeit noch übrig sind.', s: 'An der Zerfallskurve liest man die Halbwertszeit ab.' },
   { b: 'Aktivität', r: 'zerfall', ds: '3', n: 'basis', kern: true, e: 'Zahl der Kerne einer Probe, die in einer Sekunde zerfallen.', s: 'Die Aktivität einer Probe nimmt mit der Zeit ab.' },
   { b: 'Becquerel', k: 'Bq', r: 'zerfall', ds: '3', n: 'basis', e: 'Einheit der Aktivität. 1 Bq bedeutet: ein Zerfall pro Sekunde.', s: 'Eine Probe mit 200 Becquerel hat 200 Zerfälle pro Sekunde.' },

@@ -152,6 +152,7 @@
   .dia svg { display: block; }
   .more { display: flex; flex-wrap: wrap; gap: 8px; }
 </style>
+<style>.st-card.mitabb{flex-direction:column}.abb{width:min(100%,400px)}.abb svg{display:block;width:100%;height:auto}</style>
 </head>
 <body>
 <header class="band band-mini"><div class="wrap"><a class="back" href="index.html">← Strahlung</a><h1 id="kopf">Übung</h1></div></header>
@@ -220,6 +221,7 @@
 </footer>
 <script src="data/site.js"></script>
 <script src="data/uebungen.js"></script>
+<script src="data/abb.js"></script>
 <script src="assets/app.js"></script>
 <script>
 (function () {
@@ -427,7 +429,7 @@
       if (pos >= queue.length) return summary();
       var n = queue[pos], e = els[n], total = els.length, fertig = Object.keys(done).length;
       $('body').innerHTML = '<div class="st-top"><span>Karte ' + (pos + 1) + ' von ' + queue.length + '</span><span class="st-bar" aria-hidden="true"><i style="width:' + Math.round(fertig / total * 100) + '%"></i></span></div>' +
-        '<div class="st-card' + (cardCls ? ' ' + cardCls : '') + '">' + ic(e) + '<span>' + A.fmt(e.t) + '</span></div>' +
+        '<div class="st-card' + (e.abb ? ' mitabb' : '') + (cardCls ? ' ' + cardCls : '') + '">' + ic(e) + (e.abb && window.ABB ? '<span class="abb">' + ABB[e.abb] + '</span>' : '') + '<span>' + A.fmt(e.t) + '</span></div>' +
         '<div class="st-fb" aria-live="polite">' + (fb || '') + '</div>' +
         (wait ? '<div class="st-weiter"><button class="btn" id="st-next" type="button">Weiter</button></div>' : '') +
         '<div class="st-fields">' + cats.map(function (c) {

@@ -25,6 +25,7 @@ window.SITE = {
       items: [
         { typ: 'zuordnen', titel: 'Spektrum sortieren', kurz: 'Von wenig zu viel Energie', n: 'basis', ein: true, href: 'uebung.html#spektrum-sortieren' },
         { typ: 'zuordnen', titel: 'Ionisierend oder nicht?', kurz: 'Beispiele zuordnen', n: 'basis', ein: true, href: 'uebung.html#ionisierend' },
+        { typ: 'sim', titel: 'Blick ins Zählrohr', kurz: 'Was passiert beim Knacken?', n: 'beide', ein: true, href: 'zaehlrohr.html' },
         { typ: 'quiz', titel: 'Lückentext Zählrohr', kurz: 'mit Wortspeicher', n: 'basis', ein: true, href: 'uebung.html#zaehlrohr' }
       ] },
     { id: 'kern', phase: 1, ds: 'DS 2', titel: 'Atomkern und Strahlungsarten',
