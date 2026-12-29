@@ -34,6 +34,7 @@ window.SITE = {
         { typ: 'quiz', titel: 'Kerne lesen', kurz: 'Protonen, Neutronen, Massenzahl', n: 'beide', ein: true, href: 'uebung.html#kerne-lesen' },
         { typ: 'quiz', titel: 'Lückentext Kernumwandlung', kurz: 'mit Wortspeicher', n: 'basis', ein: true, href: 'uebung.html#kernumwandlung' },
         { typ: 'sim', titel: 'Strahlungslabor', kurz: 'Code aus 02A', n: 'beide', ein: true, lock: true, href: 'strahlungslabor.html' },
+        { typ: 'sim', titel: 'Strahlung im elektrischen Feld', kurz: 'Wohin fliegen α, β und γ?', n: 'stern', href: 'feld.html' },
         { typ: 'zuordnen', titel: 'α, β oder γ?', kurz: 'nach dem Strahlungslabor', n: 'basis', ein: true, lock: true, href: 'uebung.html#strahlungsarten' }
       ] },
     { id: 'zerfall', phase: 2, ds: 'DS 3', titel: 'Zerfall und Halbwertszeit',

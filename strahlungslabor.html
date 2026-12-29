@@ -75,6 +75,7 @@ svg text{font-family:var(--f-text)}
  .rolle{flex:none;max-height:260px}
  .reihe>.n{min-width:100%}
 }
+.zumfeld{display:inline-flex;align-items:center;text-decoration:none}
 </style>
 <style>.leiste .zur{color:var(--band-ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}@media(max-width:820px){.leiste .zur span{display:none}}</style>
 </head>
@@ -126,7 +127,7 @@ svg text{font-family:var(--f-text)}
    <div class="kasten" id="s5" hidden>
     <p class="auftrag" id="fazit"></p>
     <p class="auftrag" style="margin-top:6px"><b class="stern">★ Weiterdenken:</b> Luft hält γ-Strahlung kaum auf. Trotzdem sinkt die Zählrate, wenn du das Zählrohr wegschiebst. Erkläre das auf deinem Blatt.</p>
-    <div class="reihe" style="margin-top:8px"><button class="haupt" id="neu">Neue Proben</button></div>
+    <div class="reihe" style="margin-top:8px"><button class="w" id="neu">Neue Proben</button><a class="haupt zumfeld" href="feld.html">★ Weiter: Strahlung im elektrischen Feld</a></div>
    </div>
   </div>
 
@@ -140,7 +141,7 @@ svg text{font-family:var(--f-text)}
 </main>
 <footer class="fuss"><span>Eigenes Unterrichtsmaterial. Kein offizielles Material der Bremer Bildungsbehörde. Dein Fortschritt wird nur in diesem Browser gespeichert.</span><i></i><button data-d="d1">Datenschutz</button><i></i><button data-d="d2">Impressum</button><i></i><button data-d="d3">Schriftlizenzen</button></footer>
 <dialog id="d1"><h2>Datenschutz</h2><ul><li>Diese Seite sammelt keine Daten: keine Anmeldung, keine Cookies, kein Tracking.</li><li>Dein Stand bleibt nur in diesem Browser und wird gelöscht, wenn du ihn schließt.</li><li>Hosting über GitHub Pages (GitHub, Inc., USA). GitHub verarbeitet beim Aufruf deine IP-Adresse.</li><li>Schriften, Skripte und Bilder kommen von dieser Seite selbst, nichts von fremden Servern.</li><li>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde.</li><li>Verantwortlich: siehe Impressum.</li></ul><button class="w" data-zu>Schließen</button></dialog>
-<dialog id="d2"><h2>Impressum</h2><p><b>Oberschule an der Hermannsburg</b><br>Hermannsburg 32f<br>28259 Bremen<br>E-Mail: 505@schule.bremen.de</p>
+<dialog id="d2"><h2>Impressum</h2><p><b>Oberschule an der Hermannsburg</b><br>Hermannsburg 32f<br>28259 Bremen<br>E-Mail: 505@schulverwaltung.bremen.de</p>
 <p>Vertreten durch den Schulleiter Achim Kaschub</p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
 <dialog id="d3"><h2>Schriftlizenzen</h2><p><b>Carlito</b> – Copyright 2013 The Carlito Project Authors, with Reserved Font Name "Carlito". SIL Open Font License 1.1, unverändert.</p><p><a href="assets/fonts/LIZENZEN.txt" target="_blank" rel="noopener">Vollständiger Lizenztext</a></p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
 <script>window.SIM_ID='strahlungslabor';</script>

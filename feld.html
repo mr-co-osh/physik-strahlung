@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strahlung im elektrischen Feld</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--a:#E0605B;--b:#3D8BD0;--g:#F59A3A;--neutron:#B3B3B3}
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100dvh;font-size:16px;line-height:1.4}
+.leiste{display:flex;align-items:center;gap:12px;background:var(--band);color:var(--band-ink);padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid #2E9A5C;min-height:48px}
+.leiste h1{color:var(--band-ink);font-size:20px}
+.leiste .wo{color:var(--band-muted);font-size:14px}
+.leiste button{font:700 14px var(--f-text);color:var(--band-ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:9px;min-height:34px;padding:0 12px;cursor:pointer}
+.leiste button[aria-pressed=true]{background:var(--band-ink);color:#0E3B5C}
+.leiste .rechts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.leiste .vb-knopf{position:static!important;box-shadow:none!important;padding:0!important;width:36px!important;height:36px!important;margin-left:0!important}
+.leiste .vb-knopf svg{width:20px;height:20px}
+main{padding:8px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));gap:8px;flex:1;max-width:1240px;width:100%;margin:0 auto;min-height:0}
+ol.schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.schritte li{font-weight:700;font-size:14px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 8px;text-align:center}
+.schritte li[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+.schritte li.fertig{color:var(--green-d);border-color:var(--green)}
+.labor{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:10px;flex:1;min-height:0}
+.links,.rechts-sp{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.kasten{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bild{padding:0;overflow:hidden}
+.bild svg{display:block;width:100%;height:auto;max-height:calc(100dvh - 412px);min-height:190px;background:#EAF2F9}
+.auftrag{font-size:16px}
+.auftrag b{color:var(--ink)}
+.reihe{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reihe+.reihe{margin-top:8px}
+.reihe>.n{font-weight:700;color:var(--ink);min-width:104px}
+.w{font:700 15px var(--f-text);min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.w[aria-pressed=true]{border-color:var(--blue);background:var(--sky);color:var(--navy)}
+.haupt{font:700 17px var(--f-text);min-height:48px;padding:0 20px;border-radius:10px;border:0;background:#1F6FB2;color:#fff;cursor:pointer}
+.haupt:disabled{background:var(--line);color:var(--muted);cursor:default}
+#r-dauer .w{padding:0 9px}
+.w:disabled{opacity:.55;cursor:default}
+input[type=range]{flex:1;min-width:150px;height:44px;accent-color:var(--blue)}
+.wert{font-weight:700;color:var(--blue);min-width:66px;font-variant-numeric:tabular-nums}
+.meld{min-height:1.4em;font-weight:700;color:var(--bad)}
+.meld.gut{color:var(--green-d)}
+.prot{flex:1;min-height:120px;display:flex;flex-direction:column}
+.prot h2,.kasten h2{font-size:17px;margin-bottom:4px}
+.rolle{overflow:auto;flex:1 1 0;min-height:90px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{position:sticky;top:0;background:var(--sky);color:var(--navy);font-size:14px}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font-weight:700;color:var(--ink)}
+.leer{color:var(--muted);font-size:15px;padding:8px 0}
+select{font:700 16px var(--f-text);min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--surface);color:var(--ink);padding:0 8px}
+.stern{color:var(--green-d)}
+.tipp{background:var(--mint);border-radius:10px;padding:8px 12px;color:var(--text)}
+[hidden]{display:none!important}
+.fuss{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:center;font-size:12.5px;line-height:1.3;color:var(--muted);padding:3px 16px calc(5px + env(safe-area-inset-bottom,0px))}
+.fuss button{font:700 12.5px var(--f-text);color:var(--blue);background:none;border:0;padding:4px 2px;cursor:pointer}
+.fuss i{width:1px;height:12px;background:var(--line)}
+dialog{border:0;border-radius:14px;max-width:min(640px,92vw);max-height:84dvh;overflow:auto;padding:20px;background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(14,59,92,.6)}
+dialog h2{margin-bottom:8px}
+.led{fill:#5B2A28}.led.an{fill:#FF4B3E}
+svg text{font-family:var(--f-text)}
+@media(max-width:820px){
+ main,.labor,.links,.rechts-sp,.prot{flex:none;min-height:auto}
+ .labor{display:block}.links{display:contents}.links>*,.rechts-sp{margin-bottom:8px}
+ .bild{position:sticky;top:0;z-index:5}
+ .bild svg{max-height:none;min-height:0}
+ .schritte li{font-size:11.5px;padding:4px 2px}
+ .leiste .wo{display:none}.leiste h1{font-size:17px}.leiste button{padding:0 8px}
+ .rolle{flex:none;max-height:260px}
+ .reihe>.n{min-width:100%}
+}
+main{display:flex;flex-direction:column;gap:10px}ol.schritte{grid-template-columns:repeat(4,minmax(0,1fr))}
+.zr{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px;flex:1;min-height:0}
+.cv{position:relative;min-height:0;background:#F1F6FB;border:1px solid var(--line);border-radius:12px;overflow:hidden}.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.tab td,.tab th{padding:6px 6px;font-size:16px}.tab td{height:52px}.tab td:last-child,.tab th:last-child{text-align:left}.tab td:last-child{font-weight:400}.tab select{min-width:0;width:100%;padding:0 4px;font-size:15px}.pt{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}.gr{color:var(--green-d);font-weight:700}.an2{color:var(--navy)}
+.steuer{min-height:150px}.unten{display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+@media(max-width:820px){.zr{display:flex;flex-direction:column}.cv{flex:none;height:62vw}.steuer{min-height:0}}
+[hidden]{display:none!important}
+</style>
+<style>.leiste .zur{color:var(--band-ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}@media(max-width:820px){.leiste .zur span{display:none}}</style>
+</head>
+<body>
+<header class="leiste">
+ <a class="zur" href="index.html" aria-label="Zur Übersicht">←<span> Übersicht</span></a>
+ <h1>★ Strahlung im elektrischen Feld</h1><span class="wo">DS 2 | nach dem Strahlungslabor</span>
+ <div class="rechts"><button id="einstieg" aria-pressed="false">Einstieg</button><span id="vb" class="lk-bar" style="display:contents"></span></div>
+</header>
+<main>
+ <ol class="schritte" id="schritte"><li>1 | Vermuten</li><li>2 | Ausprobieren</li><li>3 | Unbekannte Proben</li><li>4 | Erklären</li></ol>
+ <div class="zr">
+  <div class="cv"><canvas id="c" role="img" aria-label="Kammer mit zwei geladenen Platten"></canvas></div>
+  <div class="kasten"><table class="tab"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+  <div class="kasten steuer"><p class="auftrag" id="auf" aria-live="polite"></p>
+   <div class="reihe" id="r-art" style="margin-top:8px"></div>
+   <div class="reihe" id="r-u"><span class="n" style="min-width:76px">Spannung</span><span id="us" style="display:contents"></span><button class="w" id="pol">Platten umpolen</button></div>
+   <div class="reihe" id="wahl"></div>
+   <p class="meld" id="m" aria-live="polite"></p></div>
+  <div class="unten"><div class="tipp" id="tipp" hidden></div><button class="haupt" id="weiter" hidden></button></div>
+ </div>
+</main>
+<footer class="fuss"><span>Eigenes Unterrichtsmaterial. Kein offizielles Material der Bremer Bildungsbehörde. Dein Fortschritt wird nur in diesem Browser gespeichert.</span><i></i><button data-d="d1">Datenschutz</button><i></i><button data-d="d2">Impressum</button><i></i><button data-d="d3">Schriftlizenzen</button></footer>
+<dialog id="d1"><h2>Datenschutz</h2><ul><li>Diese Seite sammelt keine Daten: keine Anmeldung, keine Cookies, kein Tracking.</li><li>Dein Stand bleibt nur in diesem Browser und wird gelöscht, wenn du ihn schließt.</li><li>Hosting über GitHub Pages (GitHub, Inc., USA). GitHub verarbeitet beim Aufruf deine IP-Adresse.</li><li>Schriften, Skripte und Bilder kommen von dieser Seite selbst, nichts von fremden Servern.</li><li>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde.</li><li>Verantwortlich: siehe Impressum.</li></ul><button class="w" data-zu>Schließen</button></dialog>
+<dialog id="d2"><h2>Impressum</h2><p><b>Oberschule an der Hermannsburg</b><br>Hermannsburg 32f<br>28259 Bremen<br>E-Mail: 505@schulverwaltung.bremen.de</p>
+<p>Vertreten durch den Schulleiter Achim Kaschub</p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<dialog id="d3"><h2>Schriftlizenzen</h2><p><b>Carlito</b> – Copyright 2013 The Carlito Project Authors, with Reserved Font Name "Carlito". SIL Open Font License 1.1, unverändert.</p><p><a href="assets/fonts/LIZENZEN.txt" target="_blank" rel="noopener">Vollständiger Lizenztext</a></p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},KEY='phy-rad:feld',c=$('c'),x=c.getContext('2d'),W=760,HH=420,D=195,X0=96,P1=170,P2=500,SX=610,HB=126;
+/* Ablenkung am Plattenende bei hoher Spannung. Verhältnis wie bei α mit 5 MeV und β mit 0,5 MeV (etwa 1 : 6,6), insgesamt stark vergrößert */
+var K={a:16,b:-105,g:0},F={a:'#E0605B',b:'#3D8BD0',g:'#F59A3A'},N={a:'α',b:'β',g:'γ'},AR=['a','b','g'],TEMPO={a:300,b:520,g:560};
+var RI=['zur Platte +','zur Platte –','geradeaus'],US=[['aus',0],['niedrig',.35],['mittel',.65],['hoch',1]];
+var neuZ=function(){return{s:1,v:{},u:0,pol:1,art:0,ges:{},um:false,misch:null,mess:{},an:{},q:0}},Z=neuZ(),flug=[],bahn={},lauf=false,letzt=0,einstieg=false,ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{var g=JSON.parse(sessionStorage.getItem(KEY));if(g&&g.s)Z=g}catch(q){}
+function sichern(){try{sessionStorage.setItem(KEY,JSON.stringify(Z))}catch(q){}}
+function art(i){return Z.s===3?Z.misch[i]:AR[i]}
+function name(i){return Z.s===3?'Probe '+'ABC'[i]:N[AR[i]]}
+function yy(k,X,u,p){var a=K[k]*u*p,l=P2-P1;return X<P1?D:X<P2?D+a*Math.pow((X-P1)/l,2):D+a+2*a*(X-P2)/l}
+$('einstieg').onclick=function(){einstieg=!einstieg;this.setAttribute('aria-pressed',einstieg);zeige()};
+function los(i){$('m').textContent='';Z.art=i;var k=art(i);bahn[i]={k:k,u:Z.u,p:Z.pol,bis:ruhig?SX:X0};flug=flug.filter(function(f){return f.i!==i});if(ruhig)treffer(i);else{for(var j=0;j<5;j++)flug.push({i:i,k:k,u:Z.u,p:Z.pol,x:X0-j*46});start()}zeige();mal()}
+function treffer(i){if(Z.u>0){if(Z.s===2){Z.ges[AR[i]]=true;if(Z.pol<0)Z.um=true}else if(Z.s===3)Z.mess[i]=true}else $('m').textContent='Ohne Spannung fliegt alles geradeaus. Schalte die Spannung ein.';sichern();zeige()}
+function start(){if(!lauf){lauf=true;letzt=0;requestAnimationFrame(takt)}}
+function takt(z){var dt=letzt?Math.min(.05,(z-letzt)/1000):0;letzt=z;
+ flug.forEach(function(f){f.x+=(Z.s===3?430:TEMPO[f.k])*dt;var b=bahn[f.i];if(b&&f.x>b.bis){var war=b.bis;b.bis=Math.min(SX,f.x);if(war<SX&&b.bis>=SX)treffer(f.i)}});
+ flug=flug.filter(function(f){return f.x<SX});mal();if(!flug.length){lauf=false;return}requestAnimationFrame(takt)}
+function kreis(a,b,r,f,k){x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=f;x.fill();x.strokeStyle=k||'#33434F';x.lineWidth=1.5;x.stroke()}
+function txt(p,s,a,b,f,w,al){x.font=(w||700)+' '+p+'px Carlito,sans-serif';x.fillStyle=f;x.textAlign=al||'center';x.fillText(s,a,b)}
+function teil(f){var y=yy(f.k,f.x,f.u,f.p);if(f.x<X0)return;if(Z.s===3)return kreis(f.x,y,7,'#5B6B78');
+ if(f.k==='a'){[[-5,-5,1],[5,-5,0],[-5,5,0],[5,5,1]].forEach(function(q){kreis(f.x+q[0],y+q[1],6.5,q[2]?'#E0605B':'#B3B3B3')})}
+ else if(f.k==='b')kreis(f.x,y,6,'#3D8BD0','#0E3B5C');
+ else{x.strokeStyle=F.g;x.lineWidth=4;x.beginPath();for(var i=0;i<=34;i+=2){var A=f.x-34+i,B=y+7*Math.sin(i/3.6);i?x.lineTo(A,B):x.moveTo(A,B)}x.stroke()}}
+function mal(){var r=c.getBoundingClientRect(),d=Math.min(3,devicePixelRatio||1);if(r.width<2)return;if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}
+ var k=Math.min(r.width/W,r.height/HH),kl=k<.6?1.45:1;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);x.setTransform(d*k,0,0,d*k,d*(r.width-W*k)/2,d*(r.height-HH*k)/2);
+ x.fillStyle='#fff';x.strokeStyle='#8D979F';x.lineWidth=2;x.beginPath();x.rect(10,8,W-20,HH-46);x.fill();x.stroke();
+ [[D-HB-22,Z.pol>0],[D+HB,Z.pol<0]].forEach(function(q,i){var an=Z.u>0,plus=q[1];x.fillStyle=!an?'#E6E9EC':plus?'#FCEBEB':'#E6F1FB';x.strokeStyle=!an?'#8D979F':plus?'#B3261E':'#1F6FB2';x.lineWidth=2;x.beginPath();x.rect(P1,q[0],P2-P1,22);x.fill();x.stroke();
+  if(an){var n=2+Math.round(Z.u*6);for(var j=0;j<n;j++)txt(24,plus?'+':'–',P1+(j+.5)*(P2-P1)/n,q[0]+19,plus?'#B3261E':'#1F6FB2')}
+  txt(18*kl,an?(plus?'Platte +':'Platte –'):'Platte',P1-10,q[0]+17,an?(plus?'#B3261E':'#1F6FB2'):'#5B6B78',700,'right')});
+ x.fillStyle='#33434F';x.fillRect(24,D-34,62,68);x.fillStyle='#fff';x.fillRect(80,D-7,8,14);txt(19,Z.s===3?'ABC'[Z.art]:Z.s===2?N[AR[Z.art]]:'',50,D+7,'#fff');txt(17*kl,'Probe',26,D+58*(kl>1?1.08:1),'#10324D',700,'left');
+ x.fillStyle='#D7F0E1';x.strokeStyle='#2E9A5C';x.lineWidth=2;x.beginPath();x.rect(SX,14,14,HH-58);x.fill();x.stroke();txt(17*kl,'Schirm',SX+24,Z.pol>0?HH-54:34,'#1F7346',700,'left');
+ x.setLineDash([3,7]);x.strokeStyle='#B9C3CB';x.lineWidth=1.5;x.beginPath();x.moveTo(X0,D);x.lineTo(SX,D);x.stroke();x.setLineDash([]);
+ var be=[];Object.keys(bahn).forEach(function(i){var b=bahn[i],f=Z.s===3?'#5B6B78':F[b.k];x.strokeStyle=f;x.lineWidth=3;x.globalAlpha=.75;x.beginPath();x.moveTo(X0,D);for(var X=X0;X<=b.bis;X+=5)x.lineTo(X,yy(b.k,X,b.u,b.p));x.stroke();x.globalAlpha=1;if(b.bis>=SX){var y=yy(b.k,SX,b.u,b.p);kreis(SX+7,y,7,f,'#10324D');be.push([y,name(+i),f])}});
+ be.sort(function(a,b){return a[0]-b[0]});var lz=-99,zs=24*kl;be.forEach(function(q){var y=Math.max(q[0]+7,lz+zs);lz=y;txt(21*kl,q[1],SX+24,y,'#10324D',700,'left')});
+ flug.forEach(teil);txt(17*kl,kl>1?'Kammer ohne Luft. Ablenkung stark vergrößert.':'Kammer ohne Luft (Vakuum). Die Ablenkung ist stark vergrößert gezeichnet.',W/2,HH-14,'#33434F',400);
+ c.setAttribute('aria-label','Kammer mit zwei Platten. Oben '+(Z.u?(Z.pol>0?'plus':'minus'):'ungeladen')+', unten '+(Z.u?(Z.pol>0?'minus':'plus'):'ungeladen')+'. '+be.map(function(q){return q[1]+' trifft '+(Math.abs(q[0]-D)<2?'in der Mitte':(q[0]<D?'oben':'unten')+(Math.abs(q[0]-D)>45?', stark':', schwach')+' abgelenkt')}).join('; '))}
+function knopf(r,t,an,f,kl){var b=document.createElement('button');b.className=kl||'w';b.textContent=t;if(an!==null)b.setAttribute('aria-pressed',an);b.onclick=f;r.append(b);return b}
+function leer(){bahn={};flug=[]}
+function geh(k){Z.s=k;leer();Z.u=0;Z.pol=1;Z.art=0;if(k===3){var m=AR.slice();do{m.sort(function(){return Math.random()-.5})}while(m.join('')==='abg');Z.misch=m;Z.mess={};Z.an={};Z.pol=Math.random()<.5?1:-1}if(k===4){Z.q=0;Z.u=1;AR.forEach(function(a,i){bahn[i]={k:a,u:1,p:1,bis:SX}})}$('m').textContent='';sichern();zeige();mal()}
+$('pol').onclick=function(){Z.pol=-Z.pol;leer();sichern();zeige();mal()};
+$('weiter').onclick=function(){
+ if(Z.s===1&&AR.some(function(a){return!Z.v[a]})){$('m').textContent='Wähle für jede Strahlung eine Vermutung.';return}
+ if(Z.s===3&&!Z.ok){if([0,1,2].some(function(i){return!Z.mess[i]})){$('m').textContent='Sende zuerst jede Probe einmal mit Spannung.';return}
+  if([0,1,2].some(function(i){return!Z.an[i]})){$('m').textContent='Wähle für jede Probe eine Strahlung.';return}
+  if([0,1,2].some(function(i){return Z.an[i]!==Z.misch[i]})){Z.mess={};Z.pol=-Z.pol;leer();sichern();zeige();mal();$('m').textContent='Das passt noch nicht. Die Platten sind jetzt umgepolt. Sende jede Probe noch einmal.';return}
+  Z.ok=true;$('m').textContent='';sichern();zeige();return}
+ if(Z.s===4){var v=Z.v;Z=neuZ();geh(1);return}Z.ok=false;geh(Z.s+1)};
+var RICHTIG={a:1,b:0,g:2},INFO={a:'2 Protonen + 2 Neutronen',b:'ein Elektron',g:'energiereiche Strahlung'};
+function wahlfeld(l,w,f,n){var s=document.createElement('select');s.setAttribute('aria-label',n);var o=document.createElement('option');o.value='';o.textContent='wählen …';s.append(o);l.forEach(function(q){var o=document.createElement('option');o.value=q[0];o.textContent=q[1];s.append(o)});s.value=w||'';s.onchange=function(){f(s.value)};return s}
+function tabelle(){var k=Z.s,h={1:['Strahlung','deine Vermutung'],2:['','vermutet','beobachtet'],3:['Probe','sendet aus'],4:['','besteht aus','Ladung']}[k];$('th').innerHTML='<tr>'+h.map(function(q){return'<th>'+q+'</th>'}).join('')+'</tr>';var b=$('tb');b.textContent='';
+ AR.forEach(function(a,i){var r=document.createElement('tr'),z=function(e){var d=document.createElement('td');if(typeof e==='string')d.innerHTML=e;else d.append(e);r.append(d)},p='<span class="pt" style="background:'+F[a]+'"></span><b class="an2">'+N[a]+'</b>';
+  if(k===1){z(p+'<br><span style="font-size:14px">'+INFO[a]+'</span>');z(wahlfeld(RI.map(function(q,j){return[String(j),q]}),Z.v[a],function(w){Z.v[a]=w;$('m').textContent='';sichern()},'Vermutung für '+N[a]))}
+  if(k===2){z(p);z(RI[Z.v[a]]||'–');z(Z.ges[a]?'<span class="gr">'+RI[RICHTIG[a]]+(a==='a'?', schwach':a==='b'?', stark':'')+'</span>':'noch offen')}
+  if(k===3){z('<b class="an2">'+'ABC'[i]+'</b>'+(Z.mess[i]?' <span class="gr">gemessen</span>':''));if(Z.ok)z('<span class="gr">'+N[Z.misch[i]]+'-Strahlung</span>');else z(wahlfeld(AR.map(function(q){return[q,N[q]+'-Strahlung']}),Z.an[i],function(w){Z.an[i]=w;$('m').textContent='';sichern()},'Strahlung der Probe '+'ABC'[i]))}
+  if(k===4){z(p);z(INFO[a]);z(['zweifach +','einfach –','keine'][i])}
+  b.append(r)})}
+var FR=[['<b>Warum fliegt γ-Strahlung geradeaus?</b>',['Sie ist zu schwer.','Sie hat keine Ladung.','Sie ist zu langsam.'],1,'Sieh in der Tabelle nach, was γ von α und β unterscheidet.'],
+ ['<b>α ist doppelt so stark geladen wie β. Warum wird β trotzdem viel stärker abgelenkt?</b>',['β-Teilchen sind viel leichter.','β-Teilchen sind stärker geladen.','β-Teilchen haben keine Ladung.'],0,'Vergleiche, woraus die Teilchen bestehen. Ein Elektron ist viel kleiner und leichter als ein Proton.']];
+function zeige(){var k=Z.s,l=$('schritte').children,a='',tp='',w=$('weiter');for(var i=0;i<4;i++){l[i].className=i<k-1?'fertig':'';if(i===k-1)l[i].setAttribute('aria-current','step');else l[i].removeAttribute('aria-current')}
+ tabelle();$('wahl').textContent='';$('r-art').textContent='';$('us').textContent='';var spiel=k===2||k===3&&!Z.ok;$('r-u').hidden=!spiel;$('r-art').hidden=!spiel;$('pol').hidden=k!==2;w.hidden=false;
+ if(spiel){[0,1,2].forEach(function(i){knopf($('r-art'),name(i)+(k===3?' senden':'-Strahlung senden'),null,function(){los(i)},'haupt')});US.forEach(function(u){knopf($('us'),u[0],Z.u===u[1],function(){Z.u=u[1];leer();$('m').textContent='';sichern();zeige();mal()})})}
+ if(k===1){a='<b>Eine Probe sendet Strahlung zwischen zwei geladenen Platten hindurch.</b> Wohin fliegen α, β und γ? Wähle rechts deine Vermutungen.';w.textContent='Versuch starten';tp='Protonen sind positiv geladen, Elektronen negativ. Ungleiche Ladungen ziehen sich an.'}
+ if(k===2){var alle=Z.ges.a&&Z.ges.b&&Z.ges.g;a=!alle?'<b>Schalte die Spannung ein</b> und sende alle drei Strahlungen.':!Z.um?'<b>Was passiert, wenn du die Platten umpolst?</b> Überlege erst. Sende dann noch einmal.':'<b>Auch umgepolt gilt:</b> α fliegt zur Platte –, β zur Platte +, γ geradeaus.';w.hidden=!(alle&&Z.um);w.textContent='Unbekannte Proben untersuchen';tp=alle?'Welche Platte ist nach dem Umpolen +? Dorthin fliegen die Elektronen.':'Wähle zuerst die Spannung „hoch“. Dann siehst du auch die schwache Ablenkung.'}
+ if(k===3){a=Z.ok?'<b>Richtig.</b> Du hast alle drei Proben nur an ihrer Ablenkung erkannt.':'<b>Welche Strahlung senden die Proben A, B und C aus?</b> Achte darauf, welche Platte + ist. Wähle dann rechts.';w.textContent=Z.ok?'Weiter: Warum ist das so?':'Prüfen';tp='Fliegt der Strahl zur Platte –, zur Platte + oder geradeaus? Wie stark biegt er ab?'}
+ if(k===4){if(Z.q<2){var f=FR[Z.q];a=f[0];f[1].forEach(function(t,i){knopf($('wahl'),t,null,function(){if(i===f[2]){Z.q++;$('m').textContent='';sichern();zeige()}else $('m').textContent='Das passt nicht. '+f[3]})});w.hidden=true;tp=Z.q?'Ein Proton ist fast 2000-mal so schwer wie ein Elektron.':'Die Platten ziehen nur geladene Teilchen an oder stoßen sie ab.'}
+  else{a='<b>Genau.</b> Ein α-Teilchen ist über 7000-mal so schwer wie ein β-Teilchen. Deshalb lässt es sich viel schwerer ablenken, obwohl die Kraft doppelt so groß ist. In Wirklichkeit ist die Ablenkung viel kleiner. In Luft käme α-Strahlung nur wenige Zentimeter weit.';w.textContent='Noch einmal von vorn';tp='Leichte Teilchen lassen sich leichter ablenken als schwere.'}}
+ if($('auf').innerHTML!==a)$('auf').innerHTML=a;$('tipp').hidden=!einstieg;$('tipp').textContent=tp}
+if(Z.s===4)AR.forEach(function(a,i){bahn[i]={k:a,u:1,p:1,bis:SX}});
+zeige();mal();addEventListener('resize',function(){setTimeout(mal,60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mal);
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){$(b.dataset.d).showModal()}});
+document.querySelectorAll('[data-zu]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+})();
+</script>
+<script src="assets/vollbild.js"></script>
+</body>
+</html>
