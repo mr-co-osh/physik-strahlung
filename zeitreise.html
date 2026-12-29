@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zeitreise Endlager</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--a:#E0605B;--b:#3D8BD0;--g:#F59A3A;--neutron:#B3B3B3}
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100dvh;font-size:16px;line-height:1.4}
+.leiste{display:flex;align-items:center;gap:12px;background:var(--band);color:var(--band-ink);padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid #2E9A5C;min-height:48px}
+.leiste h1{color:var(--band-ink);font-size:20px}
+.leiste .wo{color:var(--band-muted);font-size:14px}
+.leiste button{font:700 14px var(--f-text);color:var(--band-ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:9px;min-height:34px;padding:0 12px;cursor:pointer}
+.leiste button[aria-pressed=true]{background:var(--band-ink);color:#0E3B5C}
+.leiste .rechts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.leiste .vb-knopf{position:static!important;box-shadow:none!important;padding:0!important;width:36px!important;height:36px!important;margin-left:0!important}
+.leiste .vb-knopf svg{width:20px;height:20px}
+main{padding:8px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));gap:8px;flex:1;max-width:1240px;width:100%;margin:0 auto;min-height:0}
+ol.schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.schritte li{font-weight:700;font-size:14px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 8px;text-align:center}
+.schritte li[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+.schritte li.fertig{color:var(--green-d);border-color:var(--green)}
+.labor{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:10px;flex:1;min-height:0}
+.links,.rechts-sp{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.kasten{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bild{padding:0;overflow:hidden}
+.bild svg{display:block;width:100%;height:auto;max-height:calc(100dvh - 412px);min-height:190px;background:#EAF2F9}
+.auftrag{font-size:16px}
+.auftrag b{color:var(--ink)}
+.reihe{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reihe+.reihe{margin-top:8px}
+.reihe>.n{font-weight:700;color:var(--ink);min-width:104px}
+.w{font:700 15px var(--f-text);min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.w[aria-pressed=true]{border-color:var(--blue);background:var(--sky);color:var(--navy)}
+.haupt{font:700 17px var(--f-text);min-height:48px;padding:0 20px;border-radius:10px;border:0;background:#1F6FB2;color:#fff;cursor:pointer}
+.haupt:disabled{background:var(--line);color:var(--muted);cursor:default}
+#r-dauer .w{padding:0 9px}
+.w:disabled{opacity:.55;cursor:default}
+input[type=range]{flex:1;min-width:150px;height:44px;accent-color:var(--blue)}
+.wert{font-weight:700;color:var(--blue);min-width:66px;font-variant-numeric:tabular-nums}
+.meld{min-height:1.4em;font-weight:700;color:var(--bad)}
+.meld.gut{color:var(--green-d)}
+.prot{flex:1;min-height:120px;display:flex;flex-direction:column}
+.prot h2,.kasten h2{font-size:17px;margin-bottom:4px}
+.rolle{overflow:auto;flex:1 1 0;min-height:90px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{position:sticky;top:0;background:var(--sky);color:var(--navy);font-size:14px}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font-weight:700;color:var(--ink)}
+.leer{color:var(--muted);font-size:15px;padding:8px 0}
+select{font:700 16px var(--f-text);min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--surface);color:var(--ink);padding:0 8px}
+.stern{color:var(--green-d)}
+.tipp{background:var(--mint);border-radius:10px;padding:8px 12px;color:var(--text)}
+[hidden]{display:none!important}
+.fuss{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:center;font-size:12.5px;line-height:1.3;color:var(--muted);padding:3px 16px calc(5px + env(safe-area-inset-bottom,0px))}
+.fuss button{font:700 12.5px var(--f-text);color:var(--blue);background:none;border:0;padding:4px 2px;cursor:pointer}
+.fuss i{width:1px;height:12px;background:var(--line)}
+dialog{border:0;border-radius:14px;max-width:min(640px,92vw);max-height:84dvh;overflow:auto;padding:20px;background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(14,59,92,.6)}
+dialog h2{margin-bottom:8px}
+.led{fill:#5B2A28}.led.an{fill:#FF4B3E}
+svg text{font-family:var(--f-text)}
+@media(max-width:820px){
+ main,.labor,.links,.rechts-sp,.prot{flex:none;min-height:auto}
+ .labor{display:block}.links{display:contents}.links>*,.rechts-sp{margin-bottom:8px}
+ .bild{position:sticky;top:0;z-index:5}
+ .bild svg{max-height:none;min-height:0}
+ .schritte li{font-size:11.5px;padding:4px 2px}
+ .leiste .wo{display:none}.leiste h1{font-size:17px}.leiste button{padding:0 8px}
+ .rolle{flex:none;max-height:260px}
+ .reihe>.n{min-width:100%}
+}
+main{display:flex;flex-direction:column;gap:10px}ol.schritte{grid-template-columns:repeat(3,minmax(0,1fr))}
+.zr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:10px;flex:1;min-height:0}.steuer{grid-column:1/-1;height:184px;overflow:hidden}.cv{grid-row:2/4}.kopfz{display:flex;gap:14px;align-items:flex-start}.kopfz .auftrag{flex:1}.kopfz .haupt{flex:none}.rs{min-height:0}
+.cv{position:relative;min-height:0;background:#F1F6FB;border:1px solid var(--line);border-radius:12px;overflow:hidden}.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.unten{display:flex;flex-direction:column;gap:8px;justify-content:flex-end}.kl{font-size:14px;color:var(--muted)}#zeit{min-width:120px}
+#ri td,#ri th{padding:7px 6px}#ri .zahl{text-align:center}#ri .zahl:last-child{text-align:center}#ri .gr{color:var(--green-d);font-weight:700}
+.gross{font-size:40px;font-weight:700;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}.gross small{font-size:16px;font-weight:400;color:var(--muted)}
+.ziel{margin-top:10px}.ziel .bk{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:3px}.ziel .bk i{display:block;height:100%;background:var(--green);width:0}.ziel.jetzt{font-weight:700;color:var(--navy)}
+@media(min-width:821px) and (max-height:720px){#ri td,#ri th{padding:4px 6px}#ri p{margin-top:6px!important;font-size:14.5px!important;line-height:1.3}}
+.noch{border:1px solid var(--line);background:var(--bg);border-radius:8px;width:34px;height:30px;font-size:17px;color:var(--blue);cursor:pointer}.noch:disabled{opacity:.4}
+@media(max-width:820px){.zr{display:flex;flex-direction:column}.steuer{height:176px;flex:none}.drei .steuer{height:190px}.cv{flex:none;height:46vw;min-height:200px}.zwei .rs{order:3}.zwei .unten{order:2}.kl{display:none}.reihe>.n{min-width:0}#zeit{flex:1 1 180px}.gross{font-size:30px}}
+@media(max-width:520px){.kopfz{flex-direction:column;gap:6px}.kopfz .auftrag{order:2;flex:none}.kopfz .haupt{width:100%;min-height:42px;font-size:16px}.steuer{height:206px;padding:8px 10px}.zwei .steuer{height:236px}.drei .steuer{height:262px}.steuer .auftrag{font-size:15px}.steuer .reihe{gap:6px}#wahl button{font-size:14px;padding:0 9px;min-height:42px;flex:1 1 auto}.meld{font-size:14.5px;line-height:1.25}#hoch,#tief{flex:1}}
+[hidden]{display:none!important}
+.pl{margin-top:8px}.pl b{display:block;font-size:14px;color:var(--navy);margin-bottom:3px}.pl div{display:flex;gap:6px;flex-wrap:wrap}.pl .w{min-height:38px;padding:0 10px;font-size:14.5px;flex:1 1 auto}
+.erg{display:grid;grid-template-columns:26px 1fr;gap:2px 6px;margin-top:9px;font-size:15px;line-height:1.3}.erg i{font-style:normal;font-weight:700;font-size:18px;text-align:center}.erg .ja{color:var(--green-d)}.erg .na{color:#B3261E}.erg .vi{color:#9A5B00}
+.schatz{margin-top:9px;font-size:15px;color:var(--text)}
+@media(min-width:821px) and (max-height:720px){.pl{margin-top:5px}.pl .w{min-height:33px;font-size:14px}.erg{font-size:14px;margin-top:6px}.schatz{font-size:14px;margin-top:6px}.eins #ri td,.eins #ri th{padding:3px 6px;font-size:14.5px}.eins #ri p{font-size:14px!important;line-height:1.25}}
+@media(max-width:820px){.steuer,.drei .steuer{height:230px}.zwei .steuer{height:150px}}
+@media(max-width:520px){.steuer{height:300px}.zwei .steuer{height:172px}.drei .steuer{height:270px}#zeit{flex:1 1 100%}#r-zeit .n{display:none}.pl .w{min-height:44px}}
+@media(min-width:821px){.zwei .steuer{height:122px}.drei .steuer{height:136px}}
+</style>
+<style>.leiste .zur{color:var(--band-ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}@media(max-width:820px){.leiste .zur span{display:none}}</style>
+</head>
+<body>
+<header class="leiste">
+ <a class="zur" href="index.html" aria-label="Zur Übersicht">←<span> Übersicht</span></a>
+ <h1>Zeitreise Endlager</h1><span class="wo">DS 8 | vereinfachtes Modell</span>
+ <div class="rechts"><button id="neu">Von vorn</button><button id="einstieg" aria-pressed="false">Einstieg</button><span id="vb" class="lk-bar" style="display:contents"></span></div>
+</header>
+<main>
+ <ol class="schritte" id="schritte"><li>1 | Zeitreise</li><li>2 | Endlager planen</li><li>3 | Zukunft prüfen</li></ol>
+ <div class="zr">
+  <div class="kasten steuer"><div class="kopfz"><p class="auftrag" id="auf" aria-live="polite"></p><button class="haupt" id="weiter" hidden></button></div><div class="reihe" id="wahl" style="margin-top:8px"></div>
+   <div class="reihe" id="r-zeit" hidden><label class="n" for="zeit">Zeit</label><span class="kl">heute</span><input type="range" id="zeit" min="0" max="100" step="0.5"><span class="kl">1 Million Jahre</span></div>
+   <p class="meld" id="m" aria-live="polite"></p></div>
+  <div class="cv"><canvas id="c" role="img" aria-label=""></canvas></div>
+  <div class="kasten rs"><h2 id="rh"></h2><div id="ri"></div></div>
+  <div class="unten"><div class="tipp" id="tipp" hidden></div></div>
+ </div>
+</main>
+<footer class="fuss"><span>Eigenes Unterrichtsmaterial. Kein offizielles Material der Bremer Bildungsbehörde. Dein Fortschritt wird nur in diesem Browser gespeichert.</span><i></i><button data-d="d1">Datenschutz</button><i></i><button data-d="d2">Impressum</button><i></i><button data-d="d3">Schriftlizenzen</button></footer>
+<dialog id="d1"><h2>Datenschutz</h2><ul><li>Diese Seite sammelt keine Daten: keine Anmeldung, keine Cookies, kein Tracking.</li><li>Dein Stand bleibt nur in diesem Browser und wird gelöscht, wenn du ihn schließt.</li><li>Hosting über GitHub Pages (GitHub, Inc., USA). GitHub verarbeitet beim Aufruf deine IP-Adresse.</li><li>Schriften, Skripte und Bilder kommen von dieser Seite selbst, nichts von fremden Servern.</li><li>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde.</li><li>Verantwortlich: siehe Impressum.</li></ul><button class="w" data-zu>Schließen</button></dialog>
+<dialog id="d2"><h2>Impressum</h2><p><b>Oberschule an der Hermannsburg</b><br>Hermannsburg 32f<br>28259 Bremen<br>E-Mail: 505@schulverwaltung.bremen.de</p>
+<p>Vertreten durch den Schulleiter Achim Kaschub</p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<dialog id="d3"><h2>Schriftlizenzen</h2><p><b>Carlito</b> – Copyright 2013 The Carlito Project Authors, with Reserved Font Name "Carlito". SIL Open Font License 1.1, unverändert.</p><p><a href="assets/fonts/LIZENZEN.txt" target="_blank" rel="noopener">Vollständiger Lizenztext</a></p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},KEY='phy-rad:zeitreise',c=$('c'),x=c.getContext('2d'),W=760,HH=400,ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches,einstieg=false;
+/* Halbwertszeiten in Jahren, gerundet */
+var ST=[['Cs','Caesium-137',30,'30 Jahre'],['Am','Americium-241',432,'432 Jahre'],['Pu','Plutonium-239',24100,'24 100 Jahre'],['Tc','Technetium-99',211000,'211 000 Jahre'],['I','Iod-129',16e6,'16 Mio. Jahre']];
+var ZIEL=[[30,'30 Jahre'],[300,'300 Jahre'],[4500,'4500 Jahre'],[100000,'100 000 Jahre'],[1e6,'1 Million Jahre']];
+var VGL=[[1,''],[60,'So weit zurück waren deine Eltern noch Kinder.'],[180,'So weit zurück lebten deine Urgroßeltern.'],[600,'So weit zurück gab es weder Eisenbahn noch elektrisches Licht.'],[1500,'So weit zurück war Mittelalter.'],[3000,'So weit zurück lebten die Römer.'],[8000,'So weit zurück bauten Menschen die Pyramiden in Ägypten.'],[30000,'So weit zurück ging die letzte Eiszeit zu Ende.'],[160000,'So weit zurück lebten in Europa Neandertaler.'],[550000,'So weit zurück lebten die ersten modernen Menschen.'],[2e6,'So weit zurück gab es noch keine modernen Menschen.']];
+function neu(){return{s:1,v:0,b:[],q:0,p:{g:null,h:null,f:null,t:null},e:{},ok:[],q3:0}}
+var Z=neu();try{var g=JSON.parse(sessionStorage.getItem(KEY));if(g&&g.s)Z=g}catch(e){}
+function sichern(){try{sessionStorage.setItem(KEY,JSON.stringify(Z))}catch(e){}}
+function meld(t,gut){$('m').textContent=t||'';$('m').className='meld'+(gut?' gut':'')}
+function jahre(v){return v<=0?0:Math.pow(10,1+(v-.5)/99.5*5)}
+function regler(t){return t<=0?0:.5+(Math.log10(t)-1)/5*99.5}
+function rund(t){if(t<100)return Math.round(t);var p=Math.pow(10,Math.floor(Math.log10(t))-1);return Math.round(t/p)*p}
+function zahl(n){n=String(n);return n.length>4?n.replace(/\B(?=(\d{3})+$)/g,' '):n}
+function rest(i,t){return Math.pow(.5,t/ST[i][2])}
+function proz(p){return p>.9995?'100 %':p<.0005?'fast 0 %':p<.01?(p*100).toFixed(1).replace('.',',')+' %':Math.round(p*100)+' %'}
+/* ---------- Zeichnen ---------- */
+function kreis(a,b,r,f,k,w){x.beginPath();x.arc(a,b,r,0,7);if(f){x.fillStyle=f;x.fill()}if(k){x.strokeStyle=k;x.lineWidth=w||1.3;x.stroke()}}
+function txt(p,s,a,b,f,w,al){x.font=(w||700)+' '+p+'px Carlito,sans-serif';x.fillStyle=f||'#10324D';x.textAlign=al||'center';x.fillText(s,a,b)}
+function kasten(a,b,w,h,r,f,k,l){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h);if(f){x.fillStyle=f;x.fill()}if(k){x.strokeStyle=k;x.lineWidth=l||2;x.stroke()}}
+function weg(p,f,k,l){x.beginPath();p.forEach(function(q,i){i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});if(f){x.closePath();x.fillStyle=f;x.fill()}if(k){x.strokeStyle=k;x.lineWidth=l||2;x.lineJoin=x.lineCap='round';x.stroke()}}
+var kl=1;
+function mal(){var r=c.getBoundingClientRect(),d=Math.min(3,devicePixelRatio||1);if(r.width<2)return;var w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ var k=Math.min(r.width/W,r.height/HH);kl=k<.62?1.4:1;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);if(Z.s===1){x.fillStyle='#fff';x.fillRect(0,0,r.width,r.height)}else{x.setTransform(d,0,0,d,0,0);x.fillStyle='#E3F1FA';x.fillRect(0,0,r.width,r.height/2);x.fillStyle=(GF[Z.p.g]||['#EDEFF1'])[0];x.fillRect(0,r.height/2,r.width,r.height/2)}x.setTransform(d*k,0,0,d*k,d*(r.width-W*k)/2,d*(r.height-HH*k)/2);if(Z.s===1)mal1();else mal2()}
+/* ---------- 1 Zeitreise ---------- */
+var REIHE=[];(function(){for(var i=0;i<5;i++){var l=[];for(var j=0;j<100;j++)l.push(j);for(j=99;j>0;j--){var k=Math.floor(Math.random()*(j+1)),t=l[j];l[j]=l[k];l[k]=t}REIHE.push(l)}})();
+var FARBE=['#3D8BD0','#E0605B','#8A5BB0','#2AA7A0','#E2872F'];
+function achse(t){return t<=0?38:78+(Math.log10(t)-1)/5*640}
+function bild(art,a,b){if(art==='turm'){weg([[a-9,b],[a-9,b-24],[a,b-38],[a+9,b-24],[a+9,b]],'#B9C4CE','#5B6B78',1.6);kasten(a-3,b-13,6,13,3,'#5B6B78')}
+ if(art==='pyr'){weg([[a-22,b],[a,b-32],[a+22,b]],'#EBCB82','#8A6A1E',1.6);weg([[a,b-32],[a+7,b]],null,'#8A6A1E',1.2)}
+ if(art==='eis'){weg([[a-20,b],[a-13,b-22],[a-4,b-15],[a+4,b-31],[a+13,b-14],[a+20,b]],'#D9F0FB','#4C8DB5',1.6)}
+ if(art==='mensch'){kreis(a,b-31,5.5,'#8A5A3C');weg([[a,b-25],[a,b-12]],null,'#8A5A3C',4);weg([[a-6,b],[a,b-12],[a+6,b]],null,'#8A5A3C',3.4);weg([[a-8,b-17],[a,b-23],[a+9,b-18]],null,'#8A5A3C',3);weg([[a+10,b],[a+10,b-34]],null,'#5B4632',2)}
+ if(art==='bahn'){kasten(a-14,b-19,20,13,2,'#B9C4CE','#5B6B78',1.5);kasten(a+5,b-26,10,20,2,'#5B6B78');kasten(a-11,b-28,5,9,1,'#5B6B78');kreis(a-8,b-3,4,'#33434F');kreis(a+6,b-3,4,'#33434F')}}
+function mal1(){var t=jahre(Z.v),r=rund(t),X=achse(t),y0=108;
+ kasten(0,0,W,146,0,'#fff');txt(26*Math.min(kl,1.2),Z.v<=0?'Heute':'In '+(r>=950000?'1 Million':zahl(r))+' Jahren',W/2,28);
+ var v='';if(Z.v>0)for(var i=0;i<VGL.length;i++)if(r<=VGL[i][0]){v=VGL[i][1];break}
+ txt(16*kl,Z.v<=0?'Von jedem Stoff sind 100 Kerne da.':v,W/2,50+(kl>1?3:0),'#33434F',400);
+ if(kl===1)[['bahn',180],['turm',1000],['pyr',4500],['eis',11700],['mensch',300000]].forEach(function(b){bild(b[0],achse(b[1]),y0-3)});
+ x.strokeStyle='#8D979F';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(38,y0);x.lineTo(718,y0);x.stroke();x.strokeStyle='#1F6FB2';x.beginPath();x.moveTo(38,y0);x.lineTo(X,y0);x.stroke();
+ txt(13*kl,'heute',38,y0+24,'#33434F',400);[10,100,1000,1e4,1e5,1e6].forEach(function(z,i){kreis(achse(z),y0,4,'#8D979F');if(kl===1||i%2)txt(13*kl,z===1e6?'1 Mio.':zahl(z),achse(z),y0+24,'#33434F',400)});
+ kreis(X,y0,10,'#1F6FB2','#fff',3);
+ ST.forEach(function(s,i){var a=8+i*150,p=rest(i,t),n=p<.0005?0:Math.max(p*100<.5?0:1,Math.round(p*100));kasten(a,154,144,HH-160,10,'#fff','#C9D3DB',1.5);
+  for(var j=0;j<100;j++){var o=REIHE[i][j],px=a+18+(o%10)*12,py=172+Math.floor(o/10)*12.6;if(j<n)kreis(px,py,5,FARBE[i],'#33434F',1);else kreis(px,py,4.4,'#EEF1F4','#C9D3DB',1)}
+  if(kl>1){txt(19,s[0]+'-'+s[1].split('-')[1],a+72,326);txt(23,proz(p),a+72,360,p<.0005?'#6B7680':'#10324D')}else{txt(15,s[1],a+72,322);txt(23,proz(p),a+72,350,p<.0005?'#6B7680':'#10324D');txt(13,'noch vorhanden',a+72,372,'#33434F',400)}});
+ c.setAttribute('aria-label',(Z.v<=0?'Heute':'In '+zahl(r)+' Jahren')+': '+ST.map(function(s,i){return s[1]+' '+proz(rest(i,t))}).join(', '))}
+function tab1(){var t=jahre(Z.v);$('rh').textContent='Noch vorhanden';$('ri').innerHTML='<table><thead><tr><th>Stoff</th><th>Halbwertszeit</th><th class="zahl">übrig</th></tr></thead><tbody>'+ST.map(function(s,i){return'<tr><td style="font-weight:700">'+s[1]+'</td><td>'+s[3]+'</td><td class="zahl" style="white-space:nowrap">'+proz(rest(i,t))+'</td></tr>'}).join('')+'</tbody></table><p style="margin-top:10px;font-size:15px">Diese Stoffe stecken in alten Brennelementen. In Wirklichkeit sind ihre Mengen verschieden. Graue Punkte sind zerfallen. Dabei entstehen neue Kerne, die auch radioaktiv sein können.</p>'}
+var fahrt=0;
+function fahre(i){var a=Z.v,b=regler(ZIEL[i][0]),t0=0,nr=++fahrt;function fertig(){Z.v=b;if(Z.b.indexOf(i)<0)Z.b.push(i);$('zeit').value=b;sichern();zeige()}if(ruhig)return fertig();
+ requestAnimationFrame(function k(t){if(nr!==fahrt||Z.s!==1)return;t0=t0||t;var u=Math.min(1,(t-t0)/1500);Z.v=a+(b-a)*(u*u*(3-2*u));$('zeit').value=Z.v;tab1();mal();if(u<1)requestAnimationFrame(k);else fertig()})}
+$('zeit').oninput=function(){fahrt++;Z.v=+this.value;tab1();mal();sichern()};
+/* ---------- 2 und 3 Endlager ---------- */
+var PL=[['g','Gestein',[['salz','Steinsalz'],['ton','Tonstein'],['granit','Granit']]],['h','Behälter',[['stahl','Stahl'],['kupfer','Stahl mit Kupferhülle']]],['f','Stollen und Schacht',[['offen','offen lassen'],['voll','fest verfüllen']]],['t','Tiefe',[['50','50 m'],['300','300 m'],['800','800 m']]]];
+var INFO={salz:'Steinsalz lässt fast kein Wasser durch und leitet Wärme gut. Es löst sich aber in Wasser.',ton:'Tonstein lässt kaum Wasser durch und hält viele radioaktive Stoffe fest. Er leitet Wärme schlecht.',granit:'Granit ist sehr fest und löst sich nicht in Wasser. Er kann aber Risse haben.',stahl:'Stahl ist stabil. Kommt Wasser heran, rostet er mit der Zeit.',kupfer:'Kupfer rostet nicht. Tief im Boden hält eine dicke Hülle sehr lange. Sie ist aber teuer.',offen:'Offene Stollen könnte man später leicht wieder betreten.',voll:'Man füllt die Hohlräume mit Salz oder mit Ton. Ton quillt auf, wenn er feucht wird.','50':'50 m sind etwa so tief wie ein tiefer Brunnen.','300':'300 m sind in Deutschland als Mindesttiefe vorgeschrieben.','800':'800 m sind so tief wie manches Bergwerk.'};
+var letzteInfo='';
+function voll(){return Z.p.g&&Z.p.h&&Z.p.f&&Z.p.t}
+var SZ=[['w','Wasser dringt ein'],['e','Neue Eiszeit'],['b','Menschen bohren']];
+function pruefe(k){var p=Z.p;
+ if(k==='w'){if(p.f==='offen')return['na',p.g==='salz'?'Wasser läuft durch den Schacht und löst das Salz auf.':'Wasser läuft durch den offenen Schacht bis zu den Behältern.'];
+  if(p.g==='granit')return p.h==='kupfer'?['ja','Wasser kommt durch Risse, aber Tonfüllung und Kupferhülle halten es auf.']:['na','Wasser kommt durch Risse im Granit. Der Stahl rostet durch.'];
+  return['ja',p.g==='salz'?'Das dichte Salz lässt das Wasser nicht durch.':'Der dichte Tonstein hält das Wasser auf.']}
+ if(k==='e')return p.t==='50'?['na','Schmelzwasser unter dem Eis gräbt eine tiefe Rinne und legt das Endlager frei.']:p.t==='300'?['vi','Das kann reichen. In Norddeutschland sind manche alten Rinnen aber fast 600 m tief.']:['ja','So tief reicht nach heutigem Wissen keine Rinne.'];
+ return p.t==='50'?['na','Ein Brunnen oder ein Tunnel trifft das Endlager leicht.']:['vi','So tief bohrt selten jemand. Ganz ausschließen kann man es nicht.']}
+var ZU=[];(function(){var s=7;function z(){s=(s*16807)%2147483647;return s/2147483647}for(var i=0;i<80;i++)ZU.push([z(),z()])})();
+var GF={salz:['#F3DDD6','#D9A79A'],ton:['#C9C2B6','#978E80'],granit:['#D5D8DC','#8D979F']},A={k:null,u:0};
+function tief(){return{'50':138,'300':226,'800':322}[Z.p.t]||322}
+function mal2(){var p=Z.p,Y0=88,y=tief(),gf=GF[p.g]||['#EDEFF1','#B9C4CE'],k=Z.s===3?A.k:null,u=A.u,top=Z.p.t==='50'?108:Z.p.t==='300'?172:232;
+ var B0=-400,BB=W+800;kasten(B0,0,BB,Y0,0,'#E3F1FA');kasten(B0,Y0,BB,HH-Y0,0,'#D9C6A3');kasten(B0,Y0+12,BB,26,0,'#A9D2EA');txt(13*kl,'Grundwasser',W-12,Y0+30,'#1B5E86',700,'right');
+ x.fillStyle=gf[0];x.fillRect(B0,top,BB,HH-top);x.strokeStyle=gf[1];x.lineWidth=2;x.beginPath();x.moveTo(B0,top);x.lineTo(W+400,top);x.stroke();
+ if(p.g==='salz')for(var i=0;i<46;i++){var a=8+ZU[i][0]*(W-24),b=top+8+ZU[i][1]*(HH-top-24);x.strokeStyle=gf[1];x.lineWidth=1.2;x.strokeRect(a,b,7,7)}
+ if(p.g==='ton')for(i=0;top+14+i*15<HH;i++){x.strokeStyle=gf[1];x.lineWidth=1.2;x.beginPath();x.moveTo(B0,top+14+i*15);x.lineTo(0,top+14+i*15);x.bezierCurveTo(250,top+7+i*15,500,top+22+i*15,W,top+14+i*15);x.lineTo(W+400,top+14+i*15);x.stroke()}
+ var RI=[[[300,top],[318,top+(y-top)*.5],[306,y-14]],[[474,top],[458,top+(y-top)*.6],[470,y-14]],[[620,top],[604,HH-60],[622,HH]],[[120,top],[136,HH-70],[118,HH]]];
+ if(p.g==='granit'){for(i=0;i<80;i++)kreis(ZU[i][0]*W,top+6+ZU[i][1]*(HH-top-10),2.2,gf[1]);RI.forEach(function(q){weg(q,null,'#5B6B78',2.6)})}
+ kasten(6,HH-31*kl,(p.g?84:150)*kl,25*kl,6,'rgba(255,255,255,.85)');txt(16*kl,p.g?{salz:'Steinsalz',ton:'Tonstein',granit:'Granit'}[p.g]:'Welches Gestein?',12,HH-13*kl,'#33434F',700,'left');
+ /* Oberfläche */
+ weg([[B0,Y0],[W+400,Y0]],null,'#4E8B3A',7);if(!(k==='e'&&u>.15)){[[60,1],[96,.8],[676,1],[716,.85]].forEach(function(q){kasten(q[0]-3,Y0-22*q[1],6,20*q[1],0,'#8A6A4A');kreis(q[0],Y0-32*q[1],15*q[1],'#7FB069','#4E8B3A',1.5)});kasten(560,Y0-28,44,26,2,'#F2E4CF','#5B6B78',1.5);weg([[554,Y0-28],[582,Y0-48],[610,Y0-28]],'#C8624A','#5B6B78',1.5)}
+ /* Schacht, Stollen, Behälter */
+ if(p.f||p.t){var vf=p.f==='voll',ff=vf?(p.g==='salz'?'#F6E8E3':'#A58B68'):'#33434F';kasten(196,Y0-3,22,y-Y0+17,0,ff,'#33434F',2);kasten(196,y-17,376,34,4,ff,'#33434F',2);if(p.t){kasten(580,y-13*kl,74*kl,26*kl,6,'#fff','#8D979F',1.2);txt(16*kl,p.t+' m tief',580+37*kl,y+6*kl)}}
+ var kap=k==='w'&&pruefe('w')[0]==='na'&&u>.8;
+ if(p.h)for(i=0;i<5;i++){var bx=258+i*62;kasten(bx,y-10,44,20,5,p.h==='kupfer'?'#D98B4A':'#9AA7B2',p.h==='kupfer'?'#8A4B1E':'#33434F',2);if(kap){weg([[bx+14,y-10],[bx+20,y],[bx+14,y+9]],null,'#7A1F18',3)}else{kreis(bx+22,y,5,'#F2C200','#33434F',1)}}
+ /* Szenarien */
+ if(k==='w'){var e=pruefe('w'),wege=p.f==='offen'?[[[207,Y0+16],[207,y+6],[560,y+6]]]:p.g==='granit'?RI.slice(0,2):[[[300,top-30],[300,top-4]],[[440,top-30],[440,top-4]],[[560,top-30],[560,top-4]]];if(p.t==='50'&&p.g!=='granit'&&p.f!=='offen')wege=wege.map(function(q){return[[q[0][0],Y0+18],[q[0][0],top-3]]});
+  wege.forEach(function(q){teil(q,Math.min(1,u*1.25),'#2F8FD0',p.f==='offen'?14:7)});if(u>=1)urteil(e[0])}
+ if(k==='e'){var h=Math.min(1,u*2.2)*62;x.fillStyle='#F4FAFD';x.strokeStyle='#8FB9D2';x.lineWidth=2;x.beginPath();x.moveTo(B0,Y0);x.lineTo(B0,Y0-h);x.lineTo(0,Y0-h);x.bezierCurveTo(250,Y0-h-14,500,Y0-h+8,W,Y0-h-4);x.lineTo(W+400,Y0-h-4);x.lineTo(W+400,Y0);x.closePath();x.fill();x.stroke();
+  var v=Math.max(0,(u-.4)/.6),d=(p.t==='800'?150:p.t==='300'?118:88)*v;if(v>0){x.fillStyle='#BFE2F4';x.beginPath();x.moveTo(310,Y0-2);x.bezierCurveTo(350,Y0+d*.4,360,Y0+d,390,Y0+d);x.bezierCurveTo(420,Y0+d,430,Y0+d*.4,470,Y0-2);x.closePath();x.fill();x.strokeStyle='#4C8DB5';x.lineWidth=2.5;x.stroke();if(v>.5)txt(14*kl,'Rinne',390,Y0+24,'#1B5E86')}
+  if(h>40)txt(16*kl,'Gletscher',90,Y0-26,'#1B5E86');if(u>=1)urteil(pruefe('e')[0])}
+ if(k==='b'){weg([[380,Y0-4],[400,Y0-62],[420,Y0-4]],null,'#33434F',4);weg([[388,Y0-28],[412,Y0-28]],null,'#33434F',3);var z=(p.t==='50'?y-12:Y0+40);kasten(396,Y0-40,8,40+(z-Y0)*u,1,'#5B6B78','#22303A',1.5);if(u>=1){if(p.t!=='50')txt(14*kl,'Brunnen',412,Y0+52,'#33434F',700,'left');urteil(pruefe('b')[0])}}
+ c.setAttribute('aria-label','Schnitt durch das Endlager'+(p.g?' in '+{salz:'Steinsalz',ton:'Tonstein',granit:'Granit'}[p.g]:'')+(p.t?', '+p.t+' Meter tief':''))}
+function urteil(e){var t={ja:['hält stand','#1E7A45'],vi:['unsicher','#9A5B00'],na:['hält nicht stand','#B3261E']}[e];var b=(kl>1?190:150);kasten(W-b-10,8,b,30*Math.min(kl,1.2),8,'#fff',t[1],2.5);txt(17*Math.min(kl,1.25),t[0],W-b/2-10,29+(kl>1?3:0),t[1])}
+function teil(q,u,f,w){var l=0,s=[];for(var i=1;i<q.length;i++){var d=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);s.push(d);l+=d}var r=l*u;x.strokeStyle=f;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(q[0][0],q[0][1]);for(i=1;i<q.length&&r>0;i++){var a=Math.min(1,r/s[i-1]);x.lineTo(q[i-1][0]+(q[i][0]-q[i-1][0])*a,q[i-1][1]+(q[i][1]-q[i-1][1])*a);r-=s[i-1]}x.stroke()}
+function tab2(){$('rh').textContent='Dein Plan';$('ri').innerHTML=PL.map(function(r){return'<div class="pl"><b>'+r[1]+'</b><div>'+r[2].map(function(o){return'<button class="w" data-k="'+r[0]+'" data-v="'+o[0]+'" aria-pressed="'+(Z.p[r[0]]===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'}).join('')}
+var NAME={salz:'Steinsalz',ton:'Tonstein',granit:'Granit'};
+function tab3(){var p=Z.p;$('rh').textContent='Was passiert mit deinem Endlager?';$('ri').innerHTML='<p style="font-size:15px">'+NAME[p.g]+' | '+p.t+' m | '+(p.h==='kupfer'?'Stahl mit Kupferhülle':'Stahl')+' | '+(p.f==='voll'?'verfüllt':'offen')+'</p>'+SZ.map(function(s){var e=Z.e[s[0]]?pruefe(s[0]):null;return'<div class="erg"><i class="'+(e?e[0]:'')+'">'+(e?{ja:'✓',na:'✗',vi:'!'}[e[0]]:'?')+'</i><span><b>'+s[1]+'</b>'+(e?'<br>'+e[1]:'')+'</span></div>'}).join('')+(Z.ok.length?'<p class="schatz"><b style="color:var(--green-d)">Guter Plan gefunden in:</b> '+Z.ok.map(function(g){return NAME[g]}).join(', ')+'</p>':'')}
+$('ri').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b||Z.s!==2)return;Z.p[b.dataset.k]=b.dataset.v;Z.e={};letzteInfo=INFO[b.dataset.v];sichern();zeige();var n=document.querySelector('[data-v="'+b.dataset.v+'"]');if(n)n.focus()});
+var laeuft=false;
+function spiel(k){if(laeuft)return;laeuft=true;A.k=k;A.u=0;function fertig(){laeuft=false;A.u=1;Z.e[k]=1;if(Z.e.w&&Z.e.e&&Z.e.b&&gut()&&Z.ok.indexOf(Z.p.g)<0)Z.ok.push(Z.p.g);sichern();zeige()}if(ruhig)return fertig();zeige();var t0=0;
+ requestAnimationFrame(function f(t){if(Z.s!==3||!laeuft)return;t0=t0||t;A.u=Math.min(1,(t-t0)/2200);mal();if(A.u<1)requestAnimationFrame(f);else fertig()})}
+function gut(){return pruefe('w')[0]==='ja'&&pruefe('e')[0]==='ja'}
+/* ---------- Ablauf ---------- */
+var F1=[['<b>Wie viel Caesium-137 ist nach 300 Jahren noch da?</b>',['etwa die Hälfte','etwa ein Zehntel','etwa ein Tausendstel'],2,'300 Jahre sind zehn Halbwertszeiten. Halbiere zehnmal.'],
+ ['<b>Heute sind von Caesium-137 und Iod-129 gleich viele Kerne da.</b> Welcher Stoff strahlt heute stärker?',['Caesium-137','Iod-129','beide gleich stark'],0,'Überlege: Bei welchem Stoff zerfallen in einem Jahr mehr Kerne?'],
+ ['<b>Viele Stoffe sind nach 300 Jahren fast weg.</b> Warum plant man trotzdem für eine Million Jahre?',['Der Abfall enthält auch langlebige Stoffe.','Der Abfall strahlt jedes Jahr stärker.','Nur so lange gibt es Behälter.'],0,'Stelle den Regler auf 100 000 Jahre. Welche Stoffe sind noch da?']];
+var F3=['<b>Dein Plan hält Wasser und Eiszeit stand.</b> Warum baut man mehrere Barrieren hintereinander?',['Damit es schöner aussieht.','Versagt eine Barriere, schützen die anderen.','Damit die Stoffe schneller zerfallen.'],1,'Was passiert, wenn ein Behälter nach 50 000 Jahren undicht wird?'];
+function knopf(t,k,f,aus){var b=document.createElement('button');b.className=k;b.textContent=t;b.disabled=!!aus;b.onclick=f;$('wahl').append(b);return b}
+function frage(f,ok){$('auf').innerHTML=f[0];f[1].forEach(function(t,i){knopf(t,'w',function(){if(i===f[2])ok();else meld('Das passt nicht. '+f[3])})})}
+function zeige(){var l=$('schritte').children;for(var i=0;i<3;i++){l[i].className=i<Z.s-1?'fertig':'';if(i===Z.s-1)l[i].setAttribute('aria-current','step');else l[i].removeAttribute('aria-current')}
+ document.querySelector('.zr').className='zr '+['eins','zwei','drei'][Z.s-1];$('wahl').textContent='';$('r-zeit').hidden=Z.s!==1;$('weiter').hidden=true;meld('');[z1,z2,z3][Z.s-1]();tipp();mal()}
+function weiter(t){$('weiter').hidden=false;$('weiter').textContent=t}
+function z1(){tab1();$('zeit').value=Z.v;if(Z.b.length===5){if(Z.q<3)return frage(F1[Z.q],function(){Z.q++;sichern();zeige()});$('auf').innerHTML='<b>Genau.</b> Kurzlebige Stoffe strahlen stark, aber nicht lange. Langlebige Stoffe strahlen schwächer, dafür sehr lange. Der Abfall muss deshalb sehr lange sicher eingeschlossen sein.';weiter('Endlager planen');return}
+ $('auf').innerHTML='<b>Fünf Stoffe aus dem Atommüll reisen in die Zukunft.</b> Welcher ist zuerst verschwunden? Überlege erst und besuche dann alle fünf Zeiten.';
+ ZIEL.forEach(function(z,i){var da=Z.b.indexOf(i)>=0;knopf(z[1]+(da?' ✓':''),da?'w':'haupt',function(){fahre(i)})})}
+function z2(){tab2();var v=voll();$('auf').innerHTML='<b>Plane ein Endlager.</b> Es soll die Abfälle eine Million Jahre lang von uns fernhalten. '+(v?'Dein Plan ist vollständig. Du kannst ihn prüfen oder noch ändern.':'Wähle Gestein, Behälter, Verfüllung und Tiefe.');if(letzteInfo)meld(letzteInfo,true);if(v)weiter('Plan prüfen')}
+function z3(){tab3();var alle=Z.e.w&&Z.e.e&&Z.e.b;
+ if(alle&&!laeuft){if(gut()){if(!Z.q3){frage(F3,function(){Z.q3=1;sichern();zeige()});return}$('auf').innerHTML='<b>Richtig.</b> Behälter, Verfüllung und Gestein schützen gemeinsam. '+(Z.ok.length<3?'Findest du auch in einem anderen Gestein einen guten Plan?':'Du hast in allen drei Gesteinen einen guten Plan gefunden. Deshalb sucht man in Deutschland in allen dreien.');weiter(Z.ok.length<3?'Neuer Plan':'Noch einmal von vorn');return}
+  $('auf').innerHTML='<b>Dein Endlager ist noch nicht sicher genug.</b> Lies rechts nach, woran es liegt, und verbessere deinen Plan.';if(innerWidth<821)$('auf').innerHTML=$('auf').innerHTML.replace('rechts','unten');weiter('Plan ändern');return}
+ $('auf').innerHTML='<b>Drei mögliche Zukünfte.</b> Was wird aus deinem Endlager? Überlege erst und starte dann.';SZ.forEach(function(s){knopf(s[1]+(Z.e[s[0]]?' ✓':''),Z.e[s[0]]?'w':'haupt',function(){spiel(s[0])},laeuft)})}
+function tipp(){var t='';if(Z.s===1)t=Z.b.length<5?'Nach jeder Halbwertszeit ist noch etwa die Hälfte der Kerne da.':Z.q===0?'Stelle den Regler auf 300 Jahre und lies in der Tabelle ab.':Z.q===1?'Kurze Halbwertszeit heißt: Die Kerne zerfallen schnell.':'';
+ if(Z.s===2)t='Tippe die Möglichkeiten nacheinander an. Oben steht dann, was dafür und was dagegen spricht.';if(Z.s===3)t=gut()?'Gestein, Verfüllung und Behälter sind drei Barrieren.':'Wasser kann radioaktive Stoffe an die Oberfläche tragen. Wo könnte es hineinkommen?';if($('tipp').textContent!==t)$('tipp').textContent=t;$('tipp').hidden=!einstieg||!t}
+$('einstieg').onclick=function(){einstieg=!einstieg;this.setAttribute('aria-pressed',einstieg);tipp()};
+$('neu').onclick=function(){fahrt++;laeuft=false;A={k:null,u:0};letzteInfo='';Z=neu();sichern();zeige()};
+$('weiter').onclick=function(){if(Z.s===1)Z.s=2;else if(Z.s===2){Z.s=3;Z.e={};A={k:null,u:0}}else if(gut()&&Z.ok.length>=3)return $('neu').onclick();else{var g=gut();Z.s=2;Z.e={};if(g)Z.p.g=null;letzteInfo=''}sichern();zeige()};
+if(Z.s===3)Z.e=Z.e||{};
+zeige();addEventListener('resize',function(){setTimeout(mal,60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mal);
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){$(b.dataset.d).showModal()}});
+document.querySelectorAll('[data-zu]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+})();
+</script>
+<script src="assets/vollbild.js"></script>
+</body>
+</html>
