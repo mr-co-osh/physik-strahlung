@@ -18,7 +18,7 @@ window.SITE = {
     { id: 'glossar', titel: 'Glossar', text: 'Alle Fachwörter mit Erklärung und Beispielsatz', href: 'glossar.html' },
     { id: 'fachwort', titel: 'Fachwort-Trainer', text: 'Vokabelkasten mit fünf Fächern', href: 'fachwort-trainer.html' },
     { id: 'checkliste', titel: 'Checkliste', text: 'Bin ich fit für die Lernkontrolle?', href: 'checkliste.html' },
-    { id: 'test', titel: 'Fit für die Lernkontrolle', text: 'Beispielaufgaben für Lernkontrolle 1 und 2' }
+    { id: 'test', titel: 'Fit für die Lernkontrolle', text: 'Beispielaufgaben für Lernkontrolle 1 und 2', href: 'fit.html' }
   ],
   bereiche: [
     { id: 'spektrum', phase: 1, ds: 'DS 1', titel: 'Unsichtbare Strahlung',
@@ -65,7 +65,7 @@ window.SITE = {
         { typ: 'quiz', titel: 'Energie aus Uran', kurz: 'Rechnen mit Kernenergie', n: 'stern', href: 'uebung.html#energie-uran' }] },
     { id: 'abschluss', phase: 4, ds: 'DS 9–10', titel: 'Wiederholen',
       text: 'Alles aus DS 1 bis 8 noch einmal üben',
-      items: [{ typ: 'quiz', titel: 'Gemischt wiederholen', kurz: 'Aufgaben aus allen Phasen', n: 'beide' }] },
+      items: [{ typ: 'quiz', titel: 'Gemischt wiederholen', kurz: 'Zehn Aufgaben aus allen Themen', n: 'beide', ein: true, href: 'gemischt.html' }] },
     { id: 'fusion', phase: 5, ds: 'DS 11', titel: 'Fusionskraftwerk',
       text: 'Atomkerne verschmelzen: Wie könnte daraus ein Kraftwerk werden?',
       items: [
