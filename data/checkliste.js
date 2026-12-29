@@ -30,18 +30,18 @@ window.CHECKLISTEN.lk2 = {
     { titel: 'Basis', punkte: 24, n: 'basis', items: [
       { id: 's1', t: 'drei Regeln zum Strahlenschutz nennen und begründen', ab: '04B', links: [['Einsatz im Kontrollbereich', 'kontrollbereich.html']] },
       { id: 's2', t: 'bestrahlt und verunreinigt unterscheiden', ab: '04B', links: [['Check your understanding 05E', 'cyu/05e.html']] },
-      { id: 's3', t: 'Frühschäden und Spätschäden vergleichen', ab: '04B', links: [] },
+      { id: 's3', t: 'Frühschäden und Spätschäden vergleichen', ab: '04B', links: [['Frühschaden oder Spätschaden?', 'uebung.html#schaeden']] },
       { id: 's4', t: 'erklären, woher die Strahlung bei medizinischen Verfahren kommt', ab: '05E', links: [['Check your understanding 05E', 'cyu/05e.html']] },
       { id: 's5', t: 'Nutzen und Risiko einer Untersuchung abwägen und Dosen vergleichen', ab: '05E', links: [['Check your understanding 05E', 'cyu/05e.html']] },
       { id: 's6', t: 'Kernspaltung und Kettenreaktion beschreiben, kontrolliert und unkontrolliert unterscheiden', ab: '06A', links: [['Reaktor steuern', 'reaktor.html'], ['Check your understanding 06B', 'cyu/06b.html']] },
       { id: 's7', t: 'Teile eines Kernkraftwerks nennen und erklären, wie man es steuert und kühlt', ab: '06B', links: [['Reaktor steuern', 'reaktor.html'], ['Check your understanding 06B', 'cyu/06b.html']] },
       { id: 's8', t: 'erklären, warum radioaktiver Abfall lange eingeschlossen werden muss', ab: '08B', links: [['Zeitreise Endlager', 'zeitreise.html'], ['Check your understanding 08B', 'cyu/08b.html']] },
-      { id: 's9', t: 'Chancen und Risiken der Kernenergie nennen', ab: '08C', links: [] },
+      { id: 's9', t: 'Chancen und Risiken der Kernenergie nennen', ab: '08C', links: [['Chance oder Risiko?', 'uebung.html#chancen-risiken']] },
       { id: 's10', t: 'eine Quelle mit vier Fragen prüfen', ab: '08A', links: [['Check your understanding 08B', 'cyu/08b.html']] }
     ] },
     { titel: '★ Erweitertes Niveau', punkte: 6, n: 'stern', items: [
       { id: 's11', t: 'Dosen mit Abstand und Zeit berechnen', ab: '04B ★', links: [['Einsatz im Kontrollbereich', 'kontrollbereich.html']] },
-      { id: 's12', t: 'mit der Energie aus der Kernspaltung rechnen', ab: '06B ★', links: [] }
+      { id: 's12', t: 'mit der Energie aus der Kernspaltung rechnen', ab: '06B ★', links: [['Energie aus Uran', 'uebung.html#energie-uran']] }
     ] }
   ],
   tipps: ['Lies die Merkkästen auf 04B, 05E, 06A, 06B und 08C noch einmal.', 'Decke auf 06B die Beschriftung ab und nenne die Teile des Kernkraftwerks.', 'Übe mit den Links bei jedem Punkt.']

@@ -81,5 +81,35 @@ window.UEBUNGEN = [
       { f: 'Ein Stoff hat 6000 Kerne. Nach 10 Minuten sind es noch 3000. Wie viele sind es nach weiteren 10 Minuten?', o: ['0', '1500', '2000', '3000'], r: 1, e: 'Die Halbwertszeit beträgt 10 Minuten. Die Hälfte von 3000 ist 1500. In Wirklichkeit sind es ungefähr 1500, meist zwischen 1450 und 1550.' },
       { f: 'Cäsium-137 hat eine Halbwertszeit von etwa 30 Jahren. Wie viel ist nach 90 Jahren noch übrig?', o: ['ein Drittel', 'ein Sechstel', 'ein Achtel', 'nichts'], r: 2, stern: true, e: '90 Jahre sind drei Halbwertszeiten: ½ · ½ · ½ = ⅛. In einer echten Probe sind so viele Kerne, dass die Regel fast genau stimmt.' },
       { f: 'Nach 12 Stunden ist noch ein Sechzehntel eines Stoffs übrig. Wie groß ist die Halbwertszeit?', o: ['2 Stunden', '3 Stunden', '4 Stunden', '6 Stunden'], r: 1, stern: true, e: 'Ein Sechzehntel sind vier Halbwertszeiten. 12 h : 4 = 3 h. Die Regel gilt fast genau, wenn es sehr viele Kerne sind.' }
+    ] },
+  { id: 'schaeden', r: 'schutz', typ: 'zuordnen', modus: 'stapel', n: 'basis', ein: true, titel: 'Frühschaden oder Spätschaden?',
+    intro: 'Ionisierende Strahlung kann Zellen schädigen. Ordne jede Aussage zu.',
+    kategorien: ['Frühschaden', 'Spätschaden'],
+    elemente: [
+      { t: 'tritt nach Stunden bis Wochen auf', k: 0, ein: true, e: 'Bei Frühschäden sterben in kurzer Zeit viele Zellen ab.' },
+      { t: 'tritt erst nach Jahren auf', k: 1, ein: true, e: 'Ein falsch repariertes Erbgut kann viele Jahre später Folgen haben.' },
+      { t: 'Hautrötung und Haarausfall', k: 0, ein: true, e: 'Das sind typische Frühschäden nach einer sehr hohen Dosis.' },
+      { t: 'Krebs', k: 1, ein: true, e: 'Krebs kann entstehen, wenn das Erbgut einer Zelle falsch repariert wurde.' },
+      { t: 'nur nach einer sehr hohen Dosis in kurzer Zeit', k: 0, ein: true, e: 'Bei kleiner Dosis gibt es keine Frühschäden. Der Körper repariert die meisten Schäden selbst.' },
+      { t: 'auch bei kleiner Dosis möglich, aber selten', k: 1, e: 'Man geht davon aus: Je größer die Dosis ist, desto größer ist das Risiko.' }
+    ] },
+  { id: 'chancen-risiken', r: 'kernenergie', typ: 'zuordnen', modus: 'stapel', n: 'basis', ein: true, titel: 'Chance oder Risiko?',
+    intro: 'Beide Seiten haben Argumente. Wie wichtig dir ein Argument ist, entscheidest du selbst.',
+    kategorien: ['Chance', 'Risiko'],
+    elemente: [
+      { t: 'Im Betrieb entsteht fast kein CO₂.', k: 0, ein: true, e: 'Das Argument betrifft den Klimaschutz.' },
+      { t: 'Der radioaktive Abfall muss sehr lange eingeschlossen werden.', k: 1, ein: true, e: 'Einige Stoffe haben sehr lange Halbwertszeiten.' },
+      { t: 'Kernkraftwerke liefern auch bei Windstille elektrische Energie.', k: 0, ein: true, e: 'Das Argument betrifft die Versorgung.' },
+      { t: 'Ein schwerer Unfall ist selten, kann aber große Folgen haben.', k: 1, ein: true, e: 'Radioaktive Stoffe können dann große Gebiete verunreinigen.' },
+      { t: 'Aus wenig Brennstoff wird sehr viel Energie.', k: 0, e: 'Bei der Spaltung von Kernen wird viel mehr Energie frei als beim Verbrennen.' },
+      { t: 'Neue Kraftwerke sind teuer, und der Bau dauert lange.', k: 1, e: 'Der Bau dauert oft mehr als zehn Jahre.' }
+    ] },
+  { id: 'energie-uran', r: 'kernenergie', typ: 'quiz', n: 'stern', ein: false, titel: 'Energie aus Uran',
+    intro: 'Wird 1 g Uran-235 vollständig gespalten, werden etwa 23 000 kWh frei. Ein Kernkraftwerk wandelt etwa 35 % davon in elektrische Energie um.',
+    fragen: [
+      { f: 'Wie viel Energie wird aus 2 g Uran-235 frei?', o: ['11 500 kWh', '23 000 kWh', '46 000 kWh'], r: 2, e: '2 · 23 000 kWh = 46 000 kWh.' },
+      { f: 'Von 100 kWh Kernenergie werden 35 kWh in elektrische Energie umgewandelt. Was passiert mit dem Rest?', o: ['65 kWh verschwinden.', '65 kWh gelangen als thermische Energie in die Umgebung.', '65 kWh bleiben im Uran.'], r: 1, e: 'Energie geht nicht verloren. Der Rest wird über den Kühlturm oder einen Fluss abgegeben.' },
+      { f: 'Wie viel elektrische Energie liefert 1 g Uran-235 ungefähr?', o: ['350 kWh', '8000 kWh', '15 000 kWh', '23 000 kWh'], r: 1, e: '0,35 · 23 000 kWh = 8050 kWh, also ungefähr 8000 kWh.' },
+      { f: 'Ein Haushalt braucht 4000 kWh im Jahr. Wie lange reichen 8000 kWh?', o: ['ein halbes Jahr', '1 Jahr', '2 Jahre', '4 Jahre'], r: 2, e: '8000 kWh : 4000 kWh pro Jahr = 2 Jahre.' }
     ] }
 ];

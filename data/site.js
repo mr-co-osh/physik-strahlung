@@ -16,7 +16,7 @@ window.SITE = {
   werkzeuge: [
     { id: 'glossar', titel: 'Glossar', text: 'Alle Fachwörter mit Erklärung und Beispielsatz', href: 'glossar.html' },
     { id: 'fachwort', titel: 'Fachwort-Trainer', text: 'Vokabelkasten mit fünf Fächern', href: 'fachwort-trainer.html' },
-    { id: 'checkliste', titel: 'Checkliste', text: 'Bin ich fit für die Lernkontrolle 1?', href: 'checkliste.html' },
+    { id: 'checkliste', titel: 'Checkliste', text: 'Bin ich fit für die Lernkontrolle?', href: 'checkliste.html' },
     { id: 'test', titel: 'Fit für die Lernkontrolle', text: 'Beispielaufgaben für Lernkontrolle 1 und 2' }
   ],
   bereiche: [
@@ -48,13 +48,16 @@ window.SITE = {
       ] },
     { id: 'schutz', phase: 2, ds: 'DS 4', titel: 'Strahlenschutz',
       text: 'Wirkung auf den Körper, Schutzregeln',
-      items: [{ typ: 'sim', titel: 'Einsatz im Kontrollbereich', kurz: 'Spiel: Halte deine Dosis klein', n: 'beide', ein: true, href: 'kontrollbereich.html' }] },
+      items: [{ typ: 'sim', titel: 'Einsatz im Kontrollbereich', kurz: 'Spiel: Halte deine Dosis klein', n: 'beide', ein: true, href: 'kontrollbereich.html' },
+        { typ: 'zuordnen', titel: 'Frühschaden oder Spätschaden?', kurz: 'Aussagen zuordnen', n: 'basis', ein: true, href: 'uebung.html#schaeden' }] },
     { id: 'medizin', phase: 3, ds: 'DS 5', titel: 'Strahlung in der Medizin',
       text: 'Röntgen, CT, Szintigrafie und Strahlentherapie',
       items: [{ typ: 'quiz', titel: 'Übungen zur Medizin', kurz: 'Nutzen und Risiko', n: 'beide' }] },
     { id: 'kernenergie', phase: 3, ds: 'DS 6–7', titel: 'Kernenergie und Endlager',
       text: 'Kettenreaktion, Kernkraftwerk, Endlagerung',
-      items: [{ typ: 'sim', titel: 'Reaktor steuern', kurz: 'Kettenreaktion gleichmäßig halten', n: 'beide', ein: true, href: 'reaktor.html' }, { typ: 'sim', titel: 'Zeitreise Endlager', kurz: 'Was strahlt nach 10 000 Jahren?', n: 'beide', ein: true, href: 'zeitreise.html' }] },
+      items: [{ typ: 'sim', titel: 'Reaktor steuern', kurz: 'Kettenreaktion gleichmäßig halten', n: 'beide', ein: true, href: 'reaktor.html' }, { typ: 'sim', titel: 'Zeitreise Endlager', kurz: 'Was strahlt nach 10 000 Jahren?', n: 'beide', ein: true, href: 'zeitreise.html' },
+        { typ: 'zuordnen', titel: 'Chance oder Risiko?', kurz: 'Argumente zuordnen', n: 'basis', ein: true, href: 'uebung.html#chancen-risiken' },
+        { typ: 'quiz', titel: 'Energie aus Uran', kurz: 'Rechnen mit Kernenergie', n: 'stern', href: 'uebung.html#energie-uran' }] },
     { id: 'abschluss', phase: 4, ds: 'DS 8–9', titel: 'Wiederholen',
       text: 'Alles aus DS 1 bis 7 noch einmal üben',
       items: [{ typ: 'quiz', titel: 'Gemischt wiederholen', kurz: 'Aufgaben aus allen Phasen', n: 'beide' }] }
