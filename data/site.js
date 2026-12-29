@@ -54,7 +54,7 @@ window.SITE = {
       items: [{ typ: 'quiz', titel: 'Übungen zur Medizin', kurz: 'Nutzen und Risiko', n: 'beide' }] },
     { id: 'kernenergie', phase: 3, ds: 'DS 6–7', titel: 'Kernenergie und Endlager',
       text: 'Kettenreaktion, Kernkraftwerk, Endlagerung',
-      items: [{ typ: 'sim', titel: 'Reaktor steuern', kurz: 'Kettenreaktion gleichmäßig halten', n: 'beide' }, { typ: 'sim', titel: 'Zeitreise Endlager', kurz: 'Was strahlt nach 10 000 Jahren?', n: 'beide' }] },
+      items: [{ typ: 'sim', titel: 'Reaktor steuern', kurz: 'Kettenreaktion gleichmäßig halten', n: 'beide', ein: true, href: 'reaktor.html' }, { typ: 'sim', titel: 'Zeitreise Endlager', kurz: 'Was strahlt nach 10 000 Jahren?', n: 'beide' }] },
     { id: 'abschluss', phase: 4, ds: 'DS 8–9', titel: 'Wiederholen',
       text: 'Alles aus DS 1 bis 7 noch einmal üben',
       items: [{ typ: 'quiz', titel: 'Gemischt wiederholen', kurz: 'Aufgaben aus allen Phasen', n: 'beide' }] }
