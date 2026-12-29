@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Die verschwundene Strahlenquelle</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--a:#E0605B;--b:#3D8BD0;--g:#F59A3A;--neutron:#B3B3B3}
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100dvh;font-size:16px;line-height:1.4}
+.leiste{display:flex;align-items:center;gap:12px;background:var(--band);color:var(--band-ink);padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid #2E9A5C;min-height:48px}
+.leiste h1{color:var(--band-ink);font-size:20px}
+.leiste .wo{color:var(--band-muted);font-size:14px}
+.leiste button{font:700 14px var(--f-text);color:var(--band-ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:9px;min-height:34px;padding:0 12px;cursor:pointer}
+.leiste button[aria-pressed=true]{background:var(--band-ink);color:#0E3B5C}
+.leiste .rechts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.leiste .vb-knopf{position:static!important;box-shadow:none!important;padding:0!important;width:36px!important;height:36px!important;margin-left:0!important}
+.leiste .vb-knopf svg{width:20px;height:20px}
+main{padding:8px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));gap:8px;flex:1;max-width:1240px;width:100%;margin:0 auto;min-height:0}
+ol.schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.schritte li{font-weight:700;font-size:14px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 8px;text-align:center}
+.schritte li[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+.schritte li.fertig{color:var(--green-d);border-color:var(--green)}
+.labor{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:10px;flex:1;min-height:0}
+.links,.rechts-sp{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.kasten{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bild{padding:0;overflow:hidden}
+.bild svg{display:block;width:100%;height:auto;max-height:calc(100dvh - 412px);min-height:190px;background:#EAF2F9}
+.auftrag{font-size:16px}
+.auftrag b{color:var(--ink)}
+.reihe{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reihe+.reihe{margin-top:8px}
+.reihe>.n{font-weight:700;color:var(--ink);min-width:104px}
+.w{font:700 15px var(--f-text);min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.w[aria-pressed=true]{border-color:var(--blue);background:var(--sky);color:var(--navy)}
+.haupt{font:700 17px var(--f-text);min-height:48px;padding:0 20px;border-radius:10px;border:0;background:#1F6FB2;color:#fff;cursor:pointer}
+.haupt:disabled{background:var(--line);color:var(--muted);cursor:default}
+#r-dauer .w{padding:0 9px}
+.w:disabled{opacity:.55;cursor:default}
+input[type=range]{flex:1;min-width:150px;height:44px;accent-color:var(--blue)}
+.wert{font-weight:700;color:var(--blue);min-width:66px;font-variant-numeric:tabular-nums}
+.meld{min-height:1.4em;font-weight:700;color:var(--bad)}
+.meld.gut{color:var(--green-d)}
+.prot{flex:1;min-height:120px;display:flex;flex-direction:column}
+.prot h2,.kasten h2{font-size:17px;margin-bottom:4px}
+.rolle{overflow:auto;flex:1 1 0;min-height:90px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{position:sticky;top:0;background:var(--sky);color:var(--navy);font-size:14px}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font-weight:700;color:var(--ink)}
+.leer{color:var(--muted);font-size:15px;padding:8px 0}
+select{font:700 16px var(--f-text);min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--surface);color:var(--ink);padding:0 8px}
+.stern{color:var(--green-d)}
+.tipp{background:var(--mint);border-radius:10px;padding:8px 12px;color:var(--text)}
+[hidden]{display:none!important}
+.fuss{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:center;font-size:12.5px;line-height:1.3;color:var(--muted);padding:3px 16px calc(5px + env(safe-area-inset-bottom,0px))}
+.fuss button{font:700 12.5px var(--f-text);color:var(--blue);background:none;border:0;padding:4px 2px;cursor:pointer}
+.fuss i{width:1px;height:12px;background:var(--line)}
+dialog{border:0;border-radius:14px;max-width:min(640px,92vw);max-height:84dvh;overflow:auto;padding:20px;background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(14,59,92,.6)}
+dialog h2{margin-bottom:8px}
+.led{fill:#5B2A28}.led.an{fill:#FF4B3E}
+svg text{font-family:var(--f-text)}
+@media(max-width:820px){
+ main,.labor,.links,.rechts-sp,.prot{flex:none;min-height:auto}
+ .labor{display:block}.links{display:contents}.links>*,.rechts-sp{margin-bottom:8px}
+ .bild{position:sticky;top:0;z-index:5}
+ .bild svg{max-height:none;min-height:0}
+ .schritte li{font-size:11.5px;padding:4px 2px}
+ .leiste .wo{display:none}.leiste h1{font-size:17px}.leiste button{padding:0 8px}
+ .rolle{flex:none;max-height:260px}
+ .reihe>.n{min-width:100%}
+}
+main{display:flex;flex-direction:column;gap:10px}ol.schritte{grid-template-columns:repeat(4,minmax(0,1fr))}
+.es{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;flex:1;min-height:0}
+.sz{min-height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#17324A;display:flex}.sz svg{width:100%;height:100%;display:block}
+.fl{display:flex;flex-direction:column;gap:12px;min-height:0;padding:16px 18px}.fl h2{font-size:23px;color:var(--navy);line-height:1.2}.fl p{font-size:17px;line-height:1.42}
+.auf{background:var(--bg);border:1px solid var(--blue);border-radius:10px;padding:11px 14px}
+.ein{display:flex;gap:10px;flex-wrap:wrap}.ein input{flex:1 1 150px;min-width:0;font:700 24px var(--f-text);letter-spacing:.08em;padding:9px 12px;border:2px solid var(--blue);border-radius:10px;color:var(--navy);background:#fff}.ein .haupt{min-height:50px;font-size:18px;padding:0 20px}
+.meld{min-height:1.4em;font-weight:700;color:#A33A2B}.meld.gut{color:var(--green-d)}
+.tb{margin-top:auto;display:flex;flex-direction:column;gap:7px;align-items:flex-start}.tb ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;width:100%}.tb li{background:#E3F2E8;color:#14402B;border-radius:9px;padding:7px 12px;font-size:15.5px;line-height:1.35}
+.uhr{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;color:var(--band-ink);white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:820px){.es{display:flex;flex-direction:column}.sz{flex:none;height:50vw;max-height:380px}.fl{flex:none}.leiste{flex-wrap:wrap}}
+@media(max-width:520px){.schritte li{font-size:12px;padding:5px 2px}.fl{padding:13px}.fl h2{font-size:20px}.ein .haupt{width:100%}}
+@media(min-width:821px) and (max-height:720px){.fl{gap:9px;padding:12px 16px}.fl p{font-size:16px;line-height:1.35}.tb li{font-size:14.5px;padding:5px 10px}}
+</style>
+<style>.leiste .zur{color:var(--band-ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}@media(max-width:820px){.leiste .zur span{display:none}}</style>
+</head>
+<body>
+<header class="leiste">
+ <a class="zur" href="index.html" aria-label="Zur Übersicht">←<span> Übersicht</span></a>
+ <h1>Escaperoom</h1><span class="wo">DS 9</span>
+ <div class="rechts"><span class="uhr" id="uhr"></span><button id="neu">Von vorn</button><span id="vb" class="lk-bar" style="display:contents"></span></div>
+</header>
+<main>
+ <ol class="schritte" id="schritte"><li>1 | Steckbrief</li><li>2 | Messkarte</li><li>3 | Schrank</li><li>4 | Bergung</li></ol>
+ <div class="es">
+  <div class="sz" id="szene" role="img" aria-label=""></div>
+  <div class="kasten fl"><h2 id="t"></h2><p id="g"></p><p class="auf" id="a"></p>
+   <form class="ein" id="f"><input id="code" inputmode="numeric" autocomplete="off" aria-label="Code eingeben"><button class="haupt" type="submit">Prüfen</button></form>
+   <button class="haupt" id="los" hidden></button><p class="meld" id="m" aria-live="polite"></p>
+   <div class="tb" id="tb"><ol id="tl"></ol><button class="w" id="tip" type="button">Tipp zeigen</button></div></div>
+ </div>
+</main>
+<footer class="fuss"><span>Eigenes Unterrichtsmaterial. Kein offizielles Material der Bremer Bildungsbehörde. Dein Fortschritt wird nur in diesem Browser gespeichert.</span><i></i><button data-d="d1">Datenschutz</button><i></i><button data-d="d2">Impressum</button><i></i><button data-d="d3">Schriftlizenzen</button></footer>
+<dialog id="d1"><h2>Datenschutz</h2><ul><li>Diese Seite sammelt keine Daten: keine Anmeldung, keine Cookies, kein Tracking.</li><li>Dein Stand bleibt nur in diesem Browser und wird gelöscht, wenn du ihn schließt.</li><li>Hosting über GitHub Pages (GitHub, Inc., USA). GitHub verarbeitet beim Aufruf deine IP-Adresse.</li><li>Schriften, Skripte und Bilder kommen von dieser Seite selbst, nichts von fremden Servern.</li><li>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde.</li><li>Verantwortlich: siehe Impressum.</li></ul><button class="w" data-zu>Schließen</button></dialog>
+<dialog id="d2"><h2>Impressum</h2><p><b>Oberschule an der Hermannsburg</b><br>Hermannsburg 32f<br>28259 Bremen<br>E-Mail: 505@schulverwaltung.bremen.de</p>
+<p>Vertreten durch den Schulleiter Achim Kaschub</p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<dialog id="d3"><h2>Schriftlizenzen</h2><p><b>Carlito</b> – Copyright 2013 The Carlito Project Authors, with Reserved Font Name "Carlito". SIL Open Font License 1.1, unverändert.</p><p><a href="assets/fonts/LIZENZEN.txt" target="_blank" rel="noopener">Vollständiger Lizenztext</a></p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<script src="data/codes.js"></script>
+<script src="data/quelle.js"></script>
+<script src="assets/lock.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},KEY='phy-rad:strahlenquelle',Q=window.QUELLE,ZIEL=35*60;
+var Z={s:0,t0:0,ende:0,tipps:[0,0,0,0,0]};try{var g=JSON.parse(localStorage.getItem(KEY));if(g&&g.tipps&&(!g.t0||Date.now()-g.t0<6*3600e3))Z=g}catch(e){}
+function sichern(){try{localStorage.setItem(KEY,JSON.stringify(Z))}catch(e){}}
+var T=[
+ {t:'Die verschwundene Strahlenquelle',g:'Die alte Klinik am Stadtpark wird geräumt. In einem Gerät aus dem Jahr 1966 steckte eine Kapsel mit einem radioaktiven Stoff. Das Gerät ist noch da. Die Kapsel fehlt.',a:'<b>Ihr seid das Einsatzteam.</b> Findet die Kapsel und sichert sie. Ihr habt vier Umschläge. Öffnet einen Umschlag erst, wenn diese Seite es sagt.',los:'Einsatz starten'},
+ {t:'Was steckt in der Kapsel?',g:'<b>Öffnet Umschlag 1.</b> In einem Ordner liegt ein alter Lieferschein. Der Name des Stoffes ist nicht mehr lesbar.',a:'<b>Code:</b> die Massenzahl des gesuchten Stoffes.',p:'drei Ziffern',tip:['Lest an der Kurve ab: Wann ist noch die Hälfte übrig? Wie viele Jahre sind bis dahin vergangen?','Zwei Stoffe haben fast die gleiche Halbwertszeit. Der Lieferschein nennt aber auch die Strahlungsarten.','Gesucht ist ein Stoff mit etwa 30 Jahren Halbwertszeit, der β- und γ-Strahlung aussendet. Die Massenzahl steht hinter dem Namen.']},
+ {t:'Wo ist die Kapsel?',g:'<b>Richtig, es ist Caesium-137. Öffnet Umschlag 2.</b> Eine Kollegin hat in sechs Räumen mit dem Zählrohr gemessen, aber unterschiedlich lange.',a:'<b>Code:</b> die Raumnummer und direkt dahinter die Impulse pro Minute ohne Nullrate.',p:'fünf Ziffern',tip:['Vergleichen könnt ihr nur Werte für die gleiche Zeit. Rechnet alles in Impulse pro Minute um.','Teilt die Impulse durch die Zahl der Minuten. Zieht danach die Nullrate ab.','In einem Raum bleiben viel mehr Impulse übrig als in allen anderen. Schreibt zuerst die Raumnummer, dann diesen Wert.']},
+ {t:'Der verschlossene Schrank',g:'<b>Volltreffer, Raum 104. Öffnet Umschlag 3.</b> Dort steht ein Schrank mit Zahlenschloss. An der Tür klebt eine unvollständige Zerfallsgleichung.',a:'<b>Code:</b> die Ordnungszahl des neuen Kerns und direkt dahinter die Zahl seiner Neutronen.',p:'vier Ziffern',tip:['Beim β-Zerfall wird im Kern aus einem Neutron ein Proton. Was ändert sich dadurch an der Ordnungszahl?','Die Massenzahl bleibt gleich. Den neuen Stoff findet ihr im Ausschnitt des Periodensystems.','Zahl der Neutronen = Massenzahl – Ordnungszahl.']},
+ {t:'Die Bergung',g:'<b>Der Schrank ist offen. Öffnet Umschlag 4.</b> Da liegt die Kapsel! Sie hat einen Riss, und auf dem Boden liegt radioaktiver Staub.',a:'<b>Code:</b> die kleinste Dosis in µSv und direkt dahinter die Nummern der Personen, die verunreinigt sind. Die kleinere Nummer steht zuerst.',p:'vier Ziffern',tip:['Dosis = Dosis pro Minute · Dauer. Berechnet alle fünf Pläne.','Verunreinigt ist, wer radioaktiven Stoff an sich trägt. Wer nur bestrahlt wurde, zählt nicht.','Der langsamste Plan muss nicht der schlechteste sein. Und: Zwei Personen haben den Staub berührt.']},
+ {t:'Quelle gesichert!',g:'',a:'<b>★ Zusatzauftrag:</b> Der Abfall wird sicher gelagert. Nach wie vielen Jahren ist nur noch etwa ein Tausendstel des Caesium-137 übrig?',p:'drei Ziffern',tip:['Halbiert so oft, bis ihr bei etwa einem Tausendstel seid.','Nach zehn Halbierungen bleibt etwa ein Tausendstel übrig.']}];
+/* Szene: Klinik im Schnitt, wird mit jedem Rätsel klarer */
+function szene(){var s=Z.s,licht=function(i){return s>=3?(i===3?'#FFE9A8':'#2C4C66'):s===2?'#F3DFA2':'#2C4C66'},h='';
+ h+='<rect width="640" height="480" fill="'+(s>=5?'#BFE0F2':'#17324A')+'"/>'+(s>=5?'<circle cx="500" cy="46" r="26" fill="#F9D65C"/>':'<circle cx="500" cy="46" r="22" fill="#F1EFD8"/><circle cx="490" cy="41" r="20" fill="#17324A"/>');
+ h+='<rect y="410" width="640" height="70" fill="'+(s>=5?'#7FB069':'#21412F')+'"/><path d="M96 130L320 58L544 130Z" fill="#7B4B3E" stroke="#0D1F2E" stroke-width="4"/><rect x="110" y="130" width="420" height="284" fill="#C9D3DB" stroke="#0D1F2E" stroke-width="4"/>';
+ h+='<g transform="translate(320 104)"><circle r="19" fill="#1F6FB2" stroke="#0D1F2E" stroke-width="3"/><path d="M-4 -11H4V-4H11V4H4V11H-4V4H-11V-4H-4Z" fill="#fff"/></g>';
+ for(var i=0;i<6;i++){var x=128+(i%3)*132,y=i<3?282:150;h+='<rect x="'+x+'" y="'+y+'" width="120" height="112" rx="3" fill="'+licht(i)+'" stroke="#0D1F2E" stroke-width="3"/><text x="'+(x+9)+'" y="'+(y+21)+'" font-size="16" font-weight="700" fill="'+(licht(i)==='#2C4C66'?'#BFD3E2':'#33434F')+'">'+(101+i)+'</text>'}
+ if(s<=1)h+='<g transform="translate(148 308)"><rect width="66" height="78" rx="4" fill="#F7F3E6" stroke="#0D1F2E" stroke-width="2.5" transform="rotate(-5)"/><path d="M8 16H52M8 30H44M8 44H50M8 58H36" stroke="#8D979F" stroke-width="4" transform="rotate(-5)"/></g><text x="452" y="352" font-size="56" font-weight="700" fill="#F2C200" text-anchor="middle">?</text>';
+ if(s===2)h+='<g transform="translate(300 316)"><rect width="42" height="58" rx="7" fill="#F2C200" stroke="#0D1F2E" stroke-width="3"/><rect x="7" y="8" width="28" height="18" fill="#22384A"/><path d="M42 14Q66 6 72 30" fill="none" stroke="#0D1F2E" stroke-width="4"/><rect x="66" y="28" width="13" height="38" rx="5" fill="#9AA7B2" stroke="#0D1F2E" stroke-width="2.5"/></g>';
+ if(s===3||s===4){h+='<g transform="translate(165 168)"><rect width="58" height="90" fill="#7C93A6" stroke="#0D1F2E" stroke-width="3"/>'+(s===3?'<path d="M29 0V90" stroke="#0D1F2E" stroke-width="2"/><circle cx="21" cy="46" r="4" fill="#F2C200"/><circle cx="37" cy="46" r="4" fill="#F2C200"/>':'<rect x="5" y="5" width="48" height="80" fill="#22384A"/><path d="M5 44H53" stroke="#7C93A6" stroke-width="3"/><rect x="19" y="54" width="22" height="13" rx="6" fill="#D7DEE4" stroke="#fff" stroke-width="1.5"/><path d="M29 54l3 6-4 7" stroke="#B3261E" stroke-width="2.5" fill="none"/><g fill="#E0605B"><circle cx="16" cy="80" r="2.6"/><circle cx="28" cy="77" r="2.6"/><circle cx="38" cy="81" r="2.6"/><circle cx="60" cy="96" r="2.6"/><circle cx="-8" cy="92" r="2.6"/></g>')+'</g>'}
+ if(s>=5)h+='<g transform="translate(238 330)"><rect x="-6" y="8" width="176" height="92" rx="10" fill="#5B6B78" stroke="#0D1F2E" stroke-width="4"/><rect x="24" y="-8" width="116" height="20" rx="6" fill="#7C93A6" stroke="#0D1F2E" stroke-width="4"/><g transform="translate(82 56)"><path d="M0 -34L36 28H-36Z" fill="#F2C200" stroke="#0D1F2E" stroke-width="4" stroke-linejoin="round"/><g transform="translate(0 8)" fill="#0D1F2E"><circle r="3.4"/><path id="fl" d="M-2.9 -5A5.8 5.8 0 0 1 2.9 -5L8.5 -14.7A17 17 0 0 0 -8.5 -14.7Z"/><use href="#fl" transform="rotate(120)"/><use href="#fl" transform="rotate(240)"/></g></g></g>';
+ $('szene').innerHTML='<svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" font-family="Carlito,sans-serif">'+h+'</svg>';
+ $('szene').setAttribute('aria-label',['Klinik bei Nacht, die Kapsel fehlt','Klinik bei Nacht, ein Lieferschein liegt in Raum 101','Klinik, alle Räume beleuchtet, ein Zählrohr','Raum 104 mit verschlossenem Schrank','Offener Schrank in Raum 104 mit rissiger Kapsel und Staub','Klinik am Tag, die Kapsel ist in einem Bleibehälter gesichert'][s])}
+function h(i,x){return window.__lockHash('quelle|'+i+'|'+x,7)}
+function dauer(s){return Math.floor(s/60)+' min '+('0'+Math.floor(s%60)).slice(-2)+' s'}
+function uhr(){var u=$('uhr');if(!Z.t0){u.textContent='';return}var v=((Z.ende||Date.now())-Z.t0)/1000,r=ZIEL-v;u.textContent=Z.ende?'geschafft in '+dauer(v):r>0?'noch '+Math.ceil(r/60)+' min':'Zeit ist um, macht ruhig weiter'}
+function meld(t,gut){$('m').textContent=t||'';$('m').className='meld'+(gut?' gut':'')}
+function zeige(){var d=T[Z.s],l=$('schritte').children,n=Z.tipps[Z.s]||0;for(var i=0;i<4;i++){l[i].className=i<Z.s-1?'fertig':'';if(i===Z.s-1)l[i].setAttribute('aria-current','step');else l[i].removeAttribute('aria-current')}
+ $('t').textContent=d.t;$('g').innerHTML=Z.s===5?'Die Kapsel liegt im Bleibehälter, die Fachfirma übernimmt. Personen 2 und 4 werden gewaschen und bekommen neue Kleidung. Ihr habt '+dauer((Z.ende-Z.t0)/1000)+' gebraucht und '+Z.tipps.slice(1,5).reduce(function(a,b){return a+b},0)+' Tipps genutzt.':d.g;$('a').innerHTML=d.a;
+ $('f').hidden=!d.p||Z.bonus;$('code').value='';$('code').placeholder=d.p||'';$('los').hidden=!d.los;$('los').textContent=d.los||'';$('tb').hidden=!d.tip||Z.bonus;
+ $('tl').innerHTML=(d.tip||[]).slice(0,n).map(function(t){return'<li>'+t+'</li>'}).join('');$('tip').hidden=!d.tip||n>=d.tip.length;$('tip').textContent=n?'Noch ein Tipp':'Tipp zeigen';
+ meld('');if(Z.bonus)meld('Richtig: etwa 300 Jahre. Das sind zehn Halbwertszeiten.',true);szene();uhr()}
+function weiter(){Z.s++;if(Z.s===5)Z.ende=Date.now();sichern();zeige()}
+$('los').onclick=function(){Z.t0=Date.now();weiter();$('code').focus()};
+$('f').onsubmit=function(e){e.preventDefault();var roh=$('code').value,x=roh.replace(/[^0-9]/g,''),i=Z.s;
+ var gs=window.LOCKS&&window.__lockHash('master|'+roh.toLowerCase().replace(/[\s\-_.]+/g,''),7)===window.LOCKS.master;
+ if(gs||(x&&h(i,x)===Q.ok[i])){if(i===5){Z.bonus=1;sichern();zeige()}else{weiter();if(Z.s<5)$('code').focus()}return}
+ if(!x)return meld('Gebt den Code als Ziffern ein.');meld(Q.fast[h(i,x)]||'Das passt noch nicht. Prüft eure Rechnung oder holt euch einen Tipp.');$('code').select()};
+$('tip').onclick=function(){Z.tipps[Z.s]=(Z.tipps[Z.s]||0)+1;sichern();zeige()};
+$('neu').onclick=function(){var b=this;if(!b.dataset.ja){b.dataset.ja=1;b.textContent='Wirklich alles löschen?';setTimeout(function(){delete b.dataset.ja;b.textContent='Von vorn'},4000);return}delete b.dataset.ja;b.textContent='Von vorn';Z={s:0,t0:0,ende:0,tipps:[0,0,0,0,0]};sichern();zeige()};
+setInterval(uhr,1000);zeige();
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){$(b.dataset.d).showModal()}});
+document.querySelectorAll('[data-zu]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+})();
+</script>
+<script src="assets/vollbild.js"></script>
+</body>
+</html>
