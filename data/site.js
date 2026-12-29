@@ -5,7 +5,7 @@ window.SITE = {
   prefix: 'phy-rad',
   fach: 'Physik 9/10', rahmen: 'Rahmenthema 4', titel: 'Strahlung und Radioaktivität',
   begriffe: ['elektromagnetisches Spektrum', 'elektromagnetische Welle', 'Wellenlänge', 'ionisierende Strahlung', 'ionisierend', 'Zählrohr', 'Impuls', 'Zählrate', 'Nullrate', 'Umgebungsstrahlung',
-    'Atomkern', 'Proton', 'Neutron', 'Elektron', 'Isotop', 'Massenzahl', 'Ordnungszahl', 'Kernumwandlung', 'α-Zerfall', 'β-Zerfall', 'α-Strahlung', 'β-Strahlung', 'γ-Strahlung', 'Abschirmung', 'Reichweite', 'Halbwertszeit', 'Zerfallskurve', 'Aktivität', 'Becquerel'],
+    'Atomkern', 'Proton', 'Neutron', 'Elektron', 'Isotop', 'Massenzahl', 'Ordnungszahl', 'Kernumwandlung', 'α-Zerfall', 'β-Zerfall', 'α-Strahlung', 'β-Strahlung', 'γ-Strahlung', 'Abschirmung', 'Absorption', 'Reichweite', 'Halbwertszeit', 'Zerfallskurve', 'Zerfallsgesetz', 'Aktivität', 'Becquerel'],
   leitfrage: 'Strahlung sieht man nicht – wie weisen wir sie nach, und wann nützt oder schadet sie uns?',
   phasen: [
     { n: 1, name: 'Strahlung nachweisen', ds: 'DS 1–2', anzahl: 2 },
@@ -34,6 +34,7 @@ window.SITE = {
         { typ: 'quiz', titel: 'Kerne lesen', kurz: 'Protonen, Neutronen, Massenzahl', n: 'beide', ein: true, href: 'uebung.html#kerne-lesen' },
         { typ: 'quiz', titel: 'Lückentext Kernumwandlung', kurz: 'mit Wortspeicher', n: 'basis', ein: true, href: 'uebung.html#kernumwandlung' },
         { typ: 'sim', titel: 'Strahlungslabor', kurz: 'Code aus 02A', n: 'beide', ein: true, lock: true, href: 'strahlungslabor.html' },
+        { typ: 'sim', titel: 'Zerfallswerkstatt', kurz: 'Gleichungen bauen, ★ Zerfallsreihe', n: 'beide', ein: true, href: 'zerfallswerkstatt.html' },
         { typ: 'sim', titel: 'Strahlung im elektrischen Feld', kurz: 'Wohin fliegen α, β und γ?', n: 'stern', href: 'feld.html' },
         { typ: 'zuordnen', titel: 'α, β oder γ?', kurz: 'nach dem Strahlungslabor', n: 'basis', ein: true, lock: true, href: 'uebung.html#strahlungsarten' }
       ] },

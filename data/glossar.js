@@ -2,7 +2,9 @@
 window.GLOSSAR = [
   { b: 'elektromagnetisches Spektrum', r: 'spektrum', ds: '1', n: 'basis', e: 'Alle elektromagnetischen Wellen, geordnet nach Wellenlänge und Energie.', s: 'Das sichtbare Licht ist nur ein kleiner Teil im elektromagnetischen Spektrum.', g: 'elektromagnetischen Spektrum' },
   { b: 'Wellenlänge', r: 'spektrum', ds: '1', n: 'basis', kern: true, e: 'Abstand von einem Wellenberg zum nächsten. Je kleiner, desto mehr Energie hat die Strahlung.', s: 'Radiowellen haben eine große Wellenlänge.' },
-  { b: 'Infrarot', r: 'spektrum', ds: '1', n: 'basis', e: 'Unsichtbare Strahlung mit etwas weniger Energie als rotes Licht.', s: 'Eine Fernbedienung sendet Infrarot aus.' },
+  { b: 'Infrarot', r: 'spektrum', ds: '1', n: 'basis', e: 'Unsichtbare Strahlung mit etwas weniger Energie als rotes Licht. Sie heißt auch Wärmestrahlung.', s: 'Eine Fernbedienung sendet Infrarot aus.' },
+  { b: 'Mobilfunkstrahlung', r: 'spektrum', ds: '1', n: 'basis', e: 'Elektromagnetische Wellen, mit denen Handys Daten übertragen. Sie sind nicht ionisierend.', s: 'Mobilfunkstrahlung hat weniger Energie als sichtbares Licht.' },
+  { b: 'optische Strahlung', r: 'spektrum', ds: '1', n: 'basis', e: 'Gemeinsamer Name für Infrarot, sichtbares Licht und UV.', s: 'Die Sonne sendet viel optische Strahlung aus.', g: 'optische Strahlung' },
   { b: 'ionisierende Strahlung', r: 'spektrum', ds: '1', n: 'basis', kern: true, e: 'Strahlung mit so viel Energie, dass sie Elektronen aus Atomen herausschlagen kann.', s: 'Röntgenstrahlung ist ionisierende Strahlung.' },
   { b: 'Ion', r: 'spektrum', ds: '1', n: 'basis', e: 'Ein Atom, das Elektronen verloren oder aufgenommen hat und deshalb geladen ist.', s: 'Verliert ein Atom ein Elektron, wird es zu einem positiven Ion.' },
   { b: 'radioaktiv', r: 'spektrum', ds: '1', n: 'basis', kern: true, e: 'So nennt man einen Stoff, dessen Atomkerne von selbst zerfallen und dabei ionisierende Strahlung aussenden.', s: 'Uran ist radioaktiv.' },
@@ -24,9 +26,11 @@ window.GLOSSAR = [
   { b: 'β-Zerfall', r: 'kern', ds: '2', n: 'basis', e: 'Im Kern wandelt sich ein Neutron in ein Proton und ein Elektron um. Das Elektron verlässt den Kern.', s: 'Beim β-Zerfall bleibt die Massenzahl gleich.' },
   { b: 'γ-Strahlung', r: 'kern', ds: '2', n: 'basis', e: 'Sehr energiereiche elektromagnetische Welle aus dem Atomkern.', s: 'Bei der Abgabe von γ-Strahlung bleibt das Element gleich.' },
   { b: 'Abschirmung', r: 'kern', ds: '2', n: 'basis', kern: true, e: 'Ein Stoff, der Strahlung aufhält oder schwächt.', s: 'Als Abschirmung untersuchen wir Papier, Aluminium und Blei.' },
+  { b: 'Absorption', r: 'kern', ds: '2', n: 'basis', e: 'Ein Material nimmt Strahlung auf. Je mehr es absorbiert, desto besser schirmt es ab.', s: 'Die Absorption von γ-Strahlung ist in Blei viel größer als in Luft.' },
   { b: 'Zerfallsgleichung', r: 'kern', ds: '2', n: 'stern', e: 'Kurze Schreibweise für eine Kernumwandlung. Massenzahlen und Ordnungszahlen sind links und rechts zusammen gleich groß.', s: 'In der Zerfallsgleichung steht links der alte Kern.' },
   { b: 'Halbwertszeit', r: 'zerfall', ds: '3', n: 'basis', kern: true, e: 'Zeit, nach der nur noch etwa die Hälfte der Kerne eines Stoffs übrig ist.', s: 'Technetium-99m hat eine Halbwertszeit von 6 Stunden.' },
   { b: 'Zerfallskurve', r: 'zerfall', ds: '3', n: 'basis', kern: true, e: 'Diagramm, das zeigt, wie viele Kerne zu jeder Zeit noch übrig sind.', s: 'An der Zerfallskurve liest man die Halbwertszeit ab.' },
+  { b: 'Zerfallsgesetz', r: 'zerfall', ds: '3', n: 'basis', e: 'Regel für sehr viele Kerne: Nach jeder Halbwertszeit ist nur noch etwa die Hälfte übrig.', s: 'Die Zerfallskurve stellt das Zerfallsgesetz grafisch dar.' },
   { b: 'Aktivität', r: 'zerfall', ds: '3', n: 'basis', kern: true, e: 'Zahl der Kerne einer Probe, die in einer Sekunde zerfallen.', s: 'Die Aktivität einer Probe nimmt mit der Zeit ab.' },
   { b: 'Becquerel', k: 'Bq', r: 'zerfall', ds: '3', n: 'basis', e: 'Einheit der Aktivität. 1 Bq bedeutet: ein Zerfall pro Sekunde.', s: 'Eine Probe mit 200 Becquerel hat 200 Zerfälle pro Sekunde.' },
   { b: 'Altersbestimmung mit Kohlenstoff-14', r: 'zerfall', ds: '3', n: 'stern', e: 'Aus dem Rest an Kohlenstoff-14 berechnet man, wie alt Holz oder Knochen sind.', s: 'Archäologen nutzen die Altersbestimmung mit Kohlenstoff-14 bei alten Knochen.' }
