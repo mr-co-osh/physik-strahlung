@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zerfallslabor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--a:#E0605B;--b:#3D8BD0;--g:#F59A3A;--neutron:#B3B3B3}
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100dvh;font-size:16px;line-height:1.4}
+.leiste{display:flex;align-items:center;gap:12px;background:var(--band);color:var(--band-ink);padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid #2E9A5C;min-height:48px}
+.leiste h1{color:var(--band-ink);font-size:20px}
+.leiste .wo{color:var(--band-muted);font-size:14px}
+.leiste button{font:700 14px var(--f-text);color:var(--band-ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:9px;min-height:34px;padding:0 12px;cursor:pointer}
+.leiste button[aria-pressed=true]{background:var(--band-ink);color:#0E3B5C}
+.leiste .rechts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.leiste .vb-knopf{position:static!important;box-shadow:none!important;padding:0!important;width:36px!important;height:36px!important;margin-left:0!important}
+.leiste .vb-knopf svg{width:20px;height:20px}
+main{padding:8px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));gap:8px;flex:1;max-width:1240px;width:100%;margin:0 auto;min-height:0}
+ol.schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.schritte li{font-weight:700;font-size:14px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 8px;text-align:center}
+.schritte li[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+.schritte li.fertig{color:var(--green-d);border-color:var(--green)}
+.labor{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:10px;flex:1;min-height:0}
+.links,.rechts-sp{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.kasten{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bild{padding:0;overflow:hidden}
+.bild svg{display:block;width:100%;height:auto;max-height:calc(100dvh - 412px);min-height:190px;background:#EAF2F9}
+.auftrag{font-size:16px}
+.auftrag b{color:var(--ink)}
+.reihe{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reihe+.reihe{margin-top:8px}
+.reihe>.n{font-weight:700;color:var(--ink);min-width:104px}
+.w{font:700 15px var(--f-text);min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.w[aria-pressed=true]{border-color:var(--blue);background:var(--sky);color:var(--navy)}
+.haupt{font:700 17px var(--f-text);min-height:48px;padding:0 20px;border-radius:10px;border:0;background:#1F6FB2;color:#fff;cursor:pointer}
+.haupt:disabled{background:var(--line);color:var(--muted);cursor:default}
+#r-dauer .w{padding:0 9px}
+.w:disabled{opacity:.55;cursor:default}
+input[type=range]{flex:1;min-width:150px;height:44px;accent-color:var(--blue)}
+.wert{font-weight:700;color:var(--blue);min-width:66px;font-variant-numeric:tabular-nums}
+.meld{min-height:1.4em;font-weight:700;color:var(--bad)}
+.meld.gut{color:var(--green-d)}
+.prot{flex:1;min-height:120px;display:flex;flex-direction:column}
+.prot h2,.kasten h2{font-size:17px;margin-bottom:4px}
+.rolle{overflow:auto;flex:1 1 0;min-height:90px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{position:sticky;top:0;background:var(--sky);color:var(--navy);font-size:14px}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font-weight:700;color:var(--ink)}
+.leer{color:var(--muted);font-size:15px;padding:8px 0}
+select{font:700 16px var(--f-text);min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--surface);color:var(--ink);padding:0 8px}
+.stern{color:var(--green-d)}
+.tipp{background:var(--mint);border-radius:10px;padding:8px 12px;color:var(--text)}
+[hidden]{display:none!important}
+.fuss{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:center;font-size:12.5px;line-height:1.3;color:var(--muted);padding:3px 16px calc(5px + env(safe-area-inset-bottom,0px))}
+.fuss button{font:700 12.5px var(--f-text);color:var(--blue);background:none;border:0;padding:4px 2px;cursor:pointer}
+.fuss i{width:1px;height:12px;background:var(--line)}
+dialog{border:0;border-radius:14px;max-width:min(640px,92vw);max-height:84dvh;overflow:auto;padding:20px;background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(14,59,92,.6)}
+dialog h2{margin-bottom:8px}
+.led{fill:#5B2A28}.led.an{fill:#FF4B3E}
+svg text{font-family:var(--f-text)}
+@media(max-width:820px){
+ main,.labor,.links,.rechts-sp,.prot{flex:none;min-height:auto}
+ .labor{display:block}.links{display:contents}.links>*,.rechts-sp{margin-bottom:8px}
+ .bild{position:sticky;top:0;z-index:5}
+ .bild svg{max-height:none;min-height:0}
+ .schritte li{font-size:11.5px;padding:4px 2px}
+ .leiste .wo{display:none}.leiste h1{font-size:17px}.leiste button{padding:0 8px}
+ .rolle{flex:none;max-height:260px}
+ .reihe>.n{min-width:100%}
+}
+ol.schritte{grid-template-columns:repeat(4,minmax(0,1fr))}
+.zl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px;flex:1;min-height:0}
+.feld{display:flex;flex-direction:column;min-height:0;padding-bottom:6px}.cv{flex:1;min-height:0;position:relative}.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.leg{font-size:14px;color:var(--muted);margin:2px 0 0;min-height:1.4em}.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 5px 0 0;vertical-align:-1px}.leg i.v{background:#1F6FB2}.leg i.z{border:2px dashed #7C8E9C;margin-left:12px}
+.steuer,.stand{min-height:206px}.stand{display:flex;flex-direction:column;gap:8px}.stand .haupt{margin-top:auto}
+.werte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.werte div{background:var(--sky);border-radius:10px;padding:5px 10px}.werte span{display:block;font-size:14px;color:var(--navy)}.werte b{font-size:21px;color:var(--navy);font-variant-numeric:tabular-nums}
+#tab td{font-weight:700;padding:3px 6px}#tab td:first-child{font-weight:400}
+.zahl{width:84px;font:700 18px var(--f-text);min-height:44px;border:2px solid var(--blue);border-radius:10px;padding:0 10px;background:var(--surface);color:var(--ink)}
+@media(max-width:820px){.zl{display:flex;flex-direction:column}.feld{flex:none;height:300px}.steuer,.stand{min-height:0}}
+</style>
+<style>.leiste .zur{color:var(--band-ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}@media(max-width:820px){.leiste .zur span{display:none}}</style>
+</head>
+<body>
+<header class="leiste">
+ <a class="zur" href="index.html" aria-label="Zur Übersicht">←<span> Übersicht</span></a>
+ <h1>Zerfallslabor</h1><span class="wo">DS 3 | Blatt 03B</span>
+ <div class="rechts"><button id="einstieg" aria-pressed="false">Einstieg</button><span id="vb" class="lk-bar" style="display:contents"></span></div>
+</header>
+<main>
+ <ol class="schritte" id="schritte"><li>1 | 20 Kerne</li><li>2 | 100 Kerne</li><li>3 | 10 000 Kerne</li><li>4 | Auflösung</li></ol>
+ <div class="zl">
+  <div class="kasten feld"><h2 id="fh">Kerne</h2><div class="cv"><canvas id="feld" role="img"></canvas></div><p class="leg"><i class="v"></i>noch nicht zerfallen <i class="z"></i>zerfallen</p></div>
+  <div class="kasten feld"><h2>Übrige Kerne</h2><div class="cv"><canvas id="dia" role="img"></canvas></div><p class="leg" id="dleg"></p></div>
+  <div class="kasten steuer">
+   <p class="auftrag" id="auftrag" aria-live="polite"></p>
+   <div class="reihe" id="r-frage" style="margin-top:8px"></div>
+   <div class="reihe" id="r-lauf" style="margin-top:8px"><button class="haupt" id="laufen">Ablaufen lassen</button><button class="w" id="minute">1 min weiter</button><button class="w" id="neustart">Neuer Durchgang</button></div>
+   <div id="lesen" hidden>
+    <div class="reihe" style="margin-top:8px"><label class="n" for="hilfe">Ablesehilfe</label><input type="range" id="hilfe" min="0" max="24" step="0.5" value="0"><span class="wert" id="hilfswert"></span></div>
+    <div class="reihe"><label for="hwz"><b>Halbwertszeit:</b></label><input id="hwz" class="zahl" inputmode="decimal" autocomplete="off" aria-describedby="m"> min <button class="haupt" id="pruefen">Prüfen</button></div>
+   </div>
+   <p class="meld" id="m" aria-live="polite"></p>
+  </div>
+  <div class="kasten stand">
+   <div class="tipp" id="tipp" hidden></div>
+   <div class="werte"><div><span>Zeit</span><b id="wz"></b></div><div><span>übrige Kerne</span><b id="wu"></b></div><div><span>zuletzt zerfallen</span><b id="wd"></b></div></div>
+   <table id="tab" hidden><thead><tr><th>übrig nach</th><th>4 min</th><th>8 min</th><th>12 min</th></tr></thead><tbody id="tb"></tbody></table>
+   <button class="haupt" id="weiter" hidden></button>
+  </div>
+ </div>
+</main>
+<footer class="fuss"><span>Eigenes Unterrichtsmaterial. Kein offizielles Material der Bremer Bildungsbehörde. Dein Fortschritt wird nur in diesem Browser gespeichert.</span><i></i><button data-d="d1">Datenschutz</button><i></i><button data-d="d2">Impressum</button><i></i><button data-d="d3">Schriftlizenzen</button></footer>
+<dialog id="d1"><h2>Datenschutz</h2><ul><li>Diese Seite sammelt keine Daten: keine Anmeldung, keine Cookies, kein Tracking.</li><li>Dein Stand bleibt nur in diesem Browser und wird gelöscht, wenn du ihn schließt.</li><li>Hosting über GitHub Pages (GitHub, Inc., USA). GitHub verarbeitet beim Aufruf deine IP-Adresse.</li><li>Schriften, Skripte und Bilder kommen von dieser Seite selbst, nichts von fremden Servern.</li><li>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde.</li><li>Verantwortlich: siehe Impressum.</li></ul><button class="w" data-zu>Schließen</button></dialog>
+<dialog id="d2"><h2>Impressum</h2><p><b>Oberschule an der Hermannsburg</b><br>Hermannsburg 32f<br>28259 Bremen<br>E-Mail: 505@schule.bremen.de</p>
+<p>Vertreten durch den Schulleiter Achim Kaschub</p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<dialog id="d3"><h2>Schriftlizenzen</h2><p><b>Carlito</b> – Copyright 2013 The Carlito Project Authors, with Reserved Font Name "Carlito". SIL Open Font License 1.1, unverändert.</p><p><a href="assets/fonts/LIZENZEN.txt" target="_blank" rel="noopener">Vollständiger Lizenztext</a></p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<script>window.SIM_ID='zerfallslabor';</script>
+<script src="data/codes.js"></script>
+<script src="assets/lock.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var KEY='phy-rad:zerfallslabor',MAX=24,ANZ=[20,100,10000,10000],Z,k,h,t,uhr=null,einstieg=false;
+var STOFFE=[2.5,3,3.5,4,4.5,5,5.5,6];                       /* Halbwertszeiten in min, erfundene Stoffe */
+function neu(alt){var T;do{T=STOFFE[Math.floor(Math.random()*STOFFE.length)]}while(T===alt);Z={s:1,T:T,tipp:-1,erst:false,verm:'',l:[],g:null,hw:false}}
+function sichern(){try{sessionStorage.setItem(KEY,JSON.stringify(Z))}catch(e){}}
+function laden(){try{var s=JSON.parse(sessionStorage.getItem(KEY));if(s&&s.T&&s.l)return s}catch(e){}return null}
+function de(x){return String(x).replace('.',',')}
+function zahl(x){x=String(x);return x.length>4?x.slice(0,-3)+' '+x.slice(-3):x}
+function n(){return ANZ[Z.s-1]}
+function xm(){return Z.s===1?Math.max(MAX,Math.ceil(t/12)*12):MAX}      /* 20 Kerne laufen, bis alle zerfallen sind: Zeitachse wächst mit */
+function setz(){stop();if(Z.s===1){Z.erst=false;Z.tz=0}k=new Uint8Array(n());t=0;h=[n()];
+ if(Z.s>=3&&Z.g){h=Z.g.slice();t=h.length-1;var weg=n()-h[t];while(weg){var i=Math.floor(Math.random()*n());if(!k[i]){k[i]=1;weg--}}}}
+function voll(){return Z.s!==1&&t>=MAX||h[t]===0}
+function stop(){if(uhr){clearInterval(uhr);uhr=null}}
+function schritt(){if(voll()){stop();return}var p=1-Math.pow(2,-1/Z.T),c=0,mit=false;
+ for(var i=0;i<k.length;i++)if(!k[i]&&Math.random()<p){k[i]=1;c++;if(i===Z.tipp)mit=true}
+ t++;h.push(h[t-1]-c);if(mit)Z.tz=t;
+ if(Z.s===1&&!Z.erst&&c){Z.erst=mit?'ja':'nein';stop()}
+ if(voll()){stop();if(Z.s!==1){while(h.length<=MAX)h.push(0);if(t<MAX)t=MAX}if(Z.s===2){Z.l.push(h.slice());if(Z.l.length>5)Z.l.shift()}if(Z.s===3)Z.g=h.slice()}
+ sichern();zeige()}
+function darf(){if(Z.s===1&&Z.tipp<0){$('m').textContent='Tippe zuerst auf einen Kern.';return false}if(Z.s===2&&!Z.verm){$('m').textContent='Wähle zuerst deine Vermutung.';return false}$('m').textContent='';return true}
+$('laufen').onclick=function(){if(uhr){stop();zeige();return}if(!darf())return;if(voll())return;uhr=setInterval(schritt,Z.s===1?700:330);schritt()};
+$('minute').onclick=function(){if(!darf())return;stop();schritt()};
+$('neustart').onclick=function(){$('m').textContent='';if(Z.s===1){Z.tipp=-1;Z.erst=false}if(Z.s===3){Z.g=null;Z.hw=false}setz();sichern();zeige()};
+$('einstieg').onclick=function(){einstieg=!einstieg;this.setAttribute('aria-pressed',einstieg);zeige()};
+$('weiter').onclick=function(){if(Z.s===4){neu(Z.T);Z.s=3;setz();sichern();zeige();return}geh(Z.s+1)};
+function geh(s){Z.s=s;$('m').textContent='';$('hilfe').value=0;$('hwz').value='';setz();sichern();zeige()}
+$('hilfe').oninput=function(){dia();hw()};
+function hw(){var x=+$('hilfe').value;$('hilfswert').textContent=einstieg?zahl(Math.round(wert(x))):''}
+function wert(x){var a=Math.floor(x),b=Math.min(MAX,a+1);return h[a]+(h[b]-h[a])*(x-a)}
+$('pruefen').onclick=function(){var v=parseFloat($('hwz').value.replace(',','.')),m=$('m');m.className='meld';
+ if(isNaN(v)){m.textContent='Trage zuerst eine Zeit in Minuten ein.';return}
+ if(Math.abs(v-Z.T)<=.5){Z.hw=true;m.textContent='';sichern();zeige();return}
+ m.textContent=v>Z.T*1.7?'Das ist zu lang. Bei der Halbwertszeit ist erst die Hälfte zerfallen, nicht alles.':'Das passt noch nicht. Am Anfang sind es 10 000 Kerne. Bei wie vielen ist die Hälfte erreicht?'};
+$('hwz').oninput=function(){$('m').textContent=''};
+$('feld').onclick=function(e){if(Z.s!==1||t)return;var r=this.getBoundingClientRect(),g=raster(r.width,r.height),x=Math.floor((e.clientX-r.left-g.x)/g.g),y=Math.floor((e.clientY-r.top-g.y)/g.g),i=y*g.q+x;
+ if(x<0||y<0||x>=g.q||i>=20||y>=g.r)return;Z.tipp=i;$('m').textContent='';sichern();zeige()};
+$('feld').onkeydown=function(e){if(Z.s!==1||t)return;var d={ArrowRight:1,ArrowLeft:-1,ArrowDown:raster().q,ArrowUp:-raster().q}[e.key];if(!d)return;e.preventDefault();Z.tipp=Z.tipp<0?0:Math.max(0,Math.min(19,Z.tipp+d));sichern();zeige()};
+
+/* Zeichnen */
+function flaeche(id){var c=$(id),r=c.getBoundingClientRect(),d=Math.min(3,devicePixelRatio||1);c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);var x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return {x:x,w:r.width,h:r.height}}
+function raster(w,H){var N=n(),c;if(!w){c=$('feld').getBoundingClientRect();w=c.width;H=c.height}var q=Math.ceil(Math.sqrt(N*w/H));if(N===20)q=w/H>1.05?w/H>2?10:5:4;if(N===100)q=w/H>1.9?20:10;var r=Math.ceil(N/q),g=Math.min(w/q,H/r);return {q:q,r:r,g:g,x:(w-g*q)/2,y:(H-g*r)/2}}
+function farbe(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function feld(){var f=flaeche('feld'),x=f.x,g=raster(f.w,f.h),N=n();if(f.w<2)return;
+ for(var i=0;i<N;i++){var X=g.x+(i%g.q+.5)*g.g,Y=g.y+(Math.floor(i/g.q)+.5)*g.g,r=g.g*.37;
+  if(N>1000){x.fillStyle=k[i]?'#C9D3DC':'#1F6FB2';x.fillRect(X-g.g*.4,Y-g.g*.4,g.g*.8,g.g*.8);continue}
+  x.beginPath();x.arc(X,Y,r,0,7);if(k[i]){x.setLineDash(N>20?[3,3]:[6,5]);x.strokeStyle='#7C8E9C';x.lineWidth=N>20?1.5:2.5;x.stroke();x.setLineDash([])}else{x.fillStyle='#1F6FB2';x.fill()}
+  if(Z.s===1&&i===Z.tipp){x.beginPath();x.arc(X,Y,g.g*.45,0,7);x.strokeStyle='#C7472F';x.lineWidth=4;x.stroke()}}
+ $('feld').setAttribute('aria-label',zahl(h[t])+' von '+zahl(N)+' Kernen sind noch nicht zerfallen');$('feld').tabIndex=Z.s===1&&!t?0:-1}
+function dia(){var f=flaeche('dia'),x=f.x,N=n();if(f.w<2)return;var L=62,R=f.w-14,O=14,U=f.h-40,XM=xm(),X=function(a){return L+(R-L)*a/XM},Y=function(v){return U-(U-O)*v/N},T=farbe('--ink')||'#10324D';
+ x.font='15px Carlito,sans-serif';x.fillStyle=T;x.lineWidth=1;x.strokeStyle='#B9C6D2';x.textAlign='right';x.textBaseline='middle';
+ [0,.25,.5,.75,1].forEach(function(q){x.beginPath();x.moveTo(L,Y(q*N));x.lineTo(R,Y(q*N));x.stroke();x.fillText(zahl(q*N),L-7,Y(q*N))});
+ x.textAlign='center';x.textBaseline='top';for(var a=0,sw=XM>48?4:2;a<=XM;a+=sw){x.beginPath();x.moveTo(X(a),O);x.lineTo(X(a),U+5);x.stroke();if(a%(XM>MAX?8:4)===0||f.w>420&&XM===MAX)x.fillText(a,X(a),U+6)}x.fillText('Zeit in min',(L+R)/2,U+22);
+ function kurve(v,c,w,p){x.strokeStyle=x.fillStyle=c;x.lineWidth=w;x.beginPath();v.forEach(function(y,i){i?x.lineTo(X(i),Y(y)):x.moveTo(X(i),Y(y))});x.stroke();if(p)v.forEach(function(y,i){x.beginPath();x.arc(X(i),Y(y),3.4,0,7);x.fill()})}
+ function linie(a,v,c){x.setLineDash([6,4]);x.strokeStyle=c;x.lineWidth=2;x.beginPath();x.moveTo(L,Y(v));x.lineTo(X(a),Y(v));x.lineTo(X(a),U);x.stroke();x.setLineDash([])}
+ if(Z.s===2)Z.l.forEach(function(v,i){if(!(voll()&&i===Z.l.length-1))kurve(v,'#A3B1BD',2)});
+ kurve(h.slice(0,t+1),'#C7472F',2.6,true);
+ if(Z.s===3&&voll()){var q=+$('hilfe').value;if(q)linie(q,wert(q),'#1F7346')}
+ if(Z.s===4)[1,2,3].forEach(function(i){var a=i*Z.T,v=N/Math.pow(2,i);linie(a,v,'#1F7346');x.fillStyle='#1F7346';x.beginPath();x.arc(X(a),Y(v),5,0,7);x.fill();x.textAlign='left';x.textBaseline='bottom';x.font='700 16px Carlito,sans-serif';x.fillText(zahl(v),X(a)+7,Y(v)-4)});
+ $('dia').setAttribute('aria-label','Diagramm: Nach '+t+' Minuten sind '+zahl(h[t])+' von '+zahl(N)+' Kernen übrig')}
+
+function knoepfe(texte,wahl,fn){var r=$('r-frage');r.textContent='';texte.forEach(function(x){var b=document.createElement('button');b.className='w';b.textContent=x;b.setAttribute('aria-pressed',wahl===x);b.onclick=function(){fn(x)};r.append(b)})}
+function zeige(){var s=Z.s,l=$('schritte').children,a='',v=voll();
+ for(var i=0;i<4;i++){l[i].className=i<s-1?'fertig':'';if(i===s-1)l[i].setAttribute('aria-current','step');else l[i].removeAttribute('aria-current')}
+ $('r-frage').textContent='';
+ if(s===1)a=v?'<b>Alle 20 Kerne sind zerfallen.</b> Der letzte zerfiel nach '+t+' min, dein Kern nach '+Z.tz+' min. Starte noch einmal: Wird es wieder genauso?':Z.erst?'<b>'+(Z.erst==='ja'?'Dein Kern ist zerfallen. Das war Zufall!':Z.tz?'Jetzt ist auch dein Kern zerfallen.':'Dein Kern war nicht der erste.')+'</b> Niemand kann vorhersagen, wann ein bestimmter Kern zerfällt. Lass die Zeit weiterlaufen, bis alle zerfallen sind.':Z.tipp<0?'<b>Welcher Kern zerfällt zuerst?</b> Tippe auf einen Kern.':'<b>Dein Tipp ist markiert.</b> Lass jetzt die Zeit laufen.';
+ if(s===2){a=Z.l.length>1?'<b>Vergleiche deine Durchgänge.</b> Was ist gleich? Was ist verschieden? Vermutet hattest du: '+Z.verm+'.':Z.l.length?'<b>Der erste Durchgang ist fertig.</b> Starte einen neuen Durchgang mit demselben Stoff.':'<b>Du untersuchst 100 Kerne zweimal.</b> Wie sehen die beiden Kurven aus?';
+  if(!Z.l.length&&!t)knoepfe(['genau gleich','ähnlich','ganz verschieden'],Z.verm,function(x){Z.verm=x;$('m').textContent='';sichern();zeige()})}
+ if(s===3){a=Z.hw?'<b>Richtig, die Halbwertszeit beträgt etwa '+de(Z.T)+' min.</b> Wie viele Kerne sind nach zwei Halbwertszeiten noch übrig?':v?'<b>Bestimme die Halbwertszeit.</b> Das ist die Zeit, nach der nur noch die Hälfte der Kerne übrig ist.':'<b>Jetzt sind es 10 000 Kerne.</b> Lass sie zerfallen. Vergleiche die Kurve mit denen von 100 Kernen.';
+  if(Z.hw)knoepfe(['keine','2 500','5 000'],'',function(x){var m=$('m');m.className='meld';if(x==='2 500'){geh(4);return}m.textContent=x==='keine'?'In der zweiten Halbwertszeit zerfällt nicht der ganze Rest. Was passiert mit den 5 000 Kernen?':'So viele sind es nach einer Halbwertszeit. Und nach der nächsten?'})}
+ if(s===4)a='<b>In jeder Halbwertszeit zerfällt die Hälfte vom Rest.</b> Einzelne Kerne zerfallen zufällig. Bei sehr vielen Kernen lässt sich trotzdem gut vorhersagen, wie viele übrig bleiben.<br><b class="stern">★ Weiterdenken:</b> Wann sind nur noch 625 Kerne übrig? Berechne.';
+ if($('auftrag').innerHTML!==a)$('auftrag').innerHTML=a;
+ $('fh').textContent=zahl(n())+' Kerne'+(s>2?' von Stoff '+'ABCDEFGH'[STOFFE.indexOf(Z.T)]:'');
+ $('r-lauf').hidden=s===4||s===3&&v;$('lesen').hidden=!(s===3&&v&&!Z.hw);
+ $('laufen').textContent=uhr?'Anhalten':'Ablaufen lassen';$('laufen').hidden=$('minute').hidden=v;
+ $('neustart').hidden=uhr||!t;$('neustart').textContent=s===1?'Noch einmal raten':'Neuer Durchgang';$('neustart').className=v?'haupt':'w';
+ $('wz').textContent=t+' min';$('wu').textContent=zahl(h[t]);$('wd').textContent=t?zahl(h[t-1]-h[t]):'–';
+ $('dleg').textContent=s===2&&Z.l.length?'grau: frühere Durchgänge':s===4?'grün: nach 1, 2 und 3 Halbwertszeiten':'';
+ $('tab').hidden=s!==2||!Z.l.length;var tb=$('tb');tb.textContent='';if(s===2)Z.l.slice(-3).forEach(function(x,i){var r=tb.insertRow();['Durchgang '+(Math.max(0,Z.l.length-3)+i+1),x[4],x[8],x[12]].forEach(function(y){r.insertCell().textContent=y})});
+ var w=$('weiter');w.hidden=!(s===1&&Z.erst&&!uhr||s===2&&Z.l.length>1&&!uhr||s===4);w.textContent=s===1?'Weiter mit 100 Kernen':s===2?'Weiter mit 10 000 Kernen':'Neuer Stoff';
+ var tp='';if(einstieg)tp=s===1?'Es gibt kein Richtig oder Falsch. Rate einfach!':s===2?'Schau in die Tabelle: Stehen untereinander gleiche Zahlen?':s===3?(Z.hw?'Nach einer Halbwertszeit sind es 5 000. Davon zerfällt wieder die Hälfte.':v?'Schiebe die Ablesehilfe, bis etwa 5 000 dort steht. Lies unten die Zeit ab.':'Drücke auf „Ablaufen lassen“.'):'10 000, 5 000, 2 500, 1 250: Es wird immer halbiert.';
+ $('tipp').hidden=!tp;$('tipp').textContent=tp;hw();feld();dia()}
+Z=laden();if(!Z)neu();setz();zeige();
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){feld();dia()},60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){feld();dia()});
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){$(b.dataset.d).showModal()}});
+document.querySelectorAll('[data-zu]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+})();
+</script>
+<script src="assets/vollbild.js"></script>
+</body>
+</html>

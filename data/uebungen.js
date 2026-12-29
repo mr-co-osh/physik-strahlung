@@ -1,5 +1,6 @@
 /* Übungen in den Themenbereichen – Strahlung und Radioaktivität (Physik 9/10). Alle Texte selbst erstellt.
    Schema wie in der Reihe Energie. schloss: Kennung der Simulation, die vorher freigeschaltet sein muss. */
+window.SCHLOSS = { strahlungslabor: ['Strahlungslabor', '02A'], zerfallslabor: ['Zerfallslabor', '03B'] };
 window.UEBUNGEN = [
   { id: 'spektrum-sortieren', r: 'spektrum', typ: 'sortieren', n: 'basis', ein: true, titel: 'Spektrum sortieren',
     intro: 'Bringe die Karten in die richtige Reihenfolge.',
@@ -52,5 +53,30 @@ window.UEBUNGEN = [
       { t: 'wird auch von dickem Blei nur geschwächt', k: 2, ein: true, e: 'Je dicker das Blei, desto weniger γ-Strahlung kommt durch.' },
       { t: 'kommt in Luft nur wenige Zentimeter weit', k: 0, e: 'Im Strahlungslabor zeigt das der Vergleich von 3 cm und 10 cm Abstand.' },
       { t: 'verändert die Zahl der Protonen im Kern nicht', k: 2, e: 'Der Kern gibt nur Energie ab. Das Element bleibt gleich.' }
+    ] },
+  { id: 'aktivitaet', r: 'zerfall', typ: 'zuordnen', modus: 'stapel', n: 'basis', ein: true, titel: 'Aktivität oder Zählrate?',
+    intro: 'Zu welcher Größe passt die Aussage?',
+    kategorien: ['Aktivität', 'Zählrate'],
+    elemente: [
+      { t: 'zählt alle Zerfälle in der Probe pro Sekunde', k: 0, ein: true, e: 'Die Aktivität beschreibt die Probe selbst.' },
+      { t: 'zählt die Impulse im Zählrohr', k: 1, ein: true, e: 'Das Zählrohr erfasst nur, was durch sein Fenster kommt.' },
+      { t: 'wird in Becquerel (Bq) angegeben', k: 0, ein: true, e: '1 Bq bedeutet: ein Zerfall pro Sekunde.' },
+      { t: 'wird kleiner, wenn man das Messgerät wegschiebt', k: 1, ein: true, e: 'Der Abstand ändert nichts an der Probe, aber am Messwert.' },
+      { t: 'wird kleiner, wenn man Papier oder Blei vor das Messgerät stellt', k: 1, e: 'Die Abschirmung hält Strahlung auf. In der Probe zerfallen genauso viele Kerne wie vorher.' },
+      { t: 'bleibt gleich, wenn man die Probe in einen Bleibehälter legt', k: 0, e: 'Die Kerne zerfallen weiter. Der Behälter hält nur die Strahlung auf.' }
+    ] },
+  { id: 'halbwertszeit', r: 'zerfall', typ: 'luecke', n: 'basis', ein: true, schloss: 'zerfallslabor', titel: 'Lückentext Halbwertszeit',
+    intro: 'Ergänze den Text mit Wörtern aus dem Wortspeicher.',
+    text: 'Niemand kann vorhersagen, wann ein {einzelner} Kern zerfällt. Das ist {Zufall}. Bei sehr {vielen} Kernen gilt aber eine Regel. Nach einer Halbwertszeit ist noch die {Hälfte} der Kerne übrig, nach zwei Halbwertszeiten ein {Viertel}. Die Zerfallskurve wird dabei immer {flacher}.',
+    extra: ['steiler', 'nichts', 'wenigen'] },
+  { id: 'hwz-rechnen', r: 'zerfall', typ: 'quiz', n: 'beide', ein: true, schloss: 'zerfallslabor', titel: 'Mit der Halbwertszeit rechnen',
+    intro: 'In jeder Halbwertszeit zerfällt etwa die Hälfte vom Rest. Hier rechnest du mit genau der Hälfte. In Wirklichkeit ist der Zerfall Zufall, und die Zahlen weichen etwas ab.',
+    fragen: [
+      { f: 'Am Anfang sind es 800 Kerne. Wie viele sind nach einer Halbwertszeit übrig?', o: ['0', '200', '400', '799'], r: 2, ein: true, e: 'Die Hälfte von 800 ist 400. In Wirklichkeit sind es wegen des Zufalls nur ungefähr 400, meist zwischen 370 und 430.' },
+      { f: 'Am Anfang sind es 800 Kerne. Wie viele sind nach zwei Halbwertszeiten übrig?', o: ['0', '200', '400', '600'], r: 1, ein: true, e: '800 → 400 → 200. Es ist nicht alles weg. In Wirklichkeit sind es ungefähr 200, meist zwischen 175 und 225.' },
+      { f: 'Iod-131 hat eine Halbwertszeit von 8 Tagen. Nach wie vielen Tagen ist noch ein Viertel übrig?', o: ['4 Tage', '8 Tage', '16 Tage', '32 Tage'], r: 2, ein: true, e: 'Ein Viertel bedeutet zwei Halbwertszeiten: 2 · 8 Tage = 16 Tage. Auch das gilt nur für sehr viele Kerne. Wann ein einzelner Kern zerfällt, ist Zufall.' },
+      { f: 'Ein Stoff hat 6000 Kerne. Nach 10 Minuten sind es noch 3000. Wie viele sind es nach weiteren 10 Minuten?', o: ['0', '1500', '2000', '3000'], r: 1, e: 'Die Halbwertszeit beträgt 10 Minuten. Die Hälfte von 3000 ist 1500. In Wirklichkeit sind es ungefähr 1500, meist zwischen 1450 und 1550.' },
+      { f: 'Cäsium-137 hat eine Halbwertszeit von etwa 30 Jahren. Wie viel ist nach 90 Jahren noch übrig?', o: ['ein Drittel', 'ein Sechstel', 'ein Achtel', 'nichts'], r: 2, stern: true, e: '90 Jahre sind drei Halbwertszeiten: ½ · ½ · ½ = ⅛. In einer echten Probe sind so viele Kerne, dass die Regel fast genau stimmt.' },
+      { f: 'Nach 12 Stunden ist noch ein Sechzehntel eines Stoffs übrig. Wie groß ist die Halbwertszeit?', o: ['2 Stunden', '3 Stunden', '4 Stunden', '6 Stunden'], r: 1, stern: true, e: 'Ein Sechzehntel sind vier Halbwertszeiten. 12 h : 4 = 3 h. Die Regel gilt fast genau, wenn es sehr viele Kerne sind.' }
     ] }
 ];

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zufall im Becher</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--a:#E0605B;--b:#3D8BD0;--g:#F59A3A;--neutron:#B3B3B3}
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100dvh;font-size:16px;line-height:1.4}
+.leiste{display:flex;align-items:center;gap:12px;background:var(--band);color:var(--band-ink);padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid #2E9A5C;min-height:48px}
+.leiste h1{color:var(--band-ink);font-size:20px}
+.leiste .wo{color:var(--band-muted);font-size:14px}
+.leiste button{font:700 14px var(--f-text);color:var(--band-ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:9px;min-height:34px;padding:0 12px;cursor:pointer}
+.leiste button[aria-pressed=true]{background:var(--band-ink);color:#0E3B5C}
+.leiste .rechts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.leiste .vb-knopf{position:static!important;box-shadow:none!important;padding:0!important;width:36px!important;height:36px!important;margin-left:0!important}
+.leiste .vb-knopf svg{width:20px;height:20px}
+main{padding:8px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));gap:8px;flex:1;max-width:1240px;width:100%;margin:0 auto;min-height:0}
+ol.schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.schritte li{font-weight:700;font-size:14px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 8px;text-align:center}
+.schritte li[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+.schritte li.fertig{color:var(--green-d);border-color:var(--green)}
+.labor{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:10px;flex:1;min-height:0}
+.links,.rechts-sp{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.kasten{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bild{padding:0;overflow:hidden}
+.bild svg{display:block;width:100%;height:auto;max-height:calc(100dvh - 412px);min-height:190px;background:#EAF2F9}
+.auftrag{font-size:16px}
+.auftrag b{color:var(--ink)}
+.reihe{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reihe+.reihe{margin-top:8px}
+.reihe>.n{font-weight:700;color:var(--ink);min-width:104px}
+.w{font:700 15px var(--f-text);min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.w[aria-pressed=true]{border-color:var(--blue);background:var(--sky);color:var(--navy)}
+.haupt{font:700 17px var(--f-text);min-height:48px;padding:0 20px;border-radius:10px;border:0;background:#1F6FB2;color:#fff;cursor:pointer}
+.haupt:disabled{background:var(--line);color:var(--muted);cursor:default}
+#r-dauer .w{padding:0 9px}
+.w:disabled{opacity:.55;cursor:default}
+input[type=range]{flex:1;min-width:150px;height:44px;accent-color:var(--blue)}
+.wert{font-weight:700;color:var(--blue);min-width:66px;font-variant-numeric:tabular-nums}
+.meld{min-height:1.4em;font-weight:700;color:var(--bad)}
+.meld.gut{color:var(--green-d)}
+.prot{flex:1;min-height:120px;display:flex;flex-direction:column}
+.prot h2,.kasten h2{font-size:17px;margin-bottom:4px}
+.rolle{overflow:auto;flex:1 1 0;min-height:90px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{position:sticky;top:0;background:var(--sky);color:var(--navy);font-size:14px}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font-weight:700;color:var(--ink)}
+.leer{color:var(--muted);font-size:15px;padding:8px 0}
+select{font:700 16px var(--f-text);min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--surface);color:var(--ink);padding:0 8px}
+.stern{color:var(--green-d)}
+.tipp{background:var(--mint);border-radius:10px;padding:8px 12px;color:var(--text)}
+[hidden]{display:none!important}
+.fuss{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:center;font-size:12.5px;line-height:1.3;color:var(--muted);padding:3px 16px calc(5px + env(safe-area-inset-bottom,0px))}
+.fuss button{font:700 12.5px var(--f-text);color:var(--blue);background:none;border:0;padding:4px 2px;cursor:pointer}
+.fuss i{width:1px;height:12px;background:var(--line)}
+dialog{border:0;border-radius:14px;max-width:min(640px,92vw);max-height:84dvh;overflow:auto;padding:20px;background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(14,59,92,.6)}
+dialog h2{margin-bottom:8px}
+.led{fill:#5B2A28}.led.an{fill:#FF4B3E}
+svg text{font-family:var(--f-text)}
+@media(max-width:820px){
+ main,.labor,.links,.rechts-sp,.prot{flex:none;min-height:auto}
+ .labor{display:block}.links{display:contents}.links>*,.rechts-sp{margin-bottom:8px}
+ .bild{position:sticky;top:0;z-index:5}
+ .bild svg{max-height:none;min-height:0}
+ .schritte li{font-size:11.5px;padding:4px 2px}
+ .leiste .wo{display:none}.leiste h1{font-size:17px}.leiste button{padding:0 8px}
+ .rolle{flex:none;max-height:260px}
+ .reihe>.n{min-width:100%}
+}
+.bl{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:10px;flex:1;min-height:0}
+main{display:flex;flex-direction:column;gap:10px}
+.li,.re{display:flex;flex-direction:column;gap:10px;min-height:0}
+.tab{flex:1;min-height:0;background:#DCE4EB;border:3px solid #8D979F;border-radius:14px;position:relative}.tab svg{position:absolute;inset:0;width:100%;height:100%}
+.tab g{cursor:pointer}.tab g:focus-visible{outline:3px solid var(--blue)}
+.raus{height:92px;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 10px;position:relative}.raus b{font-size:14px;color:var(--ink);display:block}.raus svg{position:absolute;left:10px;right:10px;top:24px;width:calc(100% - 20px);height:62px}
+.ein{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ein label{font-size:15px;color:var(--text)}.ein input{width:100%;font:700 20px var(--f-text);min-height:44px;border:2px solid var(--blue);border-radius:10px;padding:0 10px;background:var(--surface);color:var(--ink)}
+.pr{flex:1;min-height:0}.pr table{width:100%;border-collapse:collapse;font-size:16px}.pr th,.pr td{padding:2px 6px;text-align:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.pr tr.jetzt td{background:var(--sky);font-weight:700}
+@media(max-height:710px){.pr th,.pr td{padding:0 6px}.raus{height:78px}.raus svg{height:48px}}
+@media(max-width:820px){.bl{display:block}.li,.re{margin-bottom:10px}.tab{flex:none;height:118vw}}
+[hidden]{display:none!important}
+</style>
+<style>.leiste .zur{color:var(--band-ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}@media(max-width:820px){.leiste .zur span{display:none}}</style>
+</head>
+<body>
+<header class="leiste">
+ <a class="zur" href="index.html" aria-label="Zur Übersicht">←<span> Übersicht</span></a>
+ <h1 id="tt">Zufall im Becher</h1><span class="wo">DS 3 | Blatt 03A</span>
+ <div class="rechts"><button id="einstieg" aria-pressed="false">Einstieg</button><span id="vb" class="lk-bar" style="display:contents"></span></div>
+</header>
+<main>
+ <div class="kasten" id="s0" hidden><p class="auftrag"><b>Experiment nachholen:</b> Scanne den QR-Code von deinem Versuchsblatt 03A.</p></div>
+ <div class="kasten" id="s1" hidden>
+  <p class="auftrag"><b>Kann man vorhersagen, wann ein Kern zerfällt?</b> Von 100 Kernen ist nach einiger Zeit noch die Hälfte übrig: 50. Dann vergeht noch einmal genauso viel Zeit. Wie viele sind jetzt übrig? Schreibe deine Vermutung auch auf dein Blatt.</p>
+  <div class="reihe" id="verm" style="margin-top:8px"></div>
+  <div class="reihe"><button class="haupt" id="los">Versuch starten</button><p class="meld" id="m1" aria-live="polite"></p></div>
+ </div>
+ <div class="bl" id="s2" hidden>
+  <div class="li"><div class="tab"><svg id="feld" role="group"></svg></div><div class="raus"><b id="rt"></b><svg id="raus" role="img" preserveAspectRatio="xMinYMin meet"></svg></div></div>
+  <div class="re">
+   <div class="kasten"><p class="auftrag" id="auf" aria-live="polite"></p>
+    <div class="reihe" id="kn" style="margin-top:8px"><button class="haupt" id="wurf">Werfen</button><button class="w" id="auto">Alle herausnehmen</button></div>
+    <div id="eing"><div class="ein"><div><label for="iz">zerfallen</label><input id="iz" inputmode="numeric" maxlength="3" autocomplete="off" aria-describedby="m2"></div><div><label for="iu">übrig</label><input id="iu" inputmode="numeric" maxlength="3" autocomplete="off" aria-describedby="m2"></div></div><div class="reihe" style="margin-top:8px"><button class="haupt" id="ok">Eintragen</button></div></div>
+    <p class="meld" id="m2" aria-live="polite"></p></div>
+   <div class="kasten pr"><table><thead><tr><th>Wurf</th><th>zerfallen</th><th>übrig</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+ </div>
+</main>
+<footer class="fuss"><span>Eigenes Unterrichtsmaterial. Kein offizielles Material der Bremer Bildungsbehörde. Dein Fortschritt wird nur in diesem Browser gespeichert.</span><i></i><button data-d="d1">Datenschutz</button><i></i><button data-d="d2">Impressum</button><i></i><button data-d="d3">Schriftlizenzen</button></footer>
+<dialog id="d1"><h2>Datenschutz</h2><ul><li>Diese Seite sammelt keine Daten: keine Anmeldung, keine Cookies, kein Tracking.</li><li>Dein Stand bleibt nur in diesem Browser und wird gelöscht, wenn du ihn schließt.</li><li>Hosting über GitHub Pages (GitHub, Inc., USA). GitHub verarbeitet beim Aufruf deine IP-Adresse.</li><li>Schriften, Skripte und Bilder kommen von dieser Seite selbst, nichts von fremden Servern.</li><li>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde.</li><li>Verantwortlich: siehe Impressum.</li></ul><button class="w" data-zu>Schließen</button></dialog>
+<dialog id="d2"><h2>Impressum</h2><p><b>Oberschule an der Hermannsburg</b><br>Hermannsburg 32f<br>28259 Bremen<br>E-Mail: 505@schule.bremen.de</p>
+<p>Vertreten durch den Schulleiter Achim Kaschub</p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<dialog id="d3"><h2>Schriftlizenzen</h2><p><b>Carlito</b> – Copyright 2013 The Carlito Project Authors, with Reserved Font Name "Carlito". SIL Open Font License 1.1, unverändert.</p><p><a href="assets/fonts/LIZENZEN.txt" target="_blank" rel="noopener">Vollständiger Lizenztext</a></p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<script src="data/becher.js"></script>
+<script src="assets/lock.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},KEY='phy-rad:becher',H=window.__lockHash,P=window.BECHER,MAX=12;
+/* Station öffnet nur über den QR-Code des Versuchsblatts: #<Schlüssel> bestimmt auch die Fassung */
+var k=location.hash.slice(1),art=null;['w','m'].forEach(function(a){if(H('becher|'+a+'|'+k,7)===P[a].s)art=a});
+try{if(art)sessionStorage.setItem(KEY+':art',art);else art=sessionStorage.getItem(KEY+':art')||(sessionStorage.getItem('phy-rad:unlock:*')==='1'?'w':null)}catch(e){}
+var W=art==='w',DING=W?'Würfel':'Muttern',Z={v:'',auf:false,l:[100],z:[]},teile=[],raus=[],phase='wurf',einstieg=false;
+if(art)KEY+=':'+art;
+try{var g=JSON.parse(sessionStorage.getItem(KEY));if(art&&g&&g.l)Z=g}catch(e){}
+function sichern(){try{sessionStorage.setItem(KEY,JSON.stringify(Z))}catch(e){}}
+function zuf(n){return Math.floor(Math.random()*n)}
+var vk=['keine','25','50'].map(function(t){var b=document.createElement('button');b.className='w';b.textContent=t;b.onclick=function(){Z.v=t;$('m1').textContent='';sichern();zeige()};$('verm').append(b);return b});
+$('los').onclick=function(){if(!Z.v){$('m1').textContent='Wähle zuerst deine Vermutung.';return}Z.auf=true;sichern();zeige()};
+function werfen(){var n=Z.l[Z.l.length-1],pl=[],i;for(i=0;i<112;i++)pl.push(i);for(i=111;i>0;i--){var j=zuf(i+1),x=pl[i];pl[i]=pl[j];pl[j]=x}
+ teile=[];raus=[];for(i=0;i<n;i++){var z=Math.random()<P[art].p;teile.push({p:pl[i],z:z,a:W?(z?1:2+zuf(5)):0,r:zuf(W?70:41)-(W?35:20),dx:zuf(9)-4,dy:zuf(9)-4,i:i})}phase='raus'}
+/* Zeichnungen */
+var AUG={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[-1,0],[-1,1],[1,-1],[1,0],[1,1]]};
+function sechs(rx,ry,dx,dy){var s=[];for(var i=0;i<6;i++)s.push((dx+rx*Math.cos(i*Math.PI/3)).toFixed(1)+','+(dy+ry*Math.sin(i*Math.PI/3)).toFixed(1));return s.join(' ')}
+function bild(t){if(W)return '<rect x="-15" y="-15" width="30" height="30" rx="5" fill="#fff" stroke="#2A2A2A" stroke-width="1.6"/>'+AUG[t.a].map(function(q){return '<circle cx="'+q[0]*8+'" cy="'+q[1]*8+'" r="3" fill="#10324D"/>'}).join('');
+ if(t.z)return '<polygon points="'+sechs(15,15,6,-3)+'" fill="#AEBAC5" stroke="#2A2A2A" stroke-width="1.4"/><polygon points="'+sechs(15,15,0,0)+'" fill="#EEF2F6" stroke="#2A2A2A" stroke-width="1.6"/><circle r="7.5" fill="#DCE4EB" stroke="#2A2A2A" stroke-width="1.5"/>';
+ return '<path d="M-17 -4V5L-8.5 11.500H8.500L17 5V-4z" fill="#AEBAC5" stroke="#2A2A2A" stroke-width="1.5" stroke-linejoin="round"/><path d="M-8.500 2V11M8.500 2V11" stroke="#2A2A2A" stroke-width="1.2"/><polygon points="'+sechs(17,7,0,-4)+'" fill="#EEF2F6" stroke="#2A2A2A" stroke-width="1.6"/><ellipse cy="-4" rx="8" ry="3.200" fill="#6E7C88" stroke="#2A2A2A" stroke-width="1.300"/>'}
+function feld(){var hoch=innerWidth<=820,q=hoch?8:14,B=46,s='';$('feld').setAttribute('viewBox',hoch?'0 0 368 644':'0 0 644 368');
+ teile.forEach(function(t){if(t.weg)return;s+='<g data-i="'+t.i+'" role="button" tabindex="0" aria-label="'+(W?'Würfel mit '+t.a:'Mutter, '+(t.z?'schmale Seite':'flach'))+'" transform="translate('+((t.p%q+.5)*B+t.dx)+' '+((Math.floor(t.p/q)+.5)*B+t.dy)+') rotate('+t.r+')"><rect x="-22" y="-22" width="44" height="44" fill="transparent"/>'+bild(t)+'</g>'});
+ $('feld').innerHTML=s;$('feld').setAttribute('aria-label',DING+' auf dem Tablett');
+ var h='';raus.forEach(function(t,i){var g=Math.floor(i/5);h+='<g transform="translate('+(18+i*34+g*16)+' 18)">'+bild(t)+'</g>'});var breit=Math.max(520,raus.length*34+Math.floor(raus.length/5)*16+20);
+ $('raus').setAttribute('viewBox','0 0 '+breit+' 38');$('raus').innerHTML=h;$('raus').setAttribute('aria-label',raus.length?'Reihe der herausgenommenen '+DING+', in Fünfergruppen':'leer')}
+function nimm(i){var t=teile[i];if(!t||t.weg||phase!=='raus')return;var m=$('m2');m.className='meld';if(!t.z){m.textContent=W?'Dieser Würfel zeigt keine Eins. Er bleibt liegen.':'Diese Mutter liegt flach. Sie bleibt liegen.';return}
+ m.textContent='';t.weg=true;raus.push(t);if(!teile.some(function(x){return x.z&&!x.weg}))phase='zahl';zeige()}
+$('feld').addEventListener('click',function(e){var g=e.target.closest('g');if(g)nimm(+g.dataset.i)});
+$('feld').addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var g=e.target.closest('g');if(g){e.preventDefault();nimm(+g.dataset.i)}});
+$('wurf').onclick=function(){$('m2').textContent='';werfen();if(!teile.some(function(x){return x.z}))phase='zahl';zeige()};
+$('auto').onclick=function(){$('m2').textContent='';teile.forEach(function(t){if(t.z&&!t.weg){t.weg=true;raus.push(t)}});phase='zahl';zeige()};
+['iz','iu'].forEach(function(i){$(i).oninput=function(){this.value=this.value.replace(/\D/g,'');$('m2').textContent=''};$(i).onkeydown=function(e){if(e.key==='Enter')$('ok').click()}});
+$('ok').onclick=function(){var a=Z.l[Z.l.length-1],z=$('iz').value,u=$('iu').value,m=$('m2');m.className='meld';
+ if(z===''||u===''){m.textContent='Fülle beide Felder aus.';return}
+ if(+z!==raus.length){m.textContent='Zähle die herausgenommenen '+DING+' noch einmal. Sie liegen in Fünfergruppen.';return}
+ if(+u!==a-raus.length){m.textContent='„Zerfallen“ stimmt. Rechne „übrig“ noch einmal nach.';return}
+ Z.z.push(raus.length);Z.l.push(a-raus.length);$('iz').value=$('iu').value='';phase='wurf';teile=teile.filter(function(t){return !t.weg});teile.forEach(function(t,i){t.i=i});raus=[];sichern();zeige();$('wurf').focus()};
+$('einstieg').onclick=function(){einstieg=!einstieg;this.setAttribute('aria-pressed',einstieg);zeige()};
+function zeige(){if(!art){$('s0').hidden=false;return}
+ $('tt').textContent='Zufall im Becher: '+DING;document.title=$('tt').textContent;$('s1').hidden=Z.auf;$('s2').hidden=!Z.auf;vk.forEach(function(b){b.setAttribute('aria-pressed',b.textContent===Z.v)});
+ var w=Z.l.length-1,ende=w>=MAX,n=Z.l[w],zeichen=W?'eine Eins':'auf der schmalen Seite',a;
+ if(phase==='wurf'&&!teile.length&&!ende){werfen();teile.forEach(function(t){t.a=W?1+zuf(6):0;t.z=false});phase='wurf'}
+ if(ende){phase='ende';a='<b>Alle 12 Würfe sind fertig.</b> Vermutet hattest du: '+Z.v+'. Übertrage die Tabelle auf Blatt 03A und bearbeite dort die Auswertung.'}
+ else if(phase==='wurf')a='<b>Wurf '+(w+1)+' von '+MAX+':</b> '+n+' '+(n===1?(W?'Würfel':'Mutter'):DING)+' sind im Spiel. '+(w?'':(W?'Jeder Würfel':'Jede Mutter')+' steht für einen Atomkern.');
+ else if(phase==='raus')a='<b>Nimm alle „zerfallenen“ '+DING+' heraus.</b> „Zerfallen“ heißt: '+zeichen+'. Tippe sie an.';
+ else a='<b>Zähle.</b> Wie viele sind „zerfallen“? Wie viele von '+n+' sind noch übrig?';
+ if(einstieg&&!ende)a+='<br><b>Tipp:</b> '+(phase==='wurf'?'Drücke auf „Werfen“.':phase==='raus'?(W?'Suche Würfel mit nur einem Punkt.':'Suche Muttern, bei denen du durch das Loch schauen kannst.'):'Unten liegen immer fünf zusammen. Rechne: '+n+' − zerfallen = übrig.');
+ if($('auf').innerHTML!==a)$('auf').innerHTML=a;
+ $('kn').hidden=phase==='zahl'||ende;$('wurf').hidden=phase!=='wurf';$('auto').hidden=!(phase==='raus'&&(w>=2||einstieg));$('eing').hidden=phase!=='zahl';
+ $('rt').textContent='Herausgenommen';
+ var t='<tr><td>0</td><td>–</td><td>100</td></tr>';for(var i=1;i<=MAX;i++)t+='<tr'+(i===w+1?' class="jetzt"':'')+'><td>'+i+'</td><td>'+(i<=w?Z.z[i-1]:'')+'</td><td>'+(i<=w?Z.l[i]:'')+'</td></tr>';$('tb').innerHTML=t;feld()}
+zeige();var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(art)feld()},60)});
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){$(b.dataset.d).showModal()}});
+document.querySelectorAll('[data-zu]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+})();
+</script>
+<script src="assets/vollbild.js"></script>
+</body>
+</html>

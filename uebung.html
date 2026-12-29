@@ -252,7 +252,7 @@
     $('niveau').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.v === niveau)); });
     /* erst nach der Simulation, damit nichts vorweggenommen wird */
     var frei = !cur.schloss; try { frei = frei || sessionStorage.getItem('phy-rad:unlock:' + cur.schloss) === '1' || sessionStorage.getItem('phy-rad:unlock:*') === '1'; } catch (e) { }
-    if (!frei) $('body').innerHTML = '<div class="expl">Diese Übung verrät das Ergebnis der Simulation. Schalte zuerst das <a href="strahlungslabor.html">Strahlungslabor</a> mit deinem Code aus Blatt 02A frei. Danach kannst du hier üben.</div>';
+    if (!frei) { var sl = window.SCHLOSS[cur.schloss]; $('body').innerHTML = '<div class="expl">Diese Übung verrät das Ergebnis der Simulation. Schalte zuerst das <a href="' + cur.schloss + '.html">' + sl[0] + '</a> mit deinem Code aus Blatt ' + sl[1] + ' frei. Danach kannst du hier üben.</div>'; }
     else ({ zuordnen: cur.modus === 'stapel' ? stapel : zuordnen, sortieren: sortieren, quiz: cur.modus === 'stapel' ? quizStapel : quiz, luecke: luecke, schaetzen: schaetzen })[cur.typ]();
     $('more').innerHTML = U.filter(function (u) { return u.r === cur.r && u.id !== cur.id; }).map(function (u) {
       return '<a class="chip" href="#' + u.id + '">' + A.fmt(u.titel) + (status[u.id] === 100 ? ' ✓' : '') + '</a>'; }).join('') +

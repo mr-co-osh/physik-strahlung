@@ -22,6 +22,26 @@ window.LOCKS = {
     "1iaeo36j634",
     "1bl25gjry6j"
    ]
+  },
+  "zerfallslabor": {
+   "name": "Zerfallslabor",
+   "ds": "DS 3",
+   "locked": true,
+   "minSig": 3,
+   "placeholder": "drei Ziffern",
+   "task": "Arbeitsblatt <b>03B Halbwertszeit</b>, Aufgabe 1: Schreibe deine beiden abgelesenen Zeiten direkt hintereinander.",
+   "hints": [
+    "Noch nicht richtig. Prüfe deine beiden Zeiten noch einmal.",
+    "Noch nicht. Hast du waagerechte und senkrechte Hilfslinien eingezeichnet?",
+    "Noch nicht. Zuerst die Zeit für 500 Kerne, direkt danach die Zeit für 250 Kerne, ohne Lücke."
+   ],
+   "tip": "Gehe bei 500 waagerecht bis zur Kurve und dann senkrecht nach unten. Lies dort die Zeit ab. Genauso bei 250.",
+   "h": [
+    "17uz4wgdxqr",
+    "ykb91rowzc",
+    "28br5ydu8pt",
+    "2dgum45odr4"
+   ]
   }
  }
 };

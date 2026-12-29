@@ -1,4 +1,4 @@
-/* Fachwort-Glossar Strahlung und Radioaktivität (Physik 9/10), DS 1–2 – ENTWURF zur Freigabe. Felder wie in der Reihe Energie. */
+/* Fachwort-Glossar Strahlung und Radioaktivität (Physik 9/10), DS 1–3 – ENTWURF zur Freigabe. Felder wie in der Reihe Energie. */
 window.GLOSSAR = [
   { b: 'elektromagnetisches Spektrum', r: 'spektrum', ds: '1', n: 'basis', e: 'Alle elektromagnetischen Wellen, geordnet nach Wellenlänge und Energie.', s: 'Das sichtbare Licht ist nur ein kleiner Teil im elektromagnetischen Spektrum.', g: 'elektromagnetischen Spektrum' },
   { b: 'Wellenlänge', r: 'spektrum', ds: '1', n: 'basis', kern: true, e: 'Abstand von einem Wellenberg zum nächsten. Je kleiner, desto mehr Energie hat die Strahlung.', s: 'Radiowellen haben eine große Wellenlänge.' },
@@ -24,5 +24,10 @@ window.GLOSSAR = [
   { b: 'β-Zerfall', r: 'kern', ds: '2', n: 'basis', e: 'Im Kern wandelt sich ein Neutron in ein Proton und ein Elektron um. Das Elektron verlässt den Kern.', s: 'Beim β-Zerfall bleibt die Massenzahl gleich.' },
   { b: 'γ-Strahlung', r: 'kern', ds: '2', n: 'basis', e: 'Sehr energiereiche elektromagnetische Welle aus dem Atomkern.', s: 'Bei der Abgabe von γ-Strahlung bleibt das Element gleich.' },
   { b: 'Abschirmung', r: 'kern', ds: '2', n: 'basis', kern: true, e: 'Ein Stoff, der Strahlung aufhält oder schwächt.', s: 'Als Abschirmung untersuchen wir Papier, Aluminium und Blei.' },
-  { b: 'Zerfallsgleichung', r: 'kern', ds: '2', n: 'stern', e: 'Kurze Schreibweise für eine Kernumwandlung. Massenzahlen und Ordnungszahlen sind links und rechts zusammen gleich groß.', s: 'In der Zerfallsgleichung steht links der alte Kern.' }
+  { b: 'Zerfallsgleichung', r: 'kern', ds: '2', n: 'stern', e: 'Kurze Schreibweise für eine Kernumwandlung. Massenzahlen und Ordnungszahlen sind links und rechts zusammen gleich groß.', s: 'In der Zerfallsgleichung steht links der alte Kern.' },
+  { b: 'Halbwertszeit', r: 'zerfall', ds: '3', n: 'basis', kern: true, e: 'Zeit, nach der nur noch die Hälfte der Kerne eines Stoffs übrig ist.', s: 'Technetium-99m hat eine Halbwertszeit von 6 Stunden.' },
+  { b: 'Zerfallskurve', r: 'zerfall', ds: '3', n: 'basis', kern: true, e: 'Diagramm, das zeigt, wie viele Kerne zu jeder Zeit noch übrig sind.', s: 'An der Zerfallskurve liest man die Halbwertszeit ab.' },
+  { b: 'Aktivität', r: 'zerfall', ds: '3', n: 'basis', kern: true, e: 'Zahl der Kerne einer Probe, die in einer Sekunde zerfallen.', s: 'Die Aktivität einer Probe nimmt mit der Zeit ab.' },
+  { b: 'Becquerel', k: 'Bq', r: 'zerfall', ds: '3', n: 'basis', e: 'Einheit der Aktivität. 1 Bq bedeutet: ein Zerfall pro Sekunde.', s: 'Eine Probe mit 200 Becquerel hat 200 Zerfälle pro Sekunde.' },
+  { b: 'Altersbestimmung mit Kohlenstoff-14', r: 'zerfall', ds: '3', n: 'stern', e: 'Aus dem Rest an Kohlenstoff-14 berechnet man, wie alt Holz oder Knochen sind.', s: 'Archäologen nutzen die Altersbestimmung mit Kohlenstoff-14 bei alten Knochen.' }
 ];

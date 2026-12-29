@@ -5,7 +5,7 @@ window.SITE = {
   prefix: 'phy-rad',
   fach: 'Physik 9/10', rahmen: 'Rahmenthema 4', titel: 'Strahlung und Radioaktivität',
   begriffe: ['elektromagnetisches Spektrum', 'elektromagnetische Welle', 'Wellenlänge', 'ionisierende Strahlung', 'ionisierend', 'Zählrohr', 'Impuls', 'Zählrate', 'Nullrate', 'Umgebungsstrahlung',
-    'Atomkern', 'Proton', 'Neutron', 'Elektron', 'Isotop', 'Massenzahl', 'Ordnungszahl', 'Kernumwandlung', 'α-Zerfall', 'β-Zerfall', 'α-Strahlung', 'β-Strahlung', 'γ-Strahlung', 'Abschirmung', 'Reichweite'],
+    'Atomkern', 'Proton', 'Neutron', 'Elektron', 'Isotop', 'Massenzahl', 'Ordnungszahl', 'Kernumwandlung', 'α-Zerfall', 'β-Zerfall', 'α-Strahlung', 'β-Strahlung', 'γ-Strahlung', 'Abschirmung', 'Reichweite', 'Halbwertszeit', 'Zerfallskurve', 'Aktivität', 'Becquerel'],
   leitfrage: 'Strahlung sieht man nicht – wie weisen wir sie nach, und wann nützt oder schadet sie uns?',
   phasen: [
     { n: 1, name: 'Strahlung nachweisen', ds: 'DS 1–2', anzahl: 2 },
@@ -37,7 +37,12 @@ window.SITE = {
       ] },
     { id: 'zerfall', phase: 2, ds: 'DS 3', titel: 'Zerfall und Halbwertszeit',
       text: 'Zufall beim Zerfall, Zerfallskurve, Halbwertszeit',
-      items: [{ typ: 'sim', titel: 'Zerfallslabor', kurz: '20, 100 und 10 000 Kerne', n: 'beide', ein: true }] },
+      items: [
+        { typ: 'zuordnen', titel: 'Aktivität oder Zählrate?', kurz: 'Aussagen zuordnen', n: 'basis', ein: true, href: 'uebung.html#aktivitaet' },
+        { typ: 'sim', titel: 'Zerfallslabor', kurz: 'Code aus 03B', n: 'beide', ein: true, lock: true, href: 'zerfallslabor.html' },
+        { typ: 'quiz', titel: 'Lückentext Halbwertszeit', kurz: 'nach dem Zerfallslabor', n: 'basis', ein: true, lock: true, href: 'uebung.html#halbwertszeit' },
+        { typ: 'quiz', titel: 'Mit der Halbwertszeit rechnen', kurz: 'nach dem Zerfallslabor', n: 'beide', ein: true, lock: true, href: 'uebung.html#hwz-rechnen' }
+      ] },
     { id: 'schutz', phase: 2, ds: 'DS 4', titel: 'Strahlenschutz',
       text: 'Wirkung auf den Körper, Schutzregeln',
       items: [{ typ: 'sim', titel: 'Einsatz im Kontrollbereich', kurz: 'Dosis klein halten', n: 'beide' }] },
