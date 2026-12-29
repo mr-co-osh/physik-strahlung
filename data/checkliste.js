@@ -1,4 +1,4 @@
-/* Checkliste „Bin ich fit für die Lernkontrolle 1?“ – entspricht PHY-RAD-03C_CHECKLISTE. Lernkontrolle 2 folgt mit Phase 3. */
+/* Checkliste „Bin ich fit für die Lernkontrolle 1?“ – entspricht PHY-RAD-03C_CHECKLISTE. lk2 entspricht PHY-RAD-09C_CHECKLISTE. */
 window.CHECKLISTEN = {};
 window.CHECKLISTEN.lk1 = {
   tab: 'Lernkontrolle 1 (DS 4)', training: '',
@@ -21,4 +21,28 @@ window.CHECKLISTEN.lk1 = {
     ] }
   ],
   tipps: ['Lies die Merkkästen auf 01A, 01B, 02A und 03B noch einmal.', 'Decke auf 02B die Begründungen ab. Entscheide nur mit den Messwerten, welche Strahlung es ist.', 'Übe mit den Links bei jedem Punkt und wiederhole die Fachwörter im Fachwort-Trainer.']
+};
+window.CHECKLISTEN.lk2 = {
+  tab: 'Lernkontrolle 2 (DS 10)', training: '',
+  titel: 'Bin ich fit für die Lernkontrolle 2?',
+  info: 'Die Lernkontrolle 2 findet in DS 10 statt (40 Minuten, Taschenrechner und Formelsammlung erlaubt). Sie prüft DS 4 bis 8, ohne Kernfusion. Tippe ehrlich an, wie sicher du bist. Wo du „fast“ oder „noch nicht“ wählst, übst du mit den Links.',
+  gruppen: [
+    { titel: 'Basis', punkte: 24, n: 'basis', items: [
+      { id: 's1', t: 'drei Regeln zum Strahlenschutz nennen und begründen', ab: '04B', links: [['Einsatz im Kontrollbereich', 'kontrollbereich.html']] },
+      { id: 's2', t: 'bestrahlt und verunreinigt unterscheiden', ab: '04B', links: [['Check your understanding 05E', 'cyu/05e.html']] },
+      { id: 's3', t: 'Frühschäden und Spätschäden vergleichen', ab: '04B', links: [] },
+      { id: 's4', t: 'erklären, woher die Strahlung bei medizinischen Verfahren kommt', ab: '05E', links: [['Check your understanding 05E', 'cyu/05e.html']] },
+      { id: 's5', t: 'Nutzen und Risiko einer Untersuchung abwägen und Dosen vergleichen', ab: '05E', links: [['Check your understanding 05E', 'cyu/05e.html']] },
+      { id: 's6', t: 'Kernspaltung und Kettenreaktion beschreiben, kontrolliert und unkontrolliert unterscheiden', ab: '06A', links: [['Reaktor steuern', 'reaktor.html'], ['Check your understanding 06B', 'cyu/06b.html']] },
+      { id: 's7', t: 'Teile eines Kernkraftwerks nennen und erklären, wie man es steuert und kühlt', ab: '06B', links: [['Reaktor steuern', 'reaktor.html'], ['Check your understanding 06B', 'cyu/06b.html']] },
+      { id: 's8', t: 'erklären, warum radioaktiver Abfall lange eingeschlossen werden muss', ab: '08B', links: [['Zeitreise Endlager', 'zeitreise.html'], ['Check your understanding 08B', 'cyu/08b.html']] },
+      { id: 's9', t: 'Chancen und Risiken der Kernenergie nennen', ab: '08C', links: [] },
+      { id: 's10', t: 'eine Quelle mit vier Fragen prüfen', ab: '08A', links: [['Check your understanding 08B', 'cyu/08b.html']] }
+    ] },
+    { titel: '★ Erweitertes Niveau', punkte: 6, n: 'stern', items: [
+      { id: 's11', t: 'Dosen mit Abstand und Zeit berechnen', ab: '04B ★', links: [['Einsatz im Kontrollbereich', 'kontrollbereich.html']] },
+      { id: 's12', t: 'mit der Energie aus der Kernspaltung rechnen', ab: '06B ★', links: [] }
+    ] }
+  ],
+  tipps: ['Lies die Merkkästen auf 04B, 05E, 06A, 06B und 08C noch einmal.', 'Decke auf 06B die Beschriftung ab und nenne die Teile des Kernkraftwerks.', 'Übe mit den Links bei jedem Punkt.']
 };
