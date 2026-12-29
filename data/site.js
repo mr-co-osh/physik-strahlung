@@ -16,7 +16,7 @@ window.SITE = {
   werkzeuge: [
     { id: 'glossar', titel: 'Glossar', text: 'Alle Fachwörter mit Erklärung und Beispielsatz', href: 'glossar.html' },
     { id: 'fachwort', titel: 'Fachwort-Trainer', text: 'Vokabelkasten mit fünf Fächern', href: 'fachwort-trainer.html' },
-    { id: 'checkliste', titel: 'Checkliste', text: 'Bin ich fit für Lernkontrolle 1 und 2?' },
+    { id: 'checkliste', titel: 'Checkliste', text: 'Bin ich fit für die Lernkontrolle 1?', href: 'checkliste.html' },
     { id: 'test', titel: 'Fit für die Lernkontrolle', text: 'Beispielaufgaben für Lernkontrolle 1 und 2' }
   ],
   bereiche: [
