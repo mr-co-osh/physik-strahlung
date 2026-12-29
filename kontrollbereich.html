@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Einsatz im Kontrollbereich</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--a:#E0605B;--b:#3D8BD0;--g:#F59A3A;--neutron:#B3B3B3}
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100dvh;font-size:16px;line-height:1.4}
+.leiste{display:flex;align-items:center;gap:12px;background:var(--band);color:var(--band-ink);padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid #2E9A5C;min-height:48px}
+.leiste h1{color:var(--band-ink);font-size:20px}
+.leiste .wo{color:var(--band-muted);font-size:14px}
+.leiste button{font:700 14px var(--f-text);color:var(--band-ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:9px;min-height:34px;padding:0 12px;cursor:pointer}
+.leiste button[aria-pressed=true]{background:var(--band-ink);color:#0E3B5C}
+.leiste .rechts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.leiste .vb-knopf{position:static!important;box-shadow:none!important;padding:0!important;width:36px!important;height:36px!important;margin-left:0!important}
+.leiste .vb-knopf svg{width:20px;height:20px}
+main{padding:8px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));gap:8px;flex:1;max-width:1240px;width:100%;margin:0 auto;min-height:0}
+ol.schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.schritte li{font-weight:700;font-size:14px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 8px;text-align:center}
+.schritte li[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+.schritte li.fertig{color:var(--green-d);border-color:var(--green)}
+.labor{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:10px;flex:1;min-height:0}
+.links,.rechts-sp{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.kasten{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bild{padding:0;overflow:hidden}
+.bild svg{display:block;width:100%;height:auto;max-height:calc(100dvh - 412px);min-height:190px;background:#EAF2F9}
+.auftrag{font-size:16px}
+.auftrag b{color:var(--ink)}
+.reihe{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reihe+.reihe{margin-top:8px}
+.reihe>.n{font-weight:700;color:var(--ink);min-width:104px}
+.w{font:700 15px var(--f-text);min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.w[aria-pressed=true]{border-color:var(--blue);background:var(--sky);color:var(--navy)}
+.haupt{font:700 17px var(--f-text);min-height:48px;padding:0 20px;border-radius:10px;border:0;background:#1F6FB2;color:#fff;cursor:pointer}
+.haupt:disabled{background:var(--line);color:var(--muted);cursor:default}
+#r-dauer .w{padding:0 9px}
+.w:disabled{opacity:.55;cursor:default}
+input[type=range]{flex:1;min-width:150px;height:44px;accent-color:var(--blue)}
+.wert{font-weight:700;color:var(--blue);min-width:66px;font-variant-numeric:tabular-nums}
+.meld{min-height:1.4em;font-weight:700;color:var(--bad)}
+.meld.gut{color:var(--green-d)}
+.prot{flex:1;min-height:120px;display:flex;flex-direction:column}
+.prot h2,.kasten h2{font-size:17px;margin-bottom:4px}
+.rolle{overflow:auto;flex:1 1 0;min-height:90px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{position:sticky;top:0;background:var(--sky);color:var(--navy);font-size:14px}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font-weight:700;color:var(--ink)}
+.leer{color:var(--muted);font-size:15px;padding:8px 0}
+select{font:700 16px var(--f-text);min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--surface);color:var(--ink);padding:0 8px}
+.stern{color:var(--green-d)}
+.tipp{background:var(--mint);border-radius:10px;padding:8px 12px;color:var(--text)}
+[hidden]{display:none!important}
+.fuss{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:center;font-size:12.5px;line-height:1.3;color:var(--muted);padding:3px 16px calc(5px + env(safe-area-inset-bottom,0px))}
+.fuss button{font:700 12.5px var(--f-text);color:var(--blue);background:none;border:0;padding:4px 2px;cursor:pointer}
+.fuss i{width:1px;height:12px;background:var(--line)}
+dialog{border:0;border-radius:14px;max-width:min(640px,92vw);max-height:84dvh;overflow:auto;padding:20px;background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(14,59,92,.6)}
+dialog h2{margin-bottom:8px}
+.led{fill:#5B2A28}.led.an{fill:#FF4B3E}
+svg text{font-family:var(--f-text)}
+@media(max-width:820px){
+ main,.labor,.links,.rechts-sp,.prot{flex:none;min-height:auto}
+ .labor{display:block}.links{display:contents}.links>*,.rechts-sp{margin-bottom:8px}
+ .bild{position:sticky;top:0;z-index:5}
+ .bild svg{max-height:none;min-height:0}
+ .schritte li{font-size:11.5px;padding:4px 2px}
+ .leiste .wo{display:none}.leiste h1{font-size:17px}.leiste button{padding:0 8px}
+ .rolle{flex:none;max-height:260px}
+ .reihe>.n{min-width:100%}
+}
+main{display:flex;flex-direction:column;gap:10px}ol.schritte{grid-template-columns:repeat(4,minmax(0,1fr))}
+.zr{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px;flex:1;min-height:0}
+.cv{position:relative;min-height:0;background:#F1F6FB;border:1px solid var(--line);border-radius:12px;overflow:hidden}.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.vier{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.vier li{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:16px;line-height:1.3;color:var(--text)}.vier li.an{border-color:var(--blue);background:var(--sky);color:var(--navy);font-weight:700}
+.zaehl{display:flex;gap:8px;margin-top:10px}.zaehl div{flex:1;background:var(--sky);border-radius:10px;padding:5px 10px}.zaehl span{display:block;font-size:14px;color:var(--navy)}.zaehl b{font-size:24px;color:var(--navy);font-variant-numeric:tabular-nums}
+.steuer{min-height:150px}.unten{display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+@media(max-width:820px){.zr{display:flex;flex-direction:column}.cv{flex:none;height:62vw}.steuer{min-height:0}}
+[hidden]{display:none!important}
+
+.leiste h1{white-space:nowrap}
+main{max-width:none;padding-top:6px;gap:6px}
+.hud{display:flex;gap:8px;align-items:stretch;min-height:56px}
+.dosi{display:flex;align-items:center;gap:12px;background:#1A2E40;color:#fff;border-radius:12px;padding:4px 14px;min-width:330px}
+.dosi span{font-size:13px;color:#C9D8E5;display:block;line-height:1.2}
+.dosi b{font-size:27px;line-height:1;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.dosi.hoch{background:#8E1F18}
+.balken{flex:1;min-width:110px}.balken i{display:block;height:14px;border-radius:7px;background:#33485B;overflow:hidden;margin-top:4px}.balken i b{display:block;height:100%;width:0;background:#F2C230}
+.auftr{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 14px;font-size:16px;line-height:1.3;display:flex;align-items:center;min-width:0}
+.hud .w{min-width:104px}
+.feld{display:flex;gap:8px;flex:1;min-height:0}
+.cv{flex:1;background:#33434F;border-radius:12px;border:0;touch-action:none;cursor:pointer}
+.neben{width:min(350px,38%);display:flex;flex-direction:column;gap:9px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.35}
+.neben h2{font-size:21px}.neben p{margin:0}.neben .w{text-align:left;width:100%}.neben .haupt{width:100%}.neben table{font-size:15px}.neben td:nth-child(2),.neben th:nth-child(2){text-align:right}
+.neben .reihe .w{width:auto;flex:1;text-align:center}
+.neben input{font:700 18px var(--f-text);width:110px;min-height:44px;border:2px solid var(--blue);border-radius:10px;padding:0 10px;background:var(--surface);color:var(--ink)}
+.skala{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text)}.skala i{flex:1;height:12px;border-radius:6px;background:linear-gradient(90deg,#FFF3C4,#F59A3A,#B3261E)}
+.gut{color:var(--green-d);font-weight:700}
+:fullscreen .fuss,:-webkit-full-screen .fuss{display:none}
+@media(max-width:820px){.hud{flex-wrap:wrap}.dosi{flex:1 1 100%;min-width:0}.leiste h1{white-space:normal;line-height:1.1}.leiste{gap:8px}.auftr{flex:1 1 60%}.feld{flex-direction:column}.cv{height:auto;aspect-ratio:10/5.6;width:100%}.neben{width:auto;overflow:visible}.hud .w{min-width:90px}}
+</style>
+<style>.leiste .zur{color:var(--band-ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}@media(max-width:820px){.leiste .zur span{display:none}}</style>
+</head>
+<body>
+<header class="leiste">
+ <a class="zur" href="index.html" aria-label="Zur Übersicht">←<span> Übersicht</span></a>
+ <h1>Einsatz im Kontrollbereich</h1><span class="wo">DS 4 | Strahlenschutz</span>
+ <div class="rechts"><button id="ton" aria-pressed="false">Ton: aus</button><button id="einstieg" aria-pressed="false">Einstieg</button><span id="vb" class="lk-bar" style="display:contents"></span></div>
+</header>
+<main>
+ <div class="hud"><div class="dosi" id="dosi"><div><span>Dosimeter</span><b><span id="dosis" style="display:inline;font-size:inherit;color:inherit">0,0</span> µSv</b></div><div class="balken"><span>Strahlung hier</span><i><b id="bal"></b></i></div></div>
+  <div class="auftr" id="auftr" aria-live="polite"></div><button class="w" id="neu">Neu starten</button></div>
+ <div class="feld"><div class="cv" id="cvb"><canvas id="c" tabindex="0" role="img" aria-label="Raum von oben"></canvas></div><aside class="neben" id="neben"></aside></div>
+</main>
+<footer class="fuss"><span>Eigenes Unterrichtsmaterial. Kein offizielles Material der Bremer Bildungsbehörde. Dein Fortschritt wird nur in diesem Browser gespeichert.</span><i></i><button data-d="d1">Datenschutz</button><i></i><button data-d="d2">Impressum</button><i></i><button data-d="d3">Schriftlizenzen</button></footer>
+<dialog id="d1"><h2>Datenschutz</h2><ul><li>Diese Seite sammelt keine Daten: keine Anmeldung, keine Cookies, kein Tracking.</li><li>Dein Stand bleibt nur in diesem Browser und wird gelöscht, wenn du ihn schließt.</li><li>Hosting über GitHub Pages (GitHub, Inc., USA). GitHub verarbeitet beim Aufruf deine IP-Adresse.</li><li>Schriften, Skripte und Bilder kommen von dieser Seite selbst, nichts von fremden Servern.</li><li>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde.</li><li>Verantwortlich: siehe Impressum.</li></ul><button class="w" data-zu>Schließen</button></dialog>
+<dialog id="d2"><h2>Impressum</h2><p><b>Oberschule an der Hermannsburg</b><br>Hermannsburg 32f<br>28259 Bremen<br>E-Mail: 505@schulverwaltung.bremen.de</p>
+<p>Vertreten durch den Schulleiter Achim Kaschub</p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<dialog id="d3"><h2>Schriftlizenzen</h2><p><b>Carlito</b> – Copyright 2013 The Carlito Project Authors, with Reserved Font Name "Carlito". SIL Open Font License 1.1, unverändert.</p><p><a href="assets/fonts/LIZENZEN.txt" target="_blank" rel="noopener">Vollständiger Lizenztext</a></p><p style="margin-top:12px"><button class="w" data-zu>Schließen</button></p></dialog>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},KEY='phy-rad:kontrollbereich',c=$('c'),x=c.getContext('2d'),B=10,H=5.6,D1=2.5;
+/* γ-Quelle: 2,5 µSv pro Sekunde in 1 m Abstand (9 mSv/h). Dosisleistung ∝ 1/Abstand², 4 cm Blei lassen etwa 3 % durch. */
+var M=[
+{n:'Der Schlüssel',ziel:8,q:[5,4.1],w:[],moe:[[2.6,1.5,1.5,.7,'Tisch'],[6.6,2.2,1.5,.7,'Tisch']],s:[.9,4.7],
+ t:[{a:'hol',p:[9.2,4.7],n:'Schlüssel'}],brief:'Eine γ-Quelle liegt offen im Raum. <b>Hole den Schlüssel</b> und bringe ihn zur Tür.',auf:'Hole den Schlüssel.',
+ tip:'Der kürzeste Weg führt dicht an der Quelle vorbei.',fr:'Welche Regel hilft hier am meisten?',ok:1,gut:'Schon etwas mehr Abstand senkt die Dosis stark. Der Umweg lohnt sich, obwohl er länger dauert.',nein:'Es gibt hier kein Blei, und der gute Weg dauert länger. Was ist trotzdem besser?'},
+{n:'Drei Messgeräte',ziel:14,q:[6.1,3],w:[],moe:[[2.2,3.1,1.4,.7,'Tisch']],s:[.9,4.7],
+ t:[{a:'lies',p:[3,.7],r:1.1,z:1.5,n:'1'},{a:'lies',p:[6.1,4.95],r:1.3,z:1.5,n:'2'},{a:'lies',p:[9.3,1],r:1.1,z:1.5,n:'3'}],brief:'<b>Lies drei Messgeräte ab.</b> Stelle dich in den Kreis, bis er gefüllt ist. Die Reihenfolge wählst du selbst.',auf:'Lies die Messgeräte 1, 2 und 3 ab.',
+ tip:'Plane zuerst die Reihenfolge. Bleib nirgends länger als nötig.',fr:'Du stehst doppelt so lange an derselben Stelle. Was passiert mit der Dosis?',op:['Sie bleibt gleich.','Sie verdoppelt sich.','Sie halbiert sich.'],ok:1,gut:'Doppelte Zeit, doppelte Dosis. Deshalb plant man die Arbeit vorher und beeilt sich nahe an der Quelle.',nein:'Achte auf das Dosimeter, wenn du stehen bleibst.'},
+{n:'Das Schaltpult',ziel:6,q:[6,2.9],w:[[6.5,1.1,.18,2],[3.1,2.2,.18,2.6]],moe:[],s:[.9,4.7],
+ t:[{a:'lies',p:[7.7,3.6],r:1.45,z:6,n:'Pult'}],brief:'Das Schaltpult braucht <b>sechs Sekunden</b>. So lange musst du im Kreis stehen. Im Raum stehen zwei Bleiwände.',auf:'Bediene das Schaltpult sechs Sekunden lang.',
+ tip:'Suche im Kreis eine Stelle, an der eine Bleiwand zwischen dir und der Quelle steht.',fr:'Welche Regel hilft hier am meisten?',ok:2,gut:'Blei schwächt γ-Strahlung stark. Ganz aufhalten kann es sie nicht.',nein:'Die sechs Sekunden sind fest vorgegeben. Was konntest du trotzdem nutzen?'},
+{n:'Die Bergung',ziel:25,q:[3.2,1.1],w:[[5.4,1.9,.18,1.7]],moe:[[1.6,2.7,1.5,.7,'Tisch'],[7.2,1.2,1.5,.7,'Tisch']],s:[.9,4.7],zange:true,
+ t:[{a:'nimm',n:'Quelle'},{a:'ab',p:[8.7,4.5],n:'Bleibehälter'}],brief:'Jetzt muss die Quelle weg. <b>Greife sie mit einer Zange</b> und lege sie in den Bleibehälter.',auf:'Greife die Quelle.',
+ tip:'Mit der langen Zange gehst du langsamer, bist aber weiter weg.',fr:'Welche Regel nutzt die lange Zange?',ok:1,gut:'Die lange Zange hält die Quelle auf Abstand. Das bringt mehr als das schnellere Gehen mit der kurzen Zange.',nein:'Vergleiche die beiden Zangen: Was ist bei der langen anders?'}],
+RE=['Aufenthaltszeit kurz halten','Abstand halten','Abschirmung nutzen'];
+var Z={ph:'start',m:0,v:'',e:[],b:[],r:[],za:1},P,Q,ziel=null,tast={},pfad=[],dosis=0,erl=[],trag=false,weg=false,lauf=false,letzt=0,schritt=0,ton=false,ac=null,einstieg=false,karte=null,zeit=0,zeiger=false,route=[],start0=null;
+try{var g=JSON.parse(sessionStorage.getItem(KEY));if(g&&g.ph){Z=g;if(Z.ph==='spiel'||Z.ph==='aus')Z.ph='brief'}}catch(q){}
+function sichern(){try{sessionStorage.setItem(KEY,JSON.stringify(Z))}catch(q){}}
+function zahl(v){return (Math.round(v*10)/10).toFixed(1).replace('.',',')}
+function mi(){return M[Z.m]}
+/* Schneidet die Strecke a-b das Rechteck r? */
+function trifft(ax,ay,bx,by,r){var t0=0,t1=1,dx=bx-ax,dy=by-ay,p=[-dx,dx,-dy,dy],q=[ax-r[0],r[0]+r[2]-ax,ay-r[1],r[1]+r[3]-ay];for(var i=0;i<4;i++){if(p[i]===0){if(q[i]<0)return false}else{var t=q[i]/p[i];if(p[i]<0){if(t>t1)return false;if(t>t0)t0=t}else{if(t<t0)return false;if(t<t1)t1=t}}}return true}
+function rate(a,b){if(weg)return .002;var d=Math.max(.3,Math.hypot(a-Q[0],b-Q[1])),f=D1/(d*d);mi().w.forEach(function(r){if(trifft(Q[0],Q[1],a,b,r))f*=.03});return f}
+function reich(){return Z.za?1:.4}
+function tempo(){return trag?(Z.za?1:1.4):1.5}
+function bereit(){var m=mi();P={x:m.s[0],y:m.s[1],w:-.6};Q=m.q.slice();dosis=0;erl=m.t.map(function(){return 0});trag=weg=false;route=[];pfad=[];ziel=null;tast={};zeit=0;karte=null;anzeige(0)}
+function klick(){if(!ton||!ac)return;var b=ac.createBuffer(1,160,ac.sampleRate),d=b.getChannelData(0);for(var i=0;i<160;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/28);var s=ac.createBufferSource(),v=ac.createGain();v.gain.value=.3;s.buffer=b;s.connect(v);v.connect(ac.destination);s.start()}
+$('ton').onclick=function(){ton=!ton;if(ton&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(q){}}if(ton&&ac&&ac.state==='suspended')ac.resume();this.textContent='Ton: '+(ton?'an':'aus');this.setAttribute('aria-pressed',ton)};
+$('einstieg').onclick=function(){einstieg=!einstieg;this.setAttribute('aria-pressed',einstieg);karte=null;zeige()};
+$('neu').onclick=function(){if(Z.ph==='spiel'||Z.ph==='aus'){spiel()}};
+function vollbild(){var d=document.documentElement;try{if(!document.fullscreenElement&&!document.webkitFullscreenElement){var r=(d.requestFullscreen||d.webkitRequestFullscreen);if(r){var p=r.call(d);if(p&&p.catch)p.catch(function(){})}}}catch(q){}}
+function spiel(){bereit();Z.ph='spiel';zeige();c.focus({preventScroll:true});if(!lauf){lauf=true;letzt=0;requestAnimationFrame(takt)}}
+function frei(a,b){var r=.2;if(a<r+.08||b<r+.08||a>B-r-.08||b>H-r-.08)return false;return !mi().w.concat(mi().moe).some(function(o){var px=Math.max(o[0],Math.min(a,o[0]+o[2])),py=Math.max(o[1],Math.min(b,o[1]+o[3]));return Math.hypot(a-px,b-py)<r})}
+/* Tippen: kürzester freier Weg auf einem Raster (0,2 m), danach geglättet */
+function sicht(a,b){var n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.08);for(var i=1;i<=n;i++)if(!frei(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n))return false;return true}
+function finde(z){var g=.2,nx=50,ny=28,s=[P.x,P.y];z=[Math.max(.3,Math.min(B-.3,z[0])),Math.max(.3,Math.min(H-.3,z[1]))];if(sicht(s,z))return [z];
+ var D=[],V=[],f=[],o=[],i,j,k,I=function(a,b){return b*nx+a},pt=function(k){return [(k%nx+.5)*g,(Math.floor(k/nx)+.5)*g]};for(k=0;k<nx*ny;k++){D[k]=1e9;V[k]=-1;var c0=pt(k);f[k]=frei(c0[0],c0[1])}
+ for(k=0;k<nx*ny;k++){var c1=pt(k);if(f[k]&&Math.hypot(c1[0]-s[0],c1[1]-s[1])<.35){D[k]=Math.hypot(c1[0]-s[0],c1[1]-s[1]);o.push(k)}}
+ while(o.length){var m=0;for(i=1;i<o.length;i++)if(D[o[i]]<D[o[m]])m=i;var u=o.splice(m,1)[0],a=u%nx,b=Math.floor(u/nx);for(i=-1;i<2;i++)for(j=-1;j<2;j++){if(!i&&!j||a+i<0||a+i>=nx||b+j<0||b+j>=ny)continue;k=I(a+i,b+j);if(!f[k])continue;var d=D[u]+Math.hypot(i,j)*g;if(d<D[k]-1e-9){if(D[k]===1e9)o.push(k);D[k]=d;V[k]=u}}}
+ var best=-1,bd=1e9;for(k=0;k<nx*ny;k++)if(D[k]<1e9){var c2=pt(k),e=Math.hypot(c2[0]-z[0],c2[1]-z[1]);if(e<bd-1e-9){bd=e;best=k}}if(best<0)return [z];
+ var r=frei(z[0],z[1])?[z]:[];for(k=best;k>=0;k=V[k])r.unshift(pt(k));var h=[],von=s;while(r.length){i=r.length-1;while(i>0&&!sicht(von,r[i]))i--;von=r[i];h.push(von);r=r.slice(i+1)}return h}
+function takt(z){var dt=letzt?Math.min(.05,(z-letzt)/1000):0;letzt=z;if(Z.ph!=='spiel'){lauf=false;return}
+ var dx=(tast.r?1:0)-(tast.l?1:0),dy=(tast.u?1:0)-(tast.o?1:0),v=tempo()*dt,geht=false;
+ if(dx||dy){ziel=null;route=[]}else if(ziel){dx=ziel[0]-P.x;dy=ziel[1]-P.y;var e=Math.hypot(dx,dy);if(e<.05){dx=dy=0;if(route.length)ziel=route.shift();else if(!zeiger)ziel=null}else v=Math.min(v,e)}
+ if(dx||dy){var l=Math.hypot(dx,dy),nx=P.x+dx/l*v,ny=P.y+dy/l*v;if(frei(nx,ny)){P.x=nx;P.y=ny;geht=true}else if(frei(nx,P.y)&&Math.abs(dx)>.02){P.x=nx;geht=true}else if(frei(P.x,ny)&&Math.abs(dy)>.02){P.y=ny;geht=true}
+  var w=Math.atan2(dy,dx),df=Math.atan2(Math.sin(w-P.w),Math.cos(w-P.w));P.w+=df*Math.min(1,dt*9);if(geht)schritt+=v*7}
+ if(trag){Q=[P.x+Math.cos(P.w)*reich(),P.y+Math.sin(P.w)*reich()]}
+ var f=rate(P.x,P.y);dosis+=f*dt;zeit+=dt;if(Math.random()<Math.min(35,f*3.2+.4)*dt)klick();
+ var n=pfad.length;if(!n||zeit-pfad[n-1][3]>.08)pfad.push([P.x,P.y,f,zeit]);
+ mi().t.forEach(function(q,i){if(erl[i]>=1)return;var d=q.p?Math.hypot(P.x-q.p[0],P.y-q.p[1]):0;
+  if(q.a==='hol'&&d<.5)erl[i]=1;
+  if(q.a==='lies'&&d<q.r)erl[i]=Math.min(1,erl[i]+dt/q.z);
+  if(q.a==='nimm'&&Math.hypot(P.x-Q[0],P.y-Q[1])<reich()+.25){P.w=Math.atan2(Q[1]-P.y,Q[0]-P.x);trag=true;erl[i]=1}
+  if(q.a==='ab'&&trag&&d<reich()+.35){trag=false;weg=true;erl[i]=1}
+  if(erl[i]>=1)auftrag()});
+ if(erl.every(function(e){return e>=1})&&Math.hypot(P.x-.55,P.y-4.7)<.55){fertig()}
+ anzeige(f);mal();requestAnimationFrame(takt)}
+function anzeige(f){$('dosis').textContent=zahl(dosis);$('bal').style.width=Math.min(100,Math.max(0,(Math.log(f+.02)-Math.log(.02))/(Math.log(20)-Math.log(.02))*100))*(Z.ph==='spiel'?1:0)+'%';$('dosi').classList.toggle('hoch',dosis>mi().ziel)}
+function fertig(){var k=Z.m;Z.ph='aus';if(Z.e[k]==null)Z.e[k]=dosis;if(Z.b[k]==null||dosis<Z.b[k])Z.b[k]=dosis;sichern();karte=null;zeige()}
+/* ---------- Steuerung ---------- */
+var T={k:1,x:0,y:0};
+function ort(e){var r=c.getBoundingClientRect();return [(e.clientX-r.left-T.x)/T.k,(e.clientY-r.top-T.y)/T.k]}
+c.addEventListener('pointerdown',function(e){if(Z.ph!=='spiel')return;e.preventDefault();zeiger=true;start0=ort(e);route=finde(start0);ziel=route.shift();try{c.setPointerCapture(e.pointerId)}catch(q){}});
+c.addEventListener('pointermove',function(e){if(!zeiger||Z.ph!=='spiel')return;var o=ort(e);if(Math.hypot(o[0]-start0[0],o[1]-start0[1])>.25){start0=[99,99];route=[];ziel=o}});
+['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,function(){zeiger=false})});
+var TA={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'o',ArrowDown:'u',a:'l',d:'r',w:'o',s:'u'};
+addEventListener('keydown',function(e){if(Z.ph!=='spiel'||!TA[e.key])return;tast[TA[e.key]]=true;e.preventDefault()});
+addEventListener('keyup',function(e){if(TA[e.key])tast[TA[e.key]]=false});addEventListener('blur',function(){tast={}});
+/* ---------- Zeichnen ---------- */
+function rund(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function txt(s,a,b,p,f,al){x.font='700 '+p+'px Carlito,sans-serif';x.fillStyle=f;x.textAlign=al||'center';x.textBaseline='middle';x.fillText(s,a,b)}
+function kreis(a,b,r,f,k,w){x.beginPath();x.arc(a,b,r,0,7);if(f){x.fillStyle=f;x.fill()}if(k){x.strokeStyle=k;x.lineWidth=w||.03;x.stroke()}}
+function farbe(f){var u=Math.max(0,Math.min(1,(Math.log(f)-Math.log(.06))/(Math.log(15)-Math.log(.06)))),a=[255,243,196],m=[245,154,58],e=[179,38,30],p=u<.5?a:m,q=u<.5?m:e,k=u<.5?u*2:u*2-1;return 'rgb('+[0,1,2].map(function(i){return Math.round(p[i]+(q[i]-p[i])*k)}).join(',')+')'}
+function waerme(){var o=document.createElement('canvas');o.width=200;o.height=112;var y=o.getContext('2d'),sq=Q,sw=weg;if(Z.ph!=='spiel'){Q=mi().q;weg=false}for(var i=0;i<200;i++)for(var j=0;j<112;j++){y.fillStyle=farbe(rate((i+.5)/20,(j+.5)/20));y.fillRect(i,j,1,1)}Q=sq;weg=sw;return o}
+function quelle(a,b,r){kreis(a,b,r,'#F2C230','#1A2E40',.03);x.fillStyle='#1A2E40';for(var i=0;i<3;i++){var w=-Math.PI/2+i*2.0944;x.beginPath();x.moveTo(a,b);x.arc(a,b,r*.78,w-.5,w+.5);x.closePath();x.fill()}kreis(a,b,r*.24,'#1A2E40','#F2C230',.025)}
+function figur(){x.save();x.translate(P.x,P.y);x.rotate(P.w);x.scale(1.25,1.25);var s=Math.sin(schritt)*.09;
+ x.fillStyle='#22384A';[[s,-.09],[-s,.09]].forEach(function(q){rund(q[0]-.09,q[1]-.05,.22,.1,.05);x.fill()});
+ if(trag){var L=reich()/1.25;x.strokeStyle='#33434F';x.lineWidth=.045;x.beginPath();x.moveTo(.16,-.09);x.lineTo(L-.1,-.04);x.moveTo(.16,.09);x.lineTo(L-.1,.04);x.stroke()}
+ else if(mi().zange&&!weg){x.strokeStyle='#33434F';x.lineWidth=.045;x.beginPath();x.moveTo(.1,.2);x.lineTo(.1+reich()*.6,.2);x.stroke()}
+ x.fillStyle='#F4F6F8';x.strokeStyle='#22384A';x.lineWidth=.03;rund(-.13,-.24,.26,.48,.12);x.fill();x.stroke();
+ [[-.2],[.2]].forEach(function(q){kreis(.12,q[0],.06,'#3D8BD0','#22384A',.025)});
+ kreis(0,0,.135,'#F2C230','#22384A',.03);x.beginPath();x.arc(0,0,.135,-.75,.75);x.lineWidth=.05;x.strokeStyle='#1A2E40';x.stroke();
+x.restore()}
+function mal(){var r=c.getBoundingClientRect(),d=Math.min(2.5,devicePixelRatio||1);if(r.width<2||!P)return;if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}
+ var k=Math.min(r.width/(B+.3),r.height/(H+.3));T={k:k,x:(r.width-B*k)/2,y:(r.height-H*k)/2};x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);x.setTransform(d*k,0,0,d*k,d*T.x,d*T.y);
+ var m=mi(),kl=k<50?1.5:1,aus=Z.ph==='aus';
+ x.fillStyle='#8D979F';x.fillRect(-.12,-.12,B+.24,H+.24);x.fillStyle='#E9EEF2';x.fillRect(0,0,B,H);
+ x.strokeStyle='#D3DBE2';x.lineWidth=.015;x.beginPath();for(var i=.8;i<B;i+=.8){x.moveTo(i,0);x.lineTo(i,H)}for(i=.8;i<H;i+=.8){x.moveTo(0,i);x.lineTo(B,i)}x.stroke();
+ if(aus||einstieg){if(!karte||trag||karte.w!==weg){karte=waerme();karte.w=weg}x.globalAlpha=.8;x.imageSmoothingEnabled=true;x.drawImage(karte,0,0,B,H);x.globalAlpha=1}
+ /* Tür */
+ x.fillStyle='#2E9A5C';x.fillRect(-.12,4.2,.16,1);var offen=erl.every(function(e){return e>=1})&&Z.ph==='spiel';kreis(.55,4.7,.5,offen?'rgba(46,154,92,.28)':null,'#2E9A5C',.03);txt('Tür',.55,5.4,.24*kl,'#1F7346');
+ m.moe.forEach(function(o){x.fillStyle='#C9A77A';x.strokeStyle='#7A5C36';x.lineWidth=.03;rund(o[0],o[1],o[2],o[3],.07);x.fill();x.stroke();x.fillStyle='#fff';x.strokeStyle='#A9B6C1';x.lineWidth=.02;x.fillRect(o[0]+.2,o[1]+.16,.32,.4);x.strokeRect(o[0]+.2,o[1]+.16,.32,.4);rund(o[0]+.8,o[1]+.18,.46,.32,.04);x.fillStyle='#33434F';x.fill()});
+ m.w.forEach(function(o){x.fillStyle='#4A545C';x.strokeStyle='#22292F';x.lineWidth=.03;x.fillRect(o[0],o[1],o[2],o[3]);x.strokeRect(o[0],o[1],o[2],o[3]);txt('Blei',o[0]+o[2]/2,o[1]-.17*kl,.24*kl,'#22292F')});
+ m.t.forEach(function(q,i){var f=erl[i]>=1;if(!q.p)return;
+  if(q.a==='lies'){x.save();x.beginPath();x.rect(0,0,B,H);x.clip();kreis(q.p[0],q.p[1],q.r,f?'rgba(46,154,92,.16)':'rgba(31,111,178,.10)',f?'#2E9A5C':'#1F6FB2',.03);if(erl[i]>0){x.beginPath();x.arc(q.p[0],q.p[1],q.r,-Math.PI/2,-Math.PI/2+erl[i]*6.2832);x.strokeStyle='#2E9A5C';x.lineWidth=.09;x.stroke()}x.restore();
+   rund(q.p[0]-.3,q.p[1]-.2,.6,.4,.06);x.fillStyle=f?'#2E9A5C':'#1F6FB2';x.fill();txt(f?'✓':q.n,q.p[0],q.p[1]+.01,.28,'#fff')}
+  if(q.a==='hol'&&!f){kreis(q.p[0],q.p[1],.42,'rgba(31,111,178,.12)','#1F6FB2',.03);x.strokeStyle='#B07A00';x.lineWidth=.07;x.beginPath();x.arc(q.p[0]-.14,q.p[1],.1,0,7);x.moveTo(q.p[0]-.04,q.p[1]);x.lineTo(q.p[0]+.25,q.p[1]);x.lineTo(q.p[0]+.25,q.p[1]+.1);x.moveTo(q.p[0]+.14,q.p[1]);x.lineTo(q.p[0]+.14,q.p[1]+.09);x.stroke();txt('Schlüssel',q.p[0]-.1,q.p[1]-.62,.24*kl,'#10324D')}
+  if(q.a==='ab'){kreis(q.p[0],q.p[1],.4,'#4A545C','#22292F',.04);kreis(q.p[0],q.p[1],.25,f?'#6B7780':'#1A2126','#22292F',.03);if(f)quelleKlein(q.p);txt('Bleibehälter',q.p[0],q.p[1]+.62,.24*kl,'#22292F')}});
+ if(aus&&pfad.length>1){x.lineCap=x.lineJoin='round';x.lineWidth=.07;x.strokeStyle='#1A2E40';x.beginPath();pfad.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke();var sk=0;pfad.forEach(function(p){if(p[3]>=sk){sk++;kreis(p[0],p[1],.085,farbe(p[2]),'#1A2E40',.035)}});x.lineCap='butt'}
+ if(aus)quelle(m.q[0],m.q[1],.2);else if(!weg)quelle(Q[0],Q[1],.17);
+ if(!trag&&!weg&&!aus&&Q[1]>.7)txt('γ-Quelle',Q[0],Q[1]-.36*kl,.24*kl,'#8A4B08');
+ if(ziel&&Z.ph==='spiel')kreis(ziel[0],ziel[1],.1,null,'#1F6FB2',.035);
+ figur();
+ c.setAttribute('aria-label','Raum von oben. Auftrag '+(Z.m+1)+': '+m.n+'. Quelle bei '+zahl(Q[0])+' m und '+zahl(Q[1])+' m')}
+function quelleKlein(p){txt('✓',p[0],p[1],.3,'#fff')}
+/* ---------- Texte und Seitenleiste ---------- */
+function auftrag(){var m=mi(),alle=erl.every(function(e){return e>=1}),t=m.auf;if(m.zange&&erl[0]>=1)t='Lege die Quelle in den Bleibehälter.';if(alle)t='<b>Geschafft. Gehe zurück zur Tür.</b>';if(Z.ph==='spiel'){t='<span><b>Auftrag '+(Z.m+1)+':</b> '+t+(einstieg?' <span class="stern">Tipp: '+m.tip+'</span>':'')+'</span>'}else if(Z.ph==='brief')t='Lies den Auftrag und starte dann.';else if(Z.ph==='aus')t='<span>Die Strahlung ist jetzt sichtbar: <b>rot = viel, hell = wenig</b>. Jeder Punkt auf deinem Weg steht für eine Sekunde.</span>';else t='Bewege dich mit Finger, Maus oder Pfeiltasten.';if($('auftr').innerHTML!==t)$('auftr').innerHTML=t}
+function el(h){var d=document.createElement('div');d.innerHTML=h;var n=$('neben');while(d.firstChild)n.append(d.firstChild)}
+function knopf(t,f,kl,an){var b=document.createElement('button');b.className=kl||'w';b.innerHTML=t;if(an!=null)b.setAttribute('aria-pressed',an);b.onclick=f;$('neben').append(b);return b}
+function meld(t,gut){var p=$('neben').querySelector('.meld');if(p){p.textContent=t;p.className='meld'+(gut?' gut':'')}}
+function zeige(){var n=$('neben'),k=Z.m,m=mi();n.textContent='';n.hidden=Z.ph==='spiel';$('neu').disabled=Z.ph!=='spiel'&&Z.ph!=='aus';auftrag();
+ if(Z.ph==='start'){el('<h2>Dein Einsatz</h2><p>Im Kontrollbereich liegt eine starke γ-Quelle. Du hast vier Aufträge. Halte deine Dosis klein.</p><p><b>Deine Vermutung:</b> Strahlst du nach dem Einsatz selbst?</p>');
+  ['ja, für immer','ja, eine Zeit lang','nein'].forEach(function(q){knopf(q,function(){Z.v=q;sichern();zeige()},'w',Z.v===q)});el('<p class="meld" aria-live="polite"></p>');
+  knopf('Im Vollbild starten',function(){if(!Z.v){meld('Wähle zuerst deine Vermutung.');return}vollbild();Z.ph='brief';sichern();zeige()},'haupt')}
+ if(Z.ph==='brief'){bereit();el('<h2>Auftrag '+(k+1)+' von 4: '+m.n+'</h2><p>'+m.brief+'</p>');
+  if(m.zange){el('<p><b>Welche Zange nimmst du?</b></p>');[['kurze Zange, 40 cm (schnell)',0],['lange Zange, 1 m (langsam)',1]].forEach(function(q){knopf(q[0],function(){Z.za=q[1];sichern();zeige()},'w',Z.za===q[1])})}
+  el('<p><b>Ziel:</b> höchstens '+m.ziel+' µSv.</p>'+(einstieg?'<div class="tipp">'+m.tip+'</div>':'')+'<p style="font-size:14px;color:var(--muted)">Tippe dorthin, wo du hingehen willst, oder ziehe mit dem Finger. Am Computer gehen auch die Pfeiltasten.</p>');knopf('Los',spiel,'haupt')}
+ if(Z.ph==='aus'){var ok=dosis<=m.ziel;el('<h2>'+zahl(dosis)+' µSv in '+Math.round(zeit)+' s</h2><p>'+(ok?'<span class="gut">Ziel erreicht.</span>':'Das Ziel waren höchstens '+m.ziel+' µSv.')+(Z.b[k]<dosis-.05?' Dein bester Einsatz: '+zahl(Z.b[k])+' µSv.':'')+'</p><div class="skala">wenig<i></i>viel</div>');
+  if(!Z.r[k]){el('<p><b>'+m.fr+'</b></p>');(m.op||RE).forEach(function(q,i){knopf(q,function(){if(i===m.ok){Z.r[k]=true;sichern();zeige()}else meld(m.nein)})});el('<p class="meld" aria-live="polite"></p>')}
+  else el('<div class="tipp"><b>'+(m.op?m.op[m.ok]:RE[m.ok]+'.')+'</b> '+m.gut+'</div>');
+  knopf('Noch einmal',function(){if(m.zange){Z.ph='brief';zeige();mal()}else spiel()},ok?'w':'haupt');
+  if(Z.r[k])knopf(k<3?'Nächster Auftrag':'Einsatz auswerten',function(){if(k<3){Z.m++;Z.ph='brief'}else Z.ph='ende';sichern();zeige()},ok?'haupt':'w')}
+ if(Z.ph==='ende'){Z.m=3;bereit();weg=true;var se=0,sb=0,h='';M.forEach(function(q,i){se+=Z.e[i]||0;sb+=Z.b[i]||0;h+='<tr><td>'+q.n+'</td><td>'+zahl(Z.e[i]||0)+'</td><td>'+zahl(Z.b[i]||0)+'</td></tr>'});var soll=1000/sb;
+  el('<h2>Dein Einsatz</h2><table><thead><tr><th>Dosis in µSv</th><th>1. Versuch</th><th>bester</th></tr></thead><tbody>'+h+'<tr><td><b>zusammen</b></td><td><b>'+zahl(se)+'</b></td><td>'+zahl(sb)+'</td></tr></tbody></table>');
+  if(!Z.q){el('<p><b>Du vermutest: „'+Z.v+'“.</b> Die Quelle war fest verschlossen. Strahlst du jetzt selbst?</p>');[['Ja, ich habe Strahlung aufgenommen.',0],['Nein, ich wurde nur bestrahlt.',1],['Ja, denn ich bin verunreinigt.',0]].forEach(function(q){knopf(q[0],function(){if(q[1]){Z.q=true;sichern();zeige()}else meld('Denke an die Taschenlampe: Leuchtest du weiter, wenn sie aus ist?')})});el('<p class="meld" aria-live="polite"></p>')}
+  else{el('<div class="tipp"><b>Nein, du strahlst nicht.</b> Du wurdest bestrahlt. Verunreinigt wärst du erst, wenn radioaktiver Stoff an dir oder in dir wäre.</div>');
+   if(!Z.st){el('<p><b class="stern">★</b> Für die Bevölkerung gilt ein Grenzwert von 1 mSv (1000 µSv) im Jahr. <b>Wie oft</b> könntest du deinen besten Einsatz im Jahr machen?</p><div class="reihe"><input id="st" inputmode="numeric" aria-label="Anzahl der Einsätze"><button class="w" id="stb">Prüfen</button></div><p class="meld" aria-live="polite"></p>');
+    $('stb').onclick=function(){var v=parseFloat($('st').value.replace(',','.'));if(!v){meld('Gib eine Zahl ein.');return}if(Math.abs(v-soll)<=Math.max(1.1,soll*.06)){Z.st=true;sichern();zeige()}else meld('Teile 1000 µSv durch deine beste Gesamtdosis.')}}
+   else el('<div class="tipp"><b class="stern">★</b> <b>Richtig, etwa '+Math.floor(soll)+'-mal.</b> Wer beruflich mit Strahlung arbeitet, darf höchstens 20 mSv im Jahr bekommen. Trotzdem gilt immer: so wenig wie möglich.</div>');
+   knopf('Noch einmal von vorn',function(){Z={ph:'start',m:0,v:'',e:[],b:[],r:[],za:1};sichern();bereit();zeige()})}}
+ mal()}
+bereit();zeige();if(window.ResizeObserver)new ResizeObserver(function(){mal()}).observe($('cvb'));addEventListener('resize',function(){setTimeout(mal,60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mal);
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){$(b.dataset.d).showModal()}});
+document.querySelectorAll('[data-zu]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+})();
+</script>
+<script src="assets/vollbild.js"></script>
+</body>
+</html>

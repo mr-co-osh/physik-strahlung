@@ -47,7 +47,7 @@ window.SITE = {
       ] },
     { id: 'schutz', phase: 2, ds: 'DS 4', titel: 'Strahlenschutz',
       text: 'Wirkung auf den Körper, Schutzregeln',
-      items: [{ typ: 'sim', titel: 'Einsatz im Kontrollbereich', kurz: 'Dosis klein halten', n: 'beide' }] },
+      items: [{ typ: 'sim', titel: 'Einsatz im Kontrollbereich', kurz: 'Spiel: Halte deine Dosis klein', n: 'beide', ein: true, href: 'kontrollbereich.html' }] },
     { id: 'medizin', phase: 3, ds: 'DS 5', titel: 'Strahlung in der Medizin',
       text: 'Röntgen, CT, Szintigrafie und Strahlentherapie',
       items: [{ typ: 'quiz', titel: 'Übungen zur Medizin', kurz: 'Nutzen und Risiko', n: 'beide' }] },
