@@ -249,7 +249,7 @@
     $('kopf').textContent = b.titel;
     $('titel').innerHTML = A.fmt(cur.titel);
     $('intro').innerHTML = A.fmtM(cur.intro);
-    $('meta').innerHTML = '<span>Phase ' + b.phase + ' · ' + b.ds + '</span>' +
+    $('meta').innerHTML = '<span>' + (b.phase === 5 ? 'Ausblick' : 'Phase ' + b.phase) + ' · ' + b.ds + '</span>' +
       (cur.n !== 'stern' ? '<span class="tag">Basis</span>' : '') + (cur.n !== 'basis' ? '<span class="tag star">★</span>' : '') + (cur.ein ? '<span class="tag ein">Einstieg</span>' : '');
     $('niveau').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.v === niveau)); });
     /* erst nach der Simulation, damit nichts vorweggenommen wird */

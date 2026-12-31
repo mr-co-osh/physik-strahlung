@@ -68,7 +68,7 @@
     var hits = G.filter(function (t) { return !q || norm(t.b + ' ' + (t.k || '') + ' ' + t.e).indexOf(norm(q)) >= 0; });
     var per = {}; hits.forEach(function (t) { var p = NAMES[t.r].phase; per[p] = (per[p] || 0) + 1; });
     $('reiter').innerHTML = S.phasen.map(function (p) {
-      return '<button type="button" role="tab" data-p="' + p.n + '" aria-controls="liste" aria-selected="' + (!q && p.n === sel) + '" style="--pc:var(--p' + p.n + ')">Phase ' + p.n +
+      return '<button type="button" role="tab" data-p="' + p.n + '" aria-controls="liste" aria-selected="' + (!q && p.n === sel) + '" style="--pc:var(--p' + p.n + ')">' + (p.kurz || 'Phase ' + p.n) +
         '<small>' + (q ? (per[p.n] || 0) + ' Treffer' : A.esc(p.name)) + '</small></button>';
     }).join('');
     $('count').textContent = q ? hits.length + (hits.length === 1 ? ' Begriff gefunden (alle Phasen)' : ' Begriffe gefunden (alle Phasen)') : G.length + ' Begriffe';
@@ -76,7 +76,7 @@
       var list = hits.filter(function (t) { return t.r === b.id; });
       if (!list.length) return '';
       list.sort(function (x, y) { return x.b.localeCompare(y.b, 'de'); });
-      return '<section class="g-group" id="g-' + b.id + '"><h2>' + A.esc(b.titel) + '<span>Phase ' + b.phase + ' · ' + b.ds + '</span></h2><div class="g-list">' +
+      return '<section class="g-group" id="g-' + b.id + '"><h2>' + A.esc(b.titel) + '<span>' + (b.phase === 5 ? 'Ausblick' : 'Phase ' + b.phase) + ' · ' + b.ds + '</span></h2><div class="g-list">' +
         list.map(function (t) {
           return '<details class="g-row"' + (q ? ' open' : '') + '><summary><b>' + hi(A.esc(t.b), q) + '</b>' + (t.k ? '<span class="k">' + A.fmt(t.k) + '</span>' : '') +
             '<span class="g-meta">' + (t.n === 'stern' ? '<span class="tag star">★</span>' : '<span class="tag">Basis</span>') + ' DS ' + A.esc(t.ds) + '</span></summary>' +

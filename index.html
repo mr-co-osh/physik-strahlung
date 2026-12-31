@@ -80,7 +80,7 @@
   function zeige(n) {
     phase = n; A.save('phase-reiter', n);
     $('phasen').innerHTML = S.phasen.map(function (p) {
-      return '<button type="button" role="tab" data-p="' + p.n + '" aria-controls="bereich-mappe" aria-selected="' + (p.n === n) + '" style="--pc:var(--p' + p.n + ')">Phase ' + p.n +
+      return '<button type="button" role="tab" data-p="' + p.n + '" aria-controls="bereich-mappe" aria-selected="' + (p.n === n) + '" style="--pc:var(--p' + p.n + ')">' + (p.kurz || 'Phase ' + p.n) +
         '<small>' + A.esc(p.name) + ' · ' + p.ds + '</small></button>';
     }).join('');
     $('bereiche').innerHTML = S.bereiche.filter(function (b) { return b.phase === n; }).map(area).join('');
@@ -93,7 +93,7 @@
       var ext = it.typ === 'extern' ? ' target="_blank" rel="noopener"' : '';
       return '<li>' + (it.href ? '<a class="item" href="' + it.href + '"' + ext + '>' + body + '</a>' : '<div class="item soon">' + body + '</div>') + '</li>';
     }).join('');
-    return '<article class="area" style="--pc:' + PC[b.phase] + '"><div class="area-head"><div class="eyebrow">Phase ' + b.phase + ' · ' + b.ds +
+    return '<article class="area" style="--pc:' + PC[b.phase] + '"><div class="area-head"><div class="eyebrow">' + (b.phase === 5 ? 'Ausblick' : 'Phase ' + b.phase) + ' · ' + b.ds +
       '</div><h3>' + A.esc(b.titel) + '</h3><p>' + A.esc(b.text) + '</p></div><ul class="area-list">' + list + '</ul></article>';
   }
   zeige(phase);

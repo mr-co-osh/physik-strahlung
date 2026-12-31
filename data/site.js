@@ -12,7 +12,7 @@ window.SITE = {
     { n: 2, name: 'Zerfall verstehen', ds: 'DS 3–4', anzahl: 2 },
     { n: 3, name: 'Nutzen und Risiken', ds: 'DS 5–8', anzahl: 4 },
     { n: 4, name: 'Üben und abschließen', ds: 'DS 9–10', anzahl: 2 },
-    { n: 5, name: 'Ausblick', ds: 'DS 11', anzahl: 1 }
+    { n: 5, kurz: 'Ausblick', name: 'Kernfusion', ds: 'DS 11', anzahl: 1 }
   ],
   werkzeuge: [
     { id: 'glossar', titel: 'Glossar', text: 'Alle Fachwörter mit Erklärung und Beispielsatz', href: 'glossar.html' },
